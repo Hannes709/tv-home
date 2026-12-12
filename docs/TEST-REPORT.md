@@ -59,7 +59,7 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | Langes Home sichtbar für den Dienst | ✅ |
 | Umbelegung der Sondertasten mit dem fertigen Dienst | ❌ noch keine Taste belegt |
 | Dienst per ADB eingeschaltet (vorher: keine Bedienungshilfen, `accessibility_enabled=0`) | ✅ |
-| Home aus Jellyfin → TV Home | ✅ über „Original-Startbildschirm ersetzen“ (per ADB simulierte Tasten erreichen den Dienst nicht; „Home öffnet TV Home“ mit der echten Fernbedienung noch zu bestätigen) |
+| Home aus Jellyfin → TV Home | ✅ mit der echten Fernbedienung direkt, ohne Zwischenbild (vom Nutzer bestätigt); per ADB simulierte Tasten erreichen den Dienst nicht, dort greift „Original-Startbildschirm ersetzen“ |
 | TV-Taste → TV Home („Original-Startbildschirm ersetzen“) | ✅ |
 | Home-Aufruf einer App (`am start -c HOME`) → TV Home | ✅ |
 | Assistant-Taste und Suche-Taste öffnen den Google Assistant | ✅ Bildschirmfoto |
