@@ -51,7 +51,8 @@ Netflix und Google TV werden bewusst nicht eingebunden.
 3. Die **Client-ID** in TV Home eintragen (ein Secret ist nicht nötig).
 4. **Anmelden** → auf dem Handy `twitch.tv/activate` öffnen und den Code eingeben.
 
-Ein Klick öffnet den Stream in der Twitch-App (auf der Box installiert). Ohne sie gibt TV Home den twitch.tv-Link an
+Ein Klick öffnet den Stream direkt in der Twitch-App (auf der Box installiert) über `twitch://stream/<kanal>` –
+die TV-App kennt keine `https://www.twitch.tv/`-Links. Ohne sie gibt TV Home den twitch.tv-Link an
 eine andere App, die ihn öffnen kann; gibt es keine, erscheint ein kurzer Hinweis.
 
 ## YouTube (eigenes Google-Cloud-Projekt nötig, kostenlos)

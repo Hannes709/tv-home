@@ -65,6 +65,10 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | Assistant-Taste und Suche-Taste öffnen den Google Assistant | ✅ Bildschirmfoto |
 | Apps-Übersicht `com.nes.recents` (Close All) per Intent erreichbar | ✅ Bildschirmfoto |
 | Home zweimal mit der echten Fernbedienung → Apps-Übersicht | ✅ vom Nutzer bestätigt |
+| YouTube: Anmeldung per Code, Reihe „Neu von deinen Abos“ | ✅ Bildschirmfoto |
+| Twitch: Anmeldung per Code, Reihe „Gefolgt & live“ | ✅ Bildschirmfoto |
+| Twitch-Kachel startet den Live-Stream in der Twitch-App (`twitch://stream/…`) | ✅ Bildschirmfoto |
+| Nach einem Update von TV Home werden zwischengespeicherte Reihen sofort neu geladen | ✅ (Cache enthielt danach die neuen Links) |
 | Neustart (mit Zustimmung): Dienst startet automatisch, TV Home nach ca. 3,5 s im Vordergrund; davor ist der Original-Launcher zu sehen | ✅ logcat |
 | Einstellungen (Favoriten, Tasten-Optionen) nach Neustart erhalten | ✅ |
 

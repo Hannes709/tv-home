@@ -160,7 +160,7 @@ class JellyfinSource(ctx: Context, prefs: Prefs, vault: TokenVault) : ContentSou
 // ================================================================ Twitch =====================
 /**
  * Twitch Helix API (dev.twitch.tv/docs/api). Needs your own (free) application Client-ID of type
- * "Public" and the Device Code Grant Flow. Streams open via https://www.twitch.tv/<login>.
+ * "Public" and the Device Code Grant Flow. Streams open via twitch://stream/<login> in the Twitch app.
  */
 class TwitchSource(ctx: Context, prefs: Prefs, vault: TokenVault) : ContentSource(ctx, prefs, vault), DeviceAuth {
     override val id = "twitch"
@@ -243,9 +243,17 @@ class TwitchSource(ctx: Context, prefs: Prefs, vault: TokenVault) : ContentSourc
         return ContentItem(o.getString("id"), o.optString("user_name", login),
             "${o.optString("game_name")} · ${o.optInt("viewer_count")} Zuschauer",
             o.optString("thumbnail_url").replace("{width}", "440").replace("{height}", "248"),
-            live = true, launch = LaunchSpec(data = "https://www.twitch.tv/$login",
-                pkg = if (installed(ctx, appPackage)) appPackage else null))
+            live = true, launch = streamLaunch(login))
     }
+
+    /**
+     * The Android TV Twitch app (tv.twitch.android.app 13.x) only handles twitch:// links, not
+     * https://www.twitch.tv/…, so use twitch://stream/<login> when it is installed; otherwise give
+     * the web link to whatever can open it.
+     */
+    private fun streamLaunch(login: String): LaunchSpec =
+        if (installed(ctx, appPackage)) LaunchSpec(data = "twitch://stream/$login", pkg = appPackage, fallbackPkg = appPackage)
+        else LaunchSpec(data = "https://www.twitch.tv/$login")
 }
 
 // ================================================================ YouTube ====================

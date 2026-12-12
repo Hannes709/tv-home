@@ -196,10 +196,14 @@ class ContentManager(private val ctx: Context, private val prefs: Prefs, private
         else -> e.message?.take(60) ?: "Fehler"
     }
 
+    /** When TV Home was last installed/updated: caches from before may hold outdated launch links. */
+    private val appUpdatedAt = runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).lastUpdateTime }.getOrDefault(0L)
+
     private fun readCache(id: String): SourceState = runCatching {
         val o = JSONObject(File(cacheDir, "$id.json").readText())
+        val at = o.getLong("at")
         SourceState(o.getJSONArray("rows").let { a -> (0 until a.length()).map { ContentRow.fromJson(a.getJSONObject(it)) } },
-            o.optString("error").ifEmpty { null }, o.getLong("at"))
+            o.optString("error").ifEmpty { null }, if (at < appUpdatedAt) 0L else at)   // 0 = refresh now
     }.getOrDefault(SourceState())
 
     private fun writeCache(id: String, s: SourceState) = runCatching {
