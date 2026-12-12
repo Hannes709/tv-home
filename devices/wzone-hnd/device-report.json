@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-12T19:06:40",
+ "collectedAt": "2026-12-12T19:44:27",
  "cpu": {
   "cores": 4,
   "hardware": null,
@@ -146,8 +146,8 @@
   }
  ],
  "memory_kB": {
-  "MemAvailable": 544212,
-  "MemFree": 222068,
+  "MemAvailable": 527660,
+  "MemFree": 158608,
   "MemTotal": 1974352,
   "SwapTotal": 393212
  },
@@ -3995,6 +3995,31 @@
    "versionCode": 29,
    "versionName": "v1.28"
   },
+  "de.hannes.tvhome.debug": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~8esOXvPBfXaEu1-QcqP-BQ==/de.hannes.tvhome.debug-TFYfwTQ5XuQVOVFDV55JGg==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "DEBUGGABLE",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": false,
+   "uid": 10098,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0.0"
+  },
   "de.prosiebensat1digital.seventv": {
    "declaresPermissions": [],
    "enabled": true,
@@ -4146,7 +4171,8 @@
  "resolvers": {
   "accessibility": [
    "com.google.android.marvin.talkback/.TalkBackService",
-   "com.google.android.marvin.talkback/com.android.switchaccess.SwitchAccessService"
+   "com.google.android.marvin.talkback/com.android.switchaccess.SwitchAccessService",
+   "de.hannes.tvhome.debug/de.hannes.tvhome.keys.KeyRemapService"
   ],
   "app_details": [
    "com.android.tv.settings/.device.apps.AppManagementActivity"
@@ -4165,6 +4191,7 @@
   "dream_settings": [],
   "home": [
    "com.google.android.tvlauncher/.MainActivity",
+   "de.hannes.tvhome.debug/de.hannes.tvhome.home.HomeActivity",
    "com.android.tv.settings/.system.FallbackHome"
   ],
   "ime": [
@@ -4184,6 +4211,7 @@
    "com.google.android.play.games/com.google.android.apps.play.games.app.atv.features.home.HomeActivity",
    "com.netflix.ninja/.MainActivity",
    "com.limelight/.PcView",
+   "de.hannes.tvhome.debug/de.hannes.tvhome.settings.SettingsActivity",
    "org.jellyfin.androidtv/.ui.startup.StartupActivity"
   ],
   "notification_listener": [
@@ -4246,7 +4274,7 @@
    "com.android.tv.frameworkpackagestubs"
   ],
   "android.app.role.HOME": [
-   "com.google.android.tvlauncher"
+   "de.hannes.tvhome.debug"
   ],
   "android.app.role.SYSTEM_ACTIVITY_RECOGNIZER": [
    "com.google.android.gms"
@@ -4287,10 +4315,10 @@
   "com.android.networkstack",
   "com.android.networkstack.tethering",
   "com.android.providers.media.module",
+  "com.android.providers.tv",
   "com.android.se",
   "com.android.systemui",
   "com.android.tv.settings",
-  "com.android.vending",
   "com.droidlogic",
   "com.droidlogic.tv.settings",
   "com.droidlogic.tvinput",
@@ -4303,7 +4331,6 @@
   "com.google.android.tv.axel",
   "com.google.android.tv.remote.service",
   "com.google.android.tvrecommendations",
-  "com.google.android.webview",
   "com.nes.blerc",
   "com.nes.coreservice",
   "com.nes.daemon",

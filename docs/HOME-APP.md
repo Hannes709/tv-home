@@ -42,7 +42,9 @@ TV Home mit 0. Android wertet die gewählte Standard-App nur unter den Kandidate
 höchsten Priorität aus, und eine App ohne Systemrechte kann keine höhere Priorität bekommen.
 
 TV Home wird auf dieser Box also nur dann Startbildschirm, wenn der Original-Launcher
-**deaktiviert** wird. Das ist eine eigene, ausdrücklich bestätigte und umkehrbare Änderung
+**deaktiviert** wird. **Auf der WZONE-Firmware (Build 7620) ist das gesperrt:** `pm disable-user
+com.google.android.tvlauncher` antwortet mit „Warning! This command is illegal!“ und ändert nichts
+(geprüft am 12.12.2026). Die folgenden Abschnitte gelten für Firmwares ohne diese Sperre. Das ist eine eigene, ausdrücklich bestätigte und umkehrbare Änderung
 (Kategorie 3, Bestätigung mit dem vollen Paketnamen):
 
 ```powershell

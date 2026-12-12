@@ -62,7 +62,8 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 |---|---|
 | `analyze` (nur lesend), Bericht ohne Seriennummer/BT-Adressen | ✅ |
 | `review`: alle Pakete eingestuft, keines „unbekannt“ | ✅ |
-| `apply`/`restore` an einem echten Paket | ❌ noch keine Zustimmung zu einem Paket |
+| `apply com.google.android.tvlauncher` (mit Zustimmung) | ⚠️ Backup angelegt, Firmware lehnt ab („This command is illegal!“), Paket unverändert aktiv, Fehler im Journal |
+| `restore` an einem echten Paket | ❌ |
 | `home set` | ⚠️ Rolle gesetzt und im Journal, Home-Taste bleibt beim Original-Launcher (Priorität) |
 | `home reset` | ❌ |
 
