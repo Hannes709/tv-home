@@ -64,7 +64,7 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | Home-Aufruf einer App (`am start -c HOME`) → TV Home | ✅ |
 | Assistant-Taste und Suche-Taste öffnen den Google Assistant | ✅ Bildschirmfoto |
 | Apps-Übersicht `com.nes.recents` (Close All) per Intent erreichbar | ✅ Bildschirmfoto |
-| Home zweimal mit der echten Fernbedienung → Apps-Übersicht | ❌ noch zu bestätigen |
+| Home zweimal mit der echten Fernbedienung → Apps-Übersicht | ✅ vom Nutzer bestätigt |
 | Neustart (mit Zustimmung): Dienst startet automatisch, TV Home nach ca. 3,5 s im Vordergrund; davor ist der Original-Launcher zu sehen | ✅ logcat |
 | Einstellungen (Favoriten, Tasten-Optionen) nach Neustart erhalten | ✅ |
 
