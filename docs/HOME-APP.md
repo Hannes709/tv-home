@@ -63,7 +63,8 @@ Assistant-Taste und Suche funktionieren unverändert.
 
 Grenzen: Ist der Dienst aus (oder hat Android ihn nach einem Absturz beendet), verhält sich alles
 wieder wie ab Werk. Nach dem Einschalten der Box ist etwa 3–4 Sekunden der Original-Launcher zu
-sehen, bis der Dienst läuft (nach einem Neustart geprüft). Langes Home öffnet bei aktivem „Home öffnet TV Home“ ebenfalls TV Home (oder das
+sehen, bis der Dienst läuft (nach einem Neustart geprüft). Direkt nach einem Update von TV Home
+kann der Original-Launcher vorn bleiben, bis du einmal Home drückst – der Dienst startet dann neu. Langes Home öffnet bei aktivem „Home öffnet TV Home“ ebenfalls TV Home (oder das
 App-Menü, wenn diese Option an ist), nicht mehr den App-Bereich des Original-Launchers.
 
 ### Firmwares ohne diese Sperre

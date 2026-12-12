@@ -65,7 +65,8 @@ object Anim {
 object FocusEffect {
     fun attach(v: View, prefs: Prefs, border: GradientDrawable, radius: Float) {
         v.outlineProvider = RoundedOutline(radius)
-        v.clipToOutline = false
+        // Clip the content (banner, thumbnail) to the same corners as the focus border.
+        v.clipToOutline = true
         v.foreground = border
         border.alpha = 0
         v.onFocusChangeListener = View.OnFocusChangeListener { view, has -> apply(view, prefs, border, has) }

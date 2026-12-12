@@ -86,6 +86,10 @@ ist der Dienst nötig.
 
 ## Tastentest
 
+Hinweis: Per ADB simulierte Tasten (`adb shell input keyevent`) erreichen den Dienst nicht,
+nur echte Tasten der Fernbedienung.
+
+
 Launcher-Einstellungen → Fernbedienungstasten → Tastentest: „Tasten protokollieren“ einschalten,
 Tasten drücken, Liste ansehen, danach wieder ausschalten.
 

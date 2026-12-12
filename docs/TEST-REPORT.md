@@ -43,6 +43,7 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | Sammelreihen „Fortsetzen“/„Für dich empfohlen“ | ⚠️ Logik per Unit-Test, mit echten Daten nicht getestet |
 | Jellyfin über `http://` im Heimnetz | ⚠️ Netzwerk-Konfiguration im APK geprüft, Adressprüfung per Unit-Test; echter Server nicht getestet |
 | Favoritenreihe tiefer (66 %, einstellbar 40–75 %) | ✅ Bildschirmfoto |
+| Kachelinhalt mit denselben runden Ecken wie der Fokusrahmen | ✅ Bildschirmfoto |
 | Jellyfin, Twitch, YouTube, Plex | ❌ noch keine Zugangsdaten/Server eingetragen |
 | Wetter | ❌ noch kein Ort gewählt |
 | Automatischer Hintergrundwechsel | ❌ |
@@ -58,7 +59,7 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | Langes Home sichtbar für den Dienst | ✅ |
 | Umbelegung der Sondertasten mit dem fertigen Dienst | ❌ noch keine Taste belegt |
 | Dienst per ADB eingeschaltet (vorher: keine Bedienungshilfen, `accessibility_enabled=0`) | ✅ |
-| Home aus Jellyfin → TV Home (Dienst, „Home öffnet TV Home“) | ✅ |
+| Home aus Jellyfin → TV Home | ✅ über „Original-Startbildschirm ersetzen“ (per ADB simulierte Tasten erreichen den Dienst nicht; „Home öffnet TV Home“ mit der echten Fernbedienung noch zu bestätigen) |
 | TV-Taste → TV Home („Original-Startbildschirm ersetzen“) | ✅ |
 | Home-Aufruf einer App (`am start -c HOME`) → TV Home | ✅ |
 | Assistant-Taste und Suche-Taste öffnen den Google Assistant | ✅ Bildschirmfoto |
