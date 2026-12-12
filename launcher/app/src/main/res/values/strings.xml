@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Home</string>
+    <string name="settings_title">Launcher-Einstellungen</string>
+    <string name="key_service_label">TV Home – Tastenbelegung</string>
+    <string name="key_service_description">Belegt die Sondertasten der Fernbedienung (Netflix, YouTube, Prime Video, Google Play, TV) nach deinen Einstellungen im Launcher um. Nicht belegte Tasten werden unverändert weitergegeben. Der Dienst liest keine Bildschirminhalte und keine Texteingaben.</string>
+</resources>
