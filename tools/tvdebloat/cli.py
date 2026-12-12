@@ -17,6 +17,7 @@ from .catalog import CATEGORY_LABEL, DEFAULT_DEVICE_DIR, Catalog, Entry
 from .state import ROOT, Store
 
 LAUNCHER_COMPONENT = "de.hannes.tvhome/.home.HomeActivity"
+LAUNCHER_DEBUG_COMPONENT = "de.hannes.tvhome.debug/de.hannes.tvhome.home.HomeActivity"
 STOCK_HOME = "com.google.android.tvlauncher/.MainActivity"
 REPORT_MAX_AGE_S = 6 * 3600
 
@@ -220,7 +221,8 @@ def cmd_backup(a, adb: Adb, store: Store, **_):
 
 
 def cmd_home(a, adb: Adb, store: Store, **_):
-    target = LAUNCHER_COMPONENT if a.which == "set" else STOCK_HOME
+    launcher = LAUNCHER_DEBUG_COMPONENT if getattr(a, "debug", False) else LAUNCHER_COMPONENT
+    target = launcher if a.which == "set" else STOCK_HOME
     pkg = target.split("/")[0]
     if pkg not in adb.packages():
         print(f"{pkg} ist nicht installiert.")
@@ -283,7 +285,9 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("backup", help="Nur Backup anlegen")
     s.add_argument("--reason"); s.set_defaults(fn=cmd_backup)
     s = sub.add_parser("home", help="Eigenen Launcher als Home setzen bzw. zurücksetzen")
-    s.add_argument("which", choices=["set", "reset"]); s.set_defaults(fn=cmd_home)
+    s.add_argument("which", choices=["set", "reset"])
+    s.add_argument("--debug", action="store_true", help="Debug-Build (de.hannes.tvhome.debug) statt Release setzen")
+    s.set_defaults(fn=cmd_home)
     s = sub.add_parser("wallpapers", help="Eigene Hintergrundbilder auf die Box kopieren")
     s.add_argument("folder"); s.set_defaults(fn=cmd_wallpapers)
     return p

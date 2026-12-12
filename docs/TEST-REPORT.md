@@ -1,0 +1,73 @@
+# Testbericht
+
+Gerät: WZONE (SEI Robotics, `HND`), Android 14, Firmware `BOTECH/SEI600BT4/HND:14/UKG3.240613.001/7620`.
+Stand: 12.12.2026. Getestet mit dem **Debug-Build** `de.hannes.tvhome.debug`, per ADB über WLAN
+gesteuert (`input keyevent`) und mit Bildschirmfotos (`screencap`) geprüft. Tasten der echten
+Fernbedienung wurden von Hand gedrückt.
+
+**TV Home ist noch nicht als Standard-Home-App gesetzt** und die Box wurde nicht neu gestartet –
+beides nur mit ausdrücklicher Zustimmung.
+
+Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
+
+## Build und Tests
+
+| Prüfung | Ergebnis |
+|---|---|
+| `assembleDebug`, `assembleRelease` | ✅ ohne Fehler |
+| Reproduzierbar: 2× `clean assembleRelease`, SHA-256 des unsignierten APK | ✅ identisch (`bf944be0…7e50`) |
+| Kotlin-Unit-Tests (Suche, Sprachsuche, Tastenliste, Wettersymbole) | ✅ 4/4 |
+| Python-Tests Debloat-Werkzeug (Parser, Schutzregeln, Bestätigungen, Journal, Restore) | ✅ 13/13 |
+| Signierter Release-Build | ❌ braucht deinen eigenen Schlüssel (INSTALL.md) |
+
+## Launcher auf der Box
+
+| Funktion | Ergebnis | Nachweis |
+|---|---|---|
+| Startbildschirm: Hintergrund, Uhrzeit 24 h, Datum, WLAN-Symbol mit Balken, Favoritenreihe | ✅ | Bildschirmfoto |
+| Fokus-Effekt (Vergrößerung + Rahmen), Startfokus auf erstem Favorit | ✅ | Bildschirmfoto |
+| D-Pad: Favoriten ↔ App-Menü-Knopf ↔ Zahnrad | ✅ | `input keyevent` |
+| Zurück auf dem Startbildschirm: keine Aktion | ✅ | oberste Activity bleibt TV Home |
+| Favorit starten (SmartTube) | ✅ | oberste Activity = SmartTube |
+| App-Menü: alle Apps alphabetisch, Favoriten markiert | ✅ | Bildschirmfoto |
+| Suche mit Bildschirmtastatur, Live-Filter („you“ → YouTube, YouTube Music) | ✅ | Bildschirmfoto |
+| Sprachsuche: Mikrofon öffnet die Google-Spracheingabe direkt (kein Auswahldialog) | ✅ | oberste Activity = Katniss VoiceInputActivity |
+| Sprachsuche mit gesprochenem Text bis zum Ergebnis | ⚠️ Logik per Unit-Test, echtes Sprechen nicht getestet |
+| Favorit hinzufügen (App-Menü → Menütaste), überlebt Beenden des Prozesses, wieder entfernen | ✅ | Bildschirmfotos |
+| Favoriten verschieben | ❌ |
+| Schnelleinstellungen (WLAN, Lautstärke, Stumm, Bild & Ton, Bildschirmschoner, Hintergrund, Android-Einstellungen) | ✅ angezeigt; einzelne Einträge nicht ausgelöst |
+| Launcher-Einstellungen (Zahnrad lang drücken), Hauptliste | ✅ | Bildschirmfoto |
+| Unterseiten der Einstellungen einzeln | ❌ |
+| Empfehlungsbereich nach unten | ⚠️ ohne eingerichtete Quelle passiert korrekt nichts; mit Quelle nicht getestet |
+| Jellyfin, Twitch, YouTube, Plex | ❌ noch keine Zugangsdaten/Server eingetragen |
+| Wetter | ❌ noch kein Ort gewählt |
+| Automatischer Hintergrundwechsel | ❌ |
+| Eigene Bilder | ❌ |
+| Arbeitsspeicher (PSS) | ✅ TV Home 66 MB (Debug) gegenüber Original-Launcher 152 MB |
+
+## Fernbedienung
+
+| Prüfung | Ergebnis |
+|---|---|
+| Alle Sondertasten erreichen einen Bedienungshilfen-Dienst vor der Firmware | ✅ (Test-Dienst, danach wieder ausgeschaltet und Einstellungen auf den alten Wert zurückgesetzt) |
+| Keycodes Netflix 5117, YouTube 5118, Prime 5116, Play 5122, TV = GUIDE | ✅ |
+| Langes Home sichtbar für den Dienst | ✅ |
+| Umbelegung mit dem fertigen Dienst „TV Home – Tastenbelegung“ | ❌ Dienst nicht eingeschaltet |
+| Home-Taste aus einer App heraus → TV Home | ❌ erst nach `home set` prüfbar |
+
+## Debloat-Werkzeug auf der Box
+
+| Prüfung | Ergebnis |
+|---|---|
+| `analyze` (nur lesend), Bericht ohne Seriennummer/BT-Adressen | ✅ |
+| `review`: alle Pakete eingestuft, keines „unbekannt“ | ✅ |
+| `apply`/`restore` an einem echten Paket | ❌ noch keine Zustimmung zu einem Paket |
+| `home set`/`home reset` | ❌ noch keine Zustimmung |
+
+## Noch offen (braucht dich)
+
+1. Zustimmung zu `home set`, danach Home aus Apps heraus und Verhalten nach Neustart prüfen.
+2. Zustimmung zu einem Neustart der Box.
+3. Optional ein Probe-Paket aus Kategorie 1 deaktivieren und mit `restore --all` zurückholen.
+4. Jellyfin-Server-Adresse (und bei Bedarf Twitch-/YouTube-Zugangsdaten), Wetter-Ort.
+5. Eigenen Release-Schlüssel anlegen.
