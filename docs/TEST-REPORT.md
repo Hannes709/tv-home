@@ -67,6 +67,7 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | Home zweimal mit der echten Fernbedienung → Apps-Übersicht | ✅ vom Nutzer bestätigt |
 | YouTube: Anmeldung per Code, Reihe „Neu von deinen Abos“ | ✅ Bildschirmfoto |
 | YouTube: getrennte Reihen „Live von deinen Abos“, „Neue Videos deiner Abos“, „Empfohlen“ | ✅ Bildschirmfoto |
+| YouTube: „Empfohlen“ und „Empfohlene Shorts“ getrennt | ✅ Bildschirmfoto |
 | Neue Unterreihen werden bei bestehender Einrichtung automatisch eingeschaltet | ✅ (Einstellung danach `live, subs, recommended`) |
 | Twitch: Anmeldung per Code, Reihe „Gefolgt & live“ | ✅ Bildschirmfoto |
 | Twitch-Kachel startet den Live-Stream in der Twitch-App (`twitch://stream/…`) | ✅ Bildschirmfoto |

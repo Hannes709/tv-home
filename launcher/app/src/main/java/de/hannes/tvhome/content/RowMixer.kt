@@ -9,7 +9,7 @@ object RowMixer {
     const val CONTINUE = "mix:continue"
     const val FOR_YOU = "mix:foryou"
     private val continueKinds = listOf("resume", "ondeck", "nextup")
-    private val forYouKinds = listOf("suggestions", "followed", "live", "subs", "recommended", "latest", "recent", "popular", "top")
+    private val forYouKinds = listOf("suggestions", "followed", "live", "subs", "recommended", "latest", "recent", "popular", "top", "recshorts")
 
     private fun kind(key: String) = key.substringAfter(':')
     private fun source(key: String) = key.substringBefore(':')

@@ -83,3 +83,15 @@ class RowMixerTest {
         org.junit.Assert.assertEquals(listOf("prime:app"), out.map { it.key })
     }
 }
+
+class DurationTest {
+    @Test fun isoDurations() {
+        val d = { s: String -> de.hannes.tvhome.content.isoDurationSeconds(s) }
+        assertEquals(59L, d("PT59S"))
+        assertEquals(180L, d("PT3M"))
+        assertEquals(3723L, d("PT1H2M3S"))
+        assertEquals(93600L, d("P1DT2H"))
+        assertEquals(0L, d("P0D"))
+        assertNull(d("garbage"))
+    }
+}

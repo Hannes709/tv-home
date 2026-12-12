@@ -88,12 +88,17 @@ Danach gibt es diese YouTube-Reihen (einzeln abschaltbar unter Content-Anbieter 
 |---|---|---|
 | Live von deinen Abos | Kanäle, die du abonniert hast und die gerade live sind | an |
 | Neue Videos deiner Abos | neueste Uploads deiner Abos, ohne Livestreams und angekündigte Premieren | an |
-| Empfohlen | **Annäherung:** die beliebtesten Videos in Deutschland aus den (bis zu drei) Kategorien, in denen deine Abos am meisten posten – ohne Kanäle, die du schon abonniert hast | an |
+| Empfohlen | **Annäherung:** die beliebtesten Videos in Deutschland aus den (bis zu drei) Kategorien, in denen deine Abos am meisten posten – ohne Kanäle, die du schon abonniert hast; ohne Shorts | an |
+| Empfohlene Shorts | dieselbe Auswahl, nur die Shorts | an |
 | Beliebt in Deutschland | die allgemeinen YouTube-Trends | aus |
 
 Ehrlich zu „Empfohlen“: YouTube gibt den persönlichen Startseiten-Feed und den Wiedergabeverlauf
 über die offizielle Schnittstelle nicht heraus. Die Reihe ist deshalb nicht dieselbe wie die
 Startseite in der YouTube-App, sondern nur aus deinen Abos abgeleitet.
+
+Auch Shorts kennzeichnet die Schnittstelle nicht. TV Home zählt ein Video als Short, wenn es
+höchstens 3 Minuten lang ist (die Höchstlänge von Shorts) oder „#shorts“ im Titel bzw. in der
+Beschreibung steht. Ein normales Video von bis zu 3 Minuten kann deshalb bei den Shorts landen.
 
 Alle Reihen erscheinen zusätzlich gemischt unter „Für dich empfohlen“. Ein Klick spielt das Video in
 SmartTube ab. Kontingent: etwa 35 bis 40 von 10.000 kostenlosen Einheiten pro Aktualisierung

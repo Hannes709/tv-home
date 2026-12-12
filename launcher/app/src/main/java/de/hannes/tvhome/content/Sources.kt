@@ -34,6 +34,13 @@ private fun installed(ctx: Context, pkg: String) = runCatching { ctx.packageMana
 
 private fun JSONArray.objects(): List<JSONObject> = (0 until length()).map { getJSONObject(it) }
 
+/** ISO-8601 duration as used by the YouTube API ("PT1H2M3S", "P1DT2H") in seconds, null if unparsable. */
+internal fun isoDurationSeconds(d: String): Long? {
+    val m = Regex("""^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$""").matchEntire(d) ?: return null
+    val (days, h, min, sec) = m.destructured
+    return listOf(days to 86400L, h to 3600L, min to 60L, sec to 1L).sumOf { (v, f) -> (v.toLongOrNull() ?: 0L) * f }
+}
+
 // ================================================================ Jellyfin ===================
 /**
  * Jellyfin REST API (official, documented at api.jellyfin.org). Sign-in with Quick Connect.
@@ -275,7 +282,8 @@ class YouTubeSource(ctx: Context, prefs: Prefs, vault: TokenVault) : ContentSour
     override val subRows = listOf(
         SubRow("live", "Live von deinen Abos", addedLater = true),
         SubRow("subs", "Neue Videos deiner Abos"),
-        SubRow("recommended", "Empfohlen (Beliebtes in deinen Themen, ohne deine Abos)", addedLater = true),
+        SubRow("recommended", "Empfohlen: Videos (Beliebtes in deinen Themen, ohne deine Abos)", addedLater = true),
+        SubRow("recshorts", "Empfohlen: Shorts", addedLater = true),
         SubRow("popular", "Beliebt in Deutschland", defaultOn = false),
     )
     private val scope = "https://www.googleapis.com/auth/youtube.readonly"
@@ -370,8 +378,12 @@ class YouTubeSource(ctx: Context, prefs: Prefs, vault: TokenVault) : ContentSour
             rows += ContentRow("youtube:subs", "YouTube · Neue Videos deiner Abos",
                 subVideos.filter { broadcast(it) == "none" }.take(cfg.limit).map { video(it.getString("id"), it.getJSONObject("snippet")) })
         }
-        if ("recommended" in cfg.rows) {
-            rows += ContentRow("youtube:recommended", "YouTube · Empfohlen", recommended(subVideos, subscribed, cfg.limit))
+        if ("recommended" in cfg.rows || "recshorts" in cfg.rows) {
+            val rec = recommended(subVideos, subscribed)
+            val (shorts, videos) = rec.partition(::isShort)
+            fun items(l: List<JSONObject>) = l.take(cfg.limit).map { video(it.getString("id"), it.getJSONObject("snippet")) }
+            if ("recommended" in cfg.rows) rows += ContentRow("youtube:recommended", "YouTube · Empfohlen", items(videos))
+            if ("recshorts" in cfg.rows) rows += ContentRow("youtube:recshorts", "YouTube · Empfohlene Shorts", items(shorts))
         }
         if ("popular" in cfg.rows) {
             rows += ContentRow("youtube:popular", "YouTube · Beliebt", api("videos?part=snippet&chart=mostPopular&regionCode=$region&maxResults=${cfg.limit}")
@@ -383,23 +395,33 @@ class YouTubeSource(ctx: Context, prefs: Prefs, vault: TokenVault) : ContentSour
     /**
      * Most popular videos in the (up to three) categories your subscriptions post in most, without
      * channels you already subscribe to, interleaved. Some categories have no chart: skipped.
+     * One call per category (1 unit each, up to 50 videos).
      */
-    private suspend fun recommended(subVideos: List<JSONObject>, subscribed: Set<String>, limit: Int): List<ContentItem> = coroutineScope {
+    private suspend fun recommended(subVideos: List<JSONObject>, subscribed: Set<String>): List<JSONObject> = coroutineScope {
         val cats = subVideos.mapNotNull { it.getJSONObject("snippet").optString("categoryId").ifEmpty { null } }
             .groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(3).map { it.key }
         val perCat = cats.map { cat ->
             async { runCatching {
-                api("videos?part=snippet&chart=mostPopular&regionCode=$region&videoCategoryId=$cat&maxResults=25").getJSONArray("items").objects()
+                api("videos?part=snippet,contentDetails&chart=mostPopular&regionCode=$region&videoCategoryId=$cat&maxResults=50").getJSONArray("items").objects()
                     .filter { it.getJSONObject("snippet").optString("channelId") !in subscribed }
             }.getOrDefault(emptyList()) }
         }.map { it.await() }
-        val out = LinkedHashMap<String, ContentItem>()
-        var i = 0
-        while (out.size < limit && perCat.any { i < it.size }) {
-            for (list in perCat) list.getOrNull(i)?.let { out.putIfAbsent(it.getString("id"), video(it.getString("id"), it.getJSONObject("snippet"))) }
-            i++
-        }
-        out.values.take(limit)
+        val out = LinkedHashMap<String, JSONObject>()
+        val longest = perCat.maxOfOrNull { it.size } ?: 0
+        for (i in 0 until longest) for (list in perCat) list.getOrNull(i)?.let { out.putIfAbsent(it.getString("id"), it) }
+        out.values.toList()
+    }
+
+    /**
+     * The API has no "is a Short" flag. Heuristic: at most 3 minutes long (YouTube's Shorts limit)
+     * or tagged #shorts in title/description. A normal video of up to 3 minutes can land among the
+     * Shorts; that is documented.
+     */
+    private fun isShort(v: JSONObject): Boolean {
+        val sn = v.getJSONObject("snippet")
+        if ((sn.optString("title") + " " + sn.optString("description")).contains("#shorts", ignoreCase = true)) return true
+        val secs = isoDurationSeconds(v.optJSONObject("contentDetails")?.optString("duration") ?: return false) ?: return false
+        return secs in 1..180
     }
 
     private fun video(id: String, s: JSONObject, live: Boolean = false): ContentItem {
