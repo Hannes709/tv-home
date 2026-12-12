@@ -44,3 +44,42 @@ class LogicTest {
         assertEquals("•", Weather.symbol(12345, true))
     }
 }
+
+class LocalNetTest {
+    @org.junit.Test fun homeNetworkAllowsHttp() {
+        val local = listOf("192.168.178.10", "10.0.0.5", "172.16.1.1", "172.31.255.1", "127.0.0.1", "localhost",
+            "nas", "jellyfin.local", "server.fritz.box", "fd12::1", "[fe80::1]", "100.101.1.2")
+        local.forEach { org.junit.Assert.assertEquals(it, true, de.hannes.tvhome.net.LocalNet.isLocalName(it)) }
+        listOf("8.8.8.8", "172.32.0.1", "192.169.1.1", "2001:db8::1").forEach {
+            org.junit.Assert.assertEquals(it, false, de.hannes.tvhome.net.LocalNet.isLocalName(it))
+        }
+        // public names need a DNS check
+        org.junit.Assert.assertNull(de.hannes.tvhome.net.LocalNet.isLocalName("example.com"))
+    }
+}
+
+class RowMixerTest {
+    private fun item(id: String) = de.hannes.tvhome.content.ContentItem(id, id, launch = de.hannes.tvhome.content.LaunchSpec.app("x"))
+    private fun row(key: String, vararg ids: String) = de.hannes.tvhome.content.ContentRow(key, key, ids.map { item(it) })
+    private val M = de.hannes.tvhome.content.RowMixer
+
+    @org.junit.Test fun continueMergesResumeAcrossSourcesRoundRobin() {
+        val rows = listOf(row("jellyfin:resume", "j1", "j2", "j3"), row("jellyfin:latest", "jl"), row("plex:ondeck", "p1"))
+        val out = M.arrange(rows, continueRow = true, forYouRow = true, providerRows = false)
+        org.junit.Assert.assertEquals(listOf("mix:continue", "mix:foryou"), out.map { it.key })
+        org.junit.Assert.assertEquals(listOf("j1", "p1", "j2", "j3"), out[0].items.map { it.id })
+        org.junit.Assert.assertEquals(listOf("jl"), out[1].items.map { it.id })
+    }
+
+    @org.junit.Test fun duplicatesRemovedAndLimitKept() {
+        val rows = listOf(row("jellyfin:resume", "a", "b"), row("jellyfin:nextup", "b", "c"))
+        org.junit.Assert.assertEquals(listOf("a", "b", "c"), M.mix(rows, listOf("resume", "nextup"), 10).map { it.id })
+        org.junit.Assert.assertEquals(2, M.mix(rows, listOf("resume", "nextup"), 2).size)
+    }
+
+    @org.junit.Test fun emptyMixedRowsAreLeftOutProviderRowsKept() {
+        val rows = listOf(row("prime:app", "open"))
+        val out = M.arrange(rows, true, true, true)
+        org.junit.Assert.assertEquals(listOf("prime:app"), out.map { it.key })
+    }
+}

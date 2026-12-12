@@ -6,7 +6,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
-import java.net.URL
 import java.net.URLEncoder
 
 class HttpException(val code: Int, message: String) : IOException(message)
@@ -23,12 +22,11 @@ object Http {
         contentType: String = "application/json",
         timeoutMs: Int = 10_000,
     ): String = withContext(Dispatchers.IO) {
-        val c = URL(url).openConnection() as HttpURLConnection
+        val c = LocalNet.open(url)
         try {
             c.requestMethod = method
             c.connectTimeout = timeoutMs
             c.readTimeout = timeoutMs
-            c.instanceFollowRedirects = true
             c.setRequestProperty("User-Agent", USER_AGENT)
             c.setRequestProperty("Accept", "application/json")
             headers.forEach { (k, v) -> c.setRequestProperty(k, v) }

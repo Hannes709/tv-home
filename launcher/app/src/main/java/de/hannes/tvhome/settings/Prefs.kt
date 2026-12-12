@@ -107,6 +107,8 @@ class Prefs(context: Context) {
     var animMenu by BoolPref(K_ANIM_MENU, true)
     var animRows by BoolPref(K_ANIM_ROWS, true)
     var focusScale by IntPref(K_FOCUS_SCALE, 110)               // 100..120 %
+    /** Vertical position of the favourites row (top of the row, % of screen height). */
+    var favoritesPosition by IntPref(K_FAV_POS, 66)              // 40..75 %
 
     // ---- app menu -----------------------------------------------------------------------------
     var appMenuColumns by IntPref(K_MENU_COLS, 5)
@@ -114,6 +116,9 @@ class Prefs(context: Context) {
 
     // ---- content rows -------------------------------------------------------------------------
     var contentShowErrors by BoolPref(K_CONTENT_ERRORS, true)
+    var contentContinueRow by BoolPref("content.mix.continue", true)
+    var contentForYouRow by BoolPref("content.mix.foryou", true)
+    var contentProviderRows by BoolPref("content.providerRows", true)
     var sourceOrder: List<String>
         get() = list(K_SOURCE_ORDER)
         set(v) = setList(K_SOURCE_ORDER, v)
@@ -183,6 +188,7 @@ class Prefs(context: Context) {
         private const val K_ANIM_MENU = "anim.menu"
         private const val K_ANIM_ROWS = "anim.rows"
         private const val K_FOCUS_SCALE = "anim.focusScale"
+        private const val K_FAV_POS = "home.favoritesPosition"
         private const val K_MENU_COLS = "menu.columns"
         private const val K_MENU_NAMES = "menu.names"
         private const val K_CONTENT_ERRORS = "content.showErrors"

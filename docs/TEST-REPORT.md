@@ -17,7 +17,7 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 |---|---|
 | `assembleDebug`, `assembleRelease` | ✅ ohne Fehler |
 | Reproduzierbar: 2× `clean assembleRelease`, SHA-256 des unsignierten APK | ✅ identisch (`bf944be0…7e50`) |
-| Kotlin-Unit-Tests (Suche, Sprachsuche, Tastenliste, Wettersymbole) | ✅ 4/4 |
+| Kotlin-Unit-Tests (Suche, Sprachsuche, Tasten, Wetter, Heimnetz-Prüfung, Sammelreihen) | ✅ 8/8 |
 | Python-Tests Debloat-Werkzeug (Parser, Schutzregeln, Bestätigungen, Journal, Restore) | ✅ 14/14 |
 | Signierter Release-Build | ❌ braucht deinen eigenen Schlüssel (INSTALL.md) |
 
@@ -39,7 +39,10 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | Schnelleinstellungen (WLAN, Lautstärke, Stumm, Bild & Ton, Bildschirmschoner, Hintergrund, Android-Einstellungen) | ✅ angezeigt; einzelne Einträge nicht ausgelöst |
 | Launcher-Einstellungen (Zahnrad lang drücken), Hauptliste | ✅ | Bildschirmfoto |
 | Unterseiten der Einstellungen einzeln | ❌ |
-| Empfehlungsbereich nach unten | ⚠️ ohne eingerichtete Quelle passiert korrekt nichts; mit Quelle nicht getestet |
+| Empfehlungsbereich nach unten ohne Quelle: Kachel „Anbieter einrichten“ öffnet die Anbieter-Einstellungen | ✅ Bildschirmfoto |
+| Sammelreihen „Fortsetzen“/„Für dich empfohlen“ | ⚠️ Logik per Unit-Test, mit echten Daten nicht getestet |
+| Jellyfin über `http://` im Heimnetz | ⚠️ Netzwerk-Konfiguration im APK geprüft, Adressprüfung per Unit-Test; echter Server nicht getestet |
+| Favoritenreihe tiefer (66 %, einstellbar 40–75 %) | ✅ Bildschirmfoto |
 | Jellyfin, Twitch, YouTube, Plex | ❌ noch keine Zugangsdaten/Server eingetragen |
 | Wetter | ❌ noch kein Ort gewählt |
 | Automatischer Hintergrundwechsel | ❌ |

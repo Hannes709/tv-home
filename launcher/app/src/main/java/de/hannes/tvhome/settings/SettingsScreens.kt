@@ -80,6 +80,7 @@ class SettingsScreens(private val a: SettingsActivity) {
                 "Wird im dynamischen Modus verwendet, wenn kein Bild aktiv ist."),
             Item.Choice("Hintergrundfarbe (einfarbig)", { bgColors }, { "${p.fixedBgColor}" }, { p.fixedBgColor = it.toInt() }),
             Item.Slider("Fokus-Vergrößerung", 100, 120, 2, { p.focusScale }, { p.focusScale = it }) { "$it %" },
+            Item.Slider("Höhe der Favoritenreihe", 40, 75, 2, { p.favoritesPosition }, { p.favoritesPosition = it }) { "$it % von oben" },
         )
     }
 
@@ -195,7 +196,12 @@ class SettingsScreens(private val a: SettingsActivity) {
     private fun content(): Screen = Screen("Content-Anbieter", "Jeder Anbieter bekommt eigene Reihen unter den Favoriten. Daten werden nur geladen, während der Startbildschirm sichtbar ist.") {
         app.content.ordered().map { s ->
             Item.Nav(s.name, { (if (s.config.enabled) "An" else "Aus") + " · " + s.status() }) { source(s) }
-        } + listOf(Item.Toggle("Fehler in den Reihen anzeigen", "z. B. \"Jellyfin: nicht erreichbar\"", { p.contentShowErrors }, { p.contentShowErrors = it }))
+        } + listOf(
+            Item.Header("Reihen"),
+            Item.Toggle("Fortsetzen", "Weiterschauen aus allen Anbietern (Jellyfin, Plex) in einer Reihe", { p.contentContinueRow }, { p.contentContinueRow = it }),
+            Item.Toggle("Für dich empfohlen", "Empfehlungen, Neues und Live aus allen Anbietern gemischt", { p.contentForYouRow }, { p.contentForYouRow = it }),
+            Item.Toggle("Eigene Reihe je Anbieter", "Zusätzlich darunter, z. B. \"Jellyfin · Zuletzt hinzugefügt\"", { p.contentProviderRows }, { p.contentProviderRows = it }),
+            Item.Toggle("Fehler in den Reihen anzeigen", "z. B. \"Jellyfin: nicht erreichbar\"", { p.contentShowErrors }, { p.contentShowErrors = it }))
     }
 
     private fun setCfg(s: ContentSource, f: (SourceConfig) -> SourceConfig) { p.setSourceConfig(s.id, f(s.config)) }

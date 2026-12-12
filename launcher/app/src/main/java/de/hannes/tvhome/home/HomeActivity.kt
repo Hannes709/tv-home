@@ -25,6 +25,8 @@ import de.hannes.tvhome.TvHomeApp
 import de.hannes.tvhome.apps.AppEntry
 import de.hannes.tvhome.apps.AppMenuActivity
 import de.hannes.tvhome.content.ContentItem
+import de.hannes.tvhome.content.LaunchSpec
+import de.hannes.tvhome.content.RowMixer
 import de.hannes.tvhome.keys.Actions
 import de.hannes.tvhome.keys.KeyLog
 import de.hannes.tvhome.keys.KeyRemapService
@@ -147,7 +149,10 @@ class HomeActivity : Activity() {
         favBlock.addView(favRow, llp(MATCH, th + dp(28)))
         downHint = text(14f, withAlpha(Theme.overWallpaper(prefs), 0.7f)).apply { text = "▾  Empfehlungen" }
         favBlock.addView(downHint, llp(WRAP, WRAP).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = dp(18) })
-        top.addView(favBlock, lp(MATCH, WRAP, Gravity.TOP).apply { topMargin = (sh * 0.50f).toInt() })
+        // label + row + hint must stay on screen, however low the row is set
+        val blockH = dp(26) + th + dp(28) + dp(44)
+        val favTop = (sh * prefs.favoritesPosition / 100f).toInt() - dp(26)
+        top.addView(favBlock, lp(MATCH, WRAP, Gravity.TOP).apply { topMargin = favTop.coerceIn(dp(120), sh - blockH - dp(12)) })
 
         // --- content rows below the fold
         contentSection = LinearLayout(this).apply {
@@ -170,7 +175,7 @@ class HomeActivity : Activity() {
         favRow.post { focusFavorites() }
     }
 
-    private fun signature() = listOf(prefs.themeMode, prefs.colorMode, prefs.accentColor, prefs.focusScale, prefs.clock24h,
+    private fun signature() = listOf(prefs.themeMode, prefs.colorMode, prefs.accentColor, prefs.focusScale, prefs.favoritesPosition, prefs.clock24h,
         prefs.wallpaperSource, prefs.wallpaperBrightness, prefs.wallpaperDim, prefs.wallpaperFit, prefs.fixedBgColor,
         prefs.wallpaperExcluded, prefs.wallpaperAuto, prefs.wallpaperIntervalMin, prefs.weatherEnabled, prefs.weatherFahrenheit).joinToString("|")
 
@@ -401,8 +406,12 @@ class HomeActivity : Activity() {
     private fun renderContent() {
         val wanted = LinkedHashMap<String, Pair<String, List<ContentItem>>>()
         val notes = mutableListOf<String>()
-        for ((src, st) in app.content.visibleRows()) {
-            for (r in st.rows) wanted[r.key] = r.title to r.items
+        val visible = app.content.visibleRows()
+        val all = visible.flatMap { it.second.rows }
+        for (r in RowMixer.arrange(all, prefs.contentContinueRow, prefs.contentForYouRow, prefs.contentProviderRows))
+            wanted[r.key] = r.title to r.items
+        if (visible.isEmpty()) wanted["setup"] = "Empfehlungen" to listOf(setupItem())
+        for ((src, st) in visible) {
             if (st.rows.isEmpty()) when {
                 st.loading -> notes += "${src.name}: wird geladen …"
                 st.error != null && prefs.contentShowErrors -> notes += "${src.name}: ${st.error}"
@@ -434,6 +443,11 @@ class HomeActivity : Activity() {
         downHint.visibility = if (wanted.isNotEmpty()) View.VISIBLE else View.INVISIBLE
         if (wanted.isEmpty() && inContent) showTop(focus = true)
     }
+
+    /** Shown below the favourites while no provider is set up, so "Down" leads somewhere useful. */
+    private fun setupItem() = ContentItem("setup", "Anbieter einrichten", "Jellyfin, YouTube, Twitch, Plex …",
+        launch = LaunchSpec(action = Intent.ACTION_MAIN, component = "$packageName/${SettingsActivity::class.java.name}",
+            extras = mapOf(SettingsActivity.EXTRA_SCREEN to "content")))
 
     private fun newRow(): RowHolder {
         val v = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false }

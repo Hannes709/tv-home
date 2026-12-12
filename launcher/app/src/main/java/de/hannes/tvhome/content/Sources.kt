@@ -51,7 +51,7 @@ class JellyfinSource(ctx: Context, prefs: Prefs, vault: TokenVault) : ContentSou
 
     var server: String
         get() = prefs.str("jellyfin.server", "")
-        set(v) = prefs.setStr("jellyfin.server", v.trim().trimEnd('/'))
+        set(v) = prefs.setStr("jellyfin.server", v.trim().trimEnd('/').let { if (it.isEmpty() || "://" in it) it else "http://$it" })
     private val userId get() = prefs.str("jellyfin.userId", "")
     private val token get() = vault.get("jellyfin.token")
     private val deviceId: String get() = prefs.str("jellyfin.deviceId", "").ifEmpty {

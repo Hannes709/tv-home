@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android cannot limit cleartext to IP ranges, so it is allowed here in general and restricted in
+  code: de.hannes.tvhome.net.LocalNet refuses http:// to anything outside the home network.
+  Only system CAs are trusted (no user-installed certificates).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

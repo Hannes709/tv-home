@@ -17,8 +17,6 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.InputStream
-import java.net.HttpURLConnection
-import java.net.URL
 import java.security.MessageDigest
 
 /**
@@ -53,7 +51,7 @@ class ImageLoader(context: Context) {
     private suspend fun fetch(url: String, w: Int, h: Int): Bitmap? = withContext(Dispatchers.IO) {
         val f = File(diskDir, sha1(url))
         if (!f.exists() || f.length() == 0L) {
-            val c = URL(url).openConnection() as HttpURLConnection
+            val c = runCatching { de.hannes.tvhome.net.LocalNet.open(url) }.getOrNull() ?: return@withContext null
             c.connectTimeout = 8000; c.readTimeout = 10000
             c.setRequestProperty("User-Agent", Http.USER_AGENT)
             try {

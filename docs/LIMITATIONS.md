@@ -14,6 +14,10 @@ Ehrlich aufgeschrieben, was nicht geht oder nur eingeschränkt geht – und waru
 - **Twitch, Plex**: auf der Box nicht installiert; die Reihen funktionieren, das Abspielen braucht
   die jeweilige App.
 - Es wird nichts von Webseiten ausgelesen (kein Scraping).
+- Die Android-TV-Systemreihe „Weiterschauen“ anderer Apps ist nicht lesbar (Systemberechtigung);
+  „Fortsetzen“ und „Für dich empfohlen“ kommen aus den in TV Home eingerichteten Anbietern.
+- `http://` ist nur zu Heimnetz-Adressen erlaubt; das prüft TV Home selbst, weil Android
+  unverschlüsseltes HTTP nicht auf Adressbereiche beschränken kann.
 
 ## Hintergründe
 

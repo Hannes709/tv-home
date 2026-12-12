@@ -1,7 +1,18 @@
 # Content-Anbieter einrichten
 
 Empfehlungsreihen erscheinen erst, wenn du auf dem Startbildschirm von den Favoriten **nach
-unten** drückst. Ist keine Quelle eingerichtet, passiert dort nichts.
+unten** drückst. Ist noch keine Quelle eingerichtet, steht dort die Kachel „Anbieter einrichten“.
+
+Wie beim klassischen Android TV gibt es oben zwei Sammelreihen (einzeln abschaltbar):
+
+- **Fortsetzen** – Weiterschauen und nächste Folgen aus Jellyfin und Plex, abwechselnd gemischt.
+- **Für dich empfohlen** – Empfehlungen und Neues aus Jellyfin, deine Twitch-Kanäle live, neue
+  Videos deiner YouTube-Abos, zuletzt hinzugefügt in Plex.
+
+Darunter folgt optional je Anbieter eine eigene Reihe. Die systemweite Android-TV-Reihe
+„Weiterschauen“ anderer Apps (z. B. von Netflix oder SmartTube) kann ein normaler Launcher nicht
+lesen – dafür ist eine Systemberechtigung nötig. Deshalb stammen beide Reihen aus den hier
+eingerichteten Anbietern.
 
 Alle Quellen nutzen nur **offizielle Schnittstellen** mit Anmeldung direkt am Fernseher
 (Code am Handy bestätigen). Es werden **keine Passwörter** gespeichert, nur die Zugangs-Tokens –
@@ -26,7 +37,9 @@ Netflix und Google TV werden bewusst nicht eingebunden.
 
 ## Jellyfin
 
-1. Server-Adresse eintragen, z. B. `http://192.168.178.10:8096`.
+1. Server-Adresse eintragen, z. B. `http://192.168.178.10:8096` (ohne `http://` ergänzt TV Home es).
+   Unverschlüsseltes `http://` ist nur zu Adressen im Heimnetz erlaubt (192.168.x.x, 10.x.x.x,
+   172.16–31.x.x, Namen wie `nas` oder `*.local`/`*.fritz.box`); ins Internet nur `https://`.
 2. **Anmelden** → der Fernseher zeigt einen Quick-Connect-Code.
 3. In der Jellyfin-App am Handy oder im Browser: Benutzer → Quick Connect → Code eingeben.
    (Quick Connect muss im Server-Dashboard unter Allgemein aktiviert sein.)
