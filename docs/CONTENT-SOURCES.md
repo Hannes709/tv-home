@@ -56,12 +56,33 @@ eine andere App, die ihn öffnen kann; gibt es keine, erscheint ein kurzer Hinwe
 
 ## YouTube (eigenes Google-Cloud-Projekt nötig, kostenlos)
 
-1. <https://console.cloud.google.com> → neues Projekt.
-2. „APIs & Dienste“ → Bibliothek → **YouTube Data API v3** aktivieren.
-3. OAuth-Zustimmungsbildschirm: Typ „Extern“, Status „Test“, dein Google-Konto als Testnutzer.
-4. Anmeldedaten → OAuth-Client-ID → Typ **„Fernseher und Geräte mit begrenzter Eingabe“**.
-5. Client-ID und Client-Secret in TV Home eintragen (das Secret wird verschlüsselt gespeichert).
-6. **Anmelden** → auf dem Handy `google.com/device` öffnen und den Code eingeben.
+1. <https://console.cloud.google.com> öffnen, oben **Neues Projekt** anlegen (Name z. B. „TV Home“).
+2. „APIs & Dienste“ → **Bibliothek** → „YouTube Data API v3“ → **Aktivieren**.
+3. **Google Auth Platform** (früher „OAuth-Zustimmungsbildschirm“) → **Jetzt starten**:
+   App-Name „TV Home“, deine E-Mail als Support-Adresse, Zielgruppe **Extern**, Kontakt-E-Mail,
+   zustimmen, erstellen.
+4. Unter **Zielgruppe** (Audience) dein Google-Konto als **Testnutzer** hinzufügen.
+   Optional stattdessen **App veröffentlichen**: Dann läuft die Anmeldung nicht nach 7 Tagen ab;
+   Google zeigt bei der Anmeldung den Hinweis „App nicht überprüft“, den du mit „Erweitert →
+   Weiter zu TV Home“ bestätigst (für den Eigengebrauch ausreichend, keine Prüfung nötig).
+5. **Clients** → **Client erstellen** → Anwendungstyp **„Fernseher und Geräte mit begrenzter
+   Eingabe“** (TVs and Limited Input devices) → Name „WZONE“ → erstellen. Client-ID und
+   Client-Secret anzeigen lassen.
+6. Am Fernseher: TV Home → Launcher-Einstellungen → Content-Anbieter → YouTube / SmartTube →
+   **OAuth-Client-ID** und **OAuth-Client-Secret** eintragen.
+
+   Tipp statt Bildschirmtastatur: Eingabefeld am Fernseher öffnen, dann am PC (ADB verbunden)
+   den Wert eintippen lassen und am Fernseher bestätigen:
+
+   ```powershell
+   adb -s <box-ip>:<port> shell input text "<wert>"
+   ```
+
+7. **Anmelden** → auf dem Handy `google.com/device` öffnen, den angezeigten Code eingeben, dein
+   Konto wählen und „YouTube-Konto ansehen“ erlauben. Nach wenigen Sekunden steht dort „Angemeldet“.
+
+Die Reihe „Neu von deinen Abos“ erscheint dann unter „Für dich empfohlen“ und – falls „Eigene
+Reihe je Anbieter“ an ist – als eigene Reihe. Ein Klick spielt das Video in SmartTube ab.
 
 Ehrliche Grenzen: Die API liefert **keinen** persönlichen YouTube-Startseiten-Feed. TV Home zeigt
 deshalb neue Videos deiner Abos (bis zu 30 Kanäle) und optional die beliebten Videos der Region.
