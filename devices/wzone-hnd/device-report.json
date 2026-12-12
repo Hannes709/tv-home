@@ -1,0 +1,4340 @@
+{
+ "collectedAt": "2026-12-12T19:06:40",
+ "cpu": {
+  "cores": 4,
+  "hardware": null,
+  "parts": [
+   "0xd05"
+  ]
+ },
+ "display": {
+  "density": "Physical density: 320",
+  "size": "Physical size: 1920x1080"
+ },
+ "features": [
+  "android.hardware.audio.output",
+  "android.hardware.bluetooth",
+  "android.hardware.bluetooth_le",
+  "android.hardware.camera.any",
+  "android.hardware.camera.external",
+  "android.hardware.ethernet",
+  "android.hardware.gamepad",
+  "android.hardware.hardware_keystore=300",
+  "android.hardware.hdmi.cec",
+  "android.hardware.keystore.app_attest_key",
+  "android.hardware.location",
+  "android.hardware.location.network",
+  "android.hardware.opengles.aep",
+  "android.hardware.ram.normal",
+  "android.hardware.screen.landscape",
+  "android.hardware.security.model.compatible",
+  "android.hardware.type.television",
+  "android.hardware.usb.host",
+  "android.hardware.vulkan.compute",
+  "android.hardware.vulkan.level=1",
+  "android.hardware.vulkan.version=4206592",
+  "android.hardware.wifi",
+  "android.hardware.wifi.direct",
+  "android.hardware.wifi.passpoint",
+  "android.software.adoptable_storage",
+  "android.software.app_enumeration",
+  "android.software.app_widgets",
+  "android.software.autofill",
+  "android.software.backup",
+  "android.software.cant_save_state",
+  "android.software.cts",
+  "android.software.device_lock",
+  "android.software.erofs",
+  "android.software.file_based_encryption",
+  "android.software.incremental_delivery=2",
+  "android.software.input_methods",
+  "android.software.ipsec_tunnels",
+  "android.software.leanback",
+  "android.software.leanback_only",
+  "android.software.live_tv",
+  "android.software.opengles.deqp.level=132580097",
+  "android.software.sdksandbox.sdk_install_work_profile",
+  "android.software.securely_removes_users",
+  "android.software.verified_boot",
+  "android.software.voice_recognizers",
+  "android.software.vulkan.deqp.level=132580097",
+  "android.software.webview",
+  "com.amazon.amazonvideo.livingroom.feature.AV_TARGET",
+  "com.google.android.apps.mediashell.cast_core",
+  "com.google.android.apps.mediashell.vp9_mirror",
+  "com.google.android.feature.GLOBAL_ASSIST_TRIGGERING",
+  "com.google.android.feature.katniss.do_not_mute_standby",
+  "com.google.android.software.cast_receiver",
+  "com.google.android.tv.installed",
+  "droidlogic.software.netflix",
+  "nrdp.modelgroup",
+  "reqGlEsVersion=0x30002"
+ ],
+ "home_activity": [
+  "com.google.android.tvlauncher/.MainActivity"
+ ],
+ "input_devices": [
+  {
+   "identifier": "bus=0x0006, vendor=0x18d1, product=0x0100, version=0x0001, bluetoothAddress=<not set>",
+   "keyLayout": "/product/usr/keylayout/virtual-remote.kl",
+   "name": "virtual-remote"
+  },
+  {
+   "identifier": "bus=0x0005, vendor=0x0957, product=0x0006, version=0x0011, bluetoothAddress=<entfernt>",
+   "keyLayout": "/vendor/usr/keylayout/Vendor_0957_Product_0006.kl",
+   "name": "B21 Keyboard"
+  },
+  {
+   "identifier": "bus=0x0010, vendor=0x0001, product=0x0001, version=0x0100, bluetoothAddress=<not set>",
+   "keyLayout": "/vendor/usr/keylayout/Vendor_0001_Product_0001.kl",
+   "name": "vad_keypad"
+  },
+  {
+   "identifier": "bus=0x0010, vendor=0x0001, product=0x0001, version=0x0100, bluetoothAddress=<not set>",
+   "keyLayout": "/vendor/usr/keylayout/Vendor_0001_Product_0001.kl",
+   "name": "input_ethrcu"
+  },
+  {
+   "identifier": "bus=0x0010, vendor=0x1b8e, product=0x0cec, version=0x0001, bluetoothAddress=<not set>",
+   "keyLayout": "/system/usr/keylayout/Generic.kl",
+   "name": "cec_input"
+  },
+  {
+   "identifier": "bus=0x0010, vendor=0x0001, product=0x0001, version=0x0100, bluetoothAddress=<not set>",
+   "keyLayout": "/vendor/usr/keylayout/Vendor_0001_Product_0001.kl",
+   "name": "ir_keypad"
+  },
+  {
+   "identifier": "bus=0x0010, vendor=0x0002, product=0x0022, version=0x0100, bluetoothAddress=<not set>",
+   "keyLayout": "/vendor/usr/keylayout/Vendor_0002_Product_0022.kl",
+   "name": "gpio_keypad_sei"
+  },
+  {
+   "identifier": "bus=0x0003, vendor=0x17ef, product=0x608c, version=0x0111, bluetoothAddress=<not set>",
+   "keyLayout": "/system/usr/keylayout/Generic.kl",
+   "name": "LiteOn Lenovo Calliope USB Keyboard System Control"
+  },
+  {
+   "identifier": "bus=0x0003, vendor=0x17ef, product=0x608c, version=0x0111, bluetoothAddress=<not set>",
+   "keyLayout": "/system/usr/keylayout/Generic.kl",
+   "name": "LiteOn Lenovo Calliope USB Keyboard"
+  },
+  {
+   "identifier": "bus=0x0003, vendor=0x17ef, product=0x608c, version=0x0111, bluetoothAddress=<not set>",
+   "keyLayout": "/system/usr/keylayout/Generic.kl",
+   "name": "LiteOn Lenovo Calliope USB Keyboard Consumer Control"
+  },
+  {
+   "identifier": "bus=0x0010, vendor=0x0001, product=0x0001, version=0x0100, bluetoothAddress=<not set>",
+   "keyLayout": "/vendor/usr/keylayout/Vendor_0001_Product_0001.kl",
+   "name": "input_btrcu"
+  },
+  {
+   "identifier": "bus=0x0006, vendor=0x18d1, product=0x0100, version=0x0001, bluetoothAddress=<not set>",
+   "keyLayout": "/product/usr/keylayout/virtual-remote.kl",
+   "name": "virtual-remote"
+  },
+  {
+   "identifier": "bus=0x0006, vendor=0x18d1, product=0x0100, version=0x0001, bluetoothAddress=<not set>",
+   "keyLayout": "/system/usr/keylayout/Generic.kl",
+   "name": "virtual-search"
+  },
+  {
+   "identifier": "bus=0x0000, vendor=0x0000, product=0x0000, version=0x0000, bluetoothAddress=<not set>",
+   "keyLayout": "/system/usr/keylayout/Generic.kl",
+   "name": "Virtual"
+  }
+ ],
+ "memory_kB": {
+  "MemAvailable": 544212,
+  "MemFree": 222068,
+  "MemTotal": 1974352,
+  "SwapTotal": 393212
+ },
+ "packages": {
+  "android": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/framework/framework-res.apk",
+   "persistent": true,
+   "pkgFlags": [
+    "SYSTEM",
+    "PERSISTENT",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.textclassifier.icons"
+   ],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "android.autoinstalls.config.sei": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/TvPlayAutoInstallConfig_sub/TvPlayAutoInstallConfig_sub.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10041,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1"
+  },
+  "com.amazon.amazonvideo.livingroom": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~Ix70rsyt-GCfGq3hXkDmVw==/com.amazon.amazonvideo.livingroom-VSSuSzAuuOVROQCmTRIF7g==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "HAS_DOMAIN_URLS",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "com.amazon.amazonvideo.livingroom.mobileadsinitprovider",
+    "com.amazon.amazonvideo.livingroom.provider",
+    "com.amazon.amazonvideo.livingroom.scoobe.provider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10040,
+   "usesLibraries": [],
+   "versionCode": 606024150,
+   "versionName": "6.24.15+v16.0.1.422-allAbis"
+  },
+  "com.android.adservices.api": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.adservices/priv-app/AdServicesApk@UKG3.240613.001/AdServicesApk.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.adservices.provider.asyncregistration",
+    "com.android.adservices.provider.trigger"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10080,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.backupconfirm": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/BackupRestoreConfirmation/BackupRestoreConfirmation.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10017,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.bluetooth": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.btservices/app/Bluetooth@UKG3.240613.001/Bluetooth.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.bluetooth.avrcpcontroller.AvrcpCoverArtProvider",
+    "com.android.bluetooth.map.MmsFileProvider",
+    "com.android.bluetooth.opp"
+   ],
+   "sharedUser": "android.uid.bluetooth",
+   "system": true,
+   "uid": 1002,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.cameraextensions": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10031,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.captiveportallogin": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/CaptivePortalLogin/CaptivePortalLogin.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "com.android.captiveportallogin.fileprovider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10033,
+   "usesLibraries": [],
+   "versionCode": 340090000,
+   "versionName": "14"
+  },
+  "com.android.certinstaller": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/CertInstaller/CertInstaller.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10035,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.companiondevicemanager": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/CompanionDeviceManager/CompanionDeviceManager.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10037,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.connectivity.resources": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.tethering/priv-app/ServiceConnectivityResources@UKG3.240613.001/ServiceConnectivityResources.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10082,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "S-initial"
+  },
+  "com.android.cts.ctsshim": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.apex.cts.shim/app/CtsShim@MASTER/CtsShim.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": "com.android.cts.ctsshim",
+   "system": true,
+   "uid": 10072,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14-10093150"
+  },
+  "com.android.cts.priv.ctsshim": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.apex.cts.shim/priv-app/CtsShimPriv@MASTER/CtsShimPriv.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10071,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14-10093150"
+  },
+  "com.android.devicelockcontroller": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.devicelock/priv-app/DeviceLockController@UKG3.240613.001/DeviceLockController.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10076,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.dreams.basic": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/BasicDreams/BasicDreams.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10032,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.dynsystem": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.externalstorage": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.externalstorage.documents",
+    "com.example.documents"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10020,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.federatedcompute.services": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.ondevicepersonalization/app/FederatedCompute@UKG3.240613.001/FederatedCompute.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10089,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "T-initial"
+  },
+  "com.android.health.connect.backuprestore": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.healthfitness/app/HealthConnectBackupRestore@UKG3.240613.001/HealthConnectBackupRestore.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10075,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.healthconnect.controller": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.healthfitness/priv-app/HealthConnectController@UKG3.240613.001/HealthConnectController.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.healthconnect.controller"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10074,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.hotspot2.osulogin": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.wifi/app/OsuLogin@UKG3.240613.001/OsuLogin.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10088,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.htmlviewer": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/HTMLViewer/HTMLViewer.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10036,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.inputdevices": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/InputDevices/InputDevices.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.intentresolver": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/IntentResolver/IntentResolver.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10024,
+   "usesLibraries": [],
+   "versionCode": 0,
+   "versionName": "2021-11"
+  },
+  "com.android.keychain": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/KeyChain/KeyChain.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.localtransport": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/LocalTransport/LocalTransport.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.location.fused": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/FusedLocation/FusedLocation.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.managedprovisioning": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/ManagedProvisioning/ManagedProvisioning.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10025,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.mtp": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/MtpService/MtpService.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.mtp.documents"
+   ],
+   "sharedUser": "android.media",
+   "system": true,
+   "uid": 10021,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.nearby.halfsheet": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.tethering/app/HalfSheetUX@UKG3.240613.001/HalfSheetUX.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10083,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.networkstack": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/NetworkStackNext/NetworkStackNext.apk",
+   "persistent": true,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "PERSISTENT",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": "android.uid.networkstack",
+   "system": true,
+   "uid": 1073,
+   "usesLibraries": [],
+   "versionCode": 340090000,
+   "versionName": "T-next"
+  },
+  "com.android.networkstack.tethering": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.tethering/priv-app/TetheringNext@UKG3.240613.001/TetheringNext.apk",
+   "persistent": true,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "PERSISTENT",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": "android.uid.networkstack",
+   "system": true,
+   "uid": 1073,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.networkstack.tethering.droidlogic": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/vendor/overlay/TetheringOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "VENDOR",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10015,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.android.ondevicepersonalization.services": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.ondevicepersonalization/app/OnDevicePersonalization@UKG3.240613.001/OnDevicePersonalization.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10090,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "T-initial"
+  },
+  "com.android.pacprocessor": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/PacProcessor/PacProcessor.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10038,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.printspooler": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/PrintSpooler/PrintSpooler.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10039,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.providers.calendar": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/CalendarProvider/CalendarProvider.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.calendar"
+   ],
+   "sharedUser": "android.uid.calendar",
+   "system": true,
+   "uid": 10019,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.providers.contacts": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/ContactsProvider/ContactsProvider.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "call_composer_locations",
+    "call_log",
+    "call_log_shadow",
+    "com.android.contacts",
+    "com.android.contacts.dumpfile",
+    "com.android.voicemail",
+    "contacts"
+   ],
+   "sharedUser": "android.uid.shared",
+   "system": true,
+   "uid": 10018,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.providers.downloads": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/DownloadProvider/DownloadProvider.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.providers.downloads.documents",
+    "downloads"
+   ],
+   "sharedUser": "android.media",
+   "system": true,
+   "uid": 10021,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.providers.media": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/MediaProviderLegacy/MediaProviderLegacy.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "media_legacy"
+   ],
+   "sharedUser": "android.media",
+   "system": true,
+   "uid": 10021,
+   "usesLibraries": [],
+   "versionCode": 1024,
+   "versionName": "14"
+  },
+  "com.android.providers.media.module": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.mediaprovider/priv-app/MediaProvider@UKG3.240613.001/MediaProvider.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.providers.media.documents",
+    "com.android.providers.media.photopicker",
+    "com.android.providers.media.remote_video_preview",
+    "media"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10070,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.providers.settings": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/SettingsProvider/SettingsProvider.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_BACKUP",
+    "RESTORE_ANY_VERSION"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "settings"
+   ],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.providers.tv": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/TvProvider/TvProvider.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "android.media.tv"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10029,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.providers.userdictionary": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "user_dictionary"
+   ],
+   "sharedUser": "android.uid.shared",
+   "system": true,
+   "uid": 10018,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.proxyhandler": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/ProxyHandler/ProxyHandler.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10026,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.rkpdapp": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.rkpd/priv-app/rkpdapp@UKG3.240613.001/rkpdapp.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10073,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.sdksandbox": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.adservices/app/SdkSandbox@UKG3.240613.001/SdkSandbox.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10081,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "T-initial"
+  },
+  "com.android.se": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/SecureElement/SecureElement.apk",
+   "persistent": true,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "PERSISTENT",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": "android.uid.se",
+   "system": true,
+   "uid": 1068,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.settings.intelligence": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/priv-app/SettingsIntelligence/SettingsIntelligence.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10048,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.sharedstoragebackup": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/SharedStorageBackup/SharedStorageBackup.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_BACKUP",
+    "KILL_AFTER_RESTORE"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10027,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.shell": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/Shell/Shell.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.shell",
+    "com.android.shell.documents",
+    "com.android.shell.heapdump"
+   ],
+   "sharedUser": "android.uid.shell",
+   "system": true,
+   "uid": 2000,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.soundpicker": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/SoundPicker/SoundPicker.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": "android.media",
+   "system": true,
+   "uid": 10021,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.statementservice": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/StatementService/StatementService.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10028,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.android.systemui": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/system_ext/priv-app/SystemUI/SystemUI.apk",
+   "persistent": true,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "PERSISTENT",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "SYSTEM_EXT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.keyguard.clock",
+    "com.android.systemui.customization",
+    "com.android.systemui.fileprovider",
+    "com.android.systemui.keyguard",
+    "com.android.systemui.people.PeopleProvider"
+   ],
+   "sharedUser": "android.uid.systemui",
+   "system": true,
+   "uid": 10068,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.tv.frameworkpackagestubs": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/system_ext/app/TvFrameworkPackageStubs/TvFrameworkPackageStubs.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "HAS_DOMAIN_URLS",
+    "SYSTEM_EXT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "browser",
+    "com.android.browser"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10069,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0.1"
+  },
+  "com.android.tv.overlay.framework": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/TvFrameworkOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10010,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.android.tv.overlay.networkstack": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/TvNetworkStackOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10008,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.android.tv.overlay.settingsprovider": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/TvSettingsProviderOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10011,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.android.tv.settings": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/system_ext/priv-app/TvSettings/TvSettings.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "SYSTEM_EXT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.settings.connectivity.networkchangedetection",
+    "com.android.settings.files",
+    "com.android.tv.settings.accessories.sliceprovider",
+    "com.android.tv.settings.device.eco.energymodes",
+    "com.android.tv.settings.name"
+   ],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.android.tv.settings.gms.resoverlay": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/TvSettingsGmsResOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10014,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.android.uwb.resources": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.uwb/priv-app/ServiceUwbResources@UKG3.240613.001/ServiceUwbResources.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10079,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "T-initial"
+  },
+  "com.android.vending": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 1,
+   "path": "/data/app/~~C35mPkAHAYEhdmwN22HNAA==/com.android.vending-2rSLP2ucgXQ05oL9ABRKWA==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP",
+    "ALLOW_BACKUP",
+    "RESTORE_ANY_VERSION"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "HAS_DOMAIN_URLS",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.finsky.FileProvider",
+    "com.google.android.finsky.RecentSuggestionsProvider",
+    "com.google.android.finsky.dumpsys.backgroundimpl.BackgroundDumpsysContentProvider",
+    "com.google.android.finsky.dumpsys.mainimpl.MainDumpsysContentProvider",
+    "com.google.android.finsky.securityhub.provider",
+    "com.google.android.finsky.tvaccountcontentprovider",
+    "com.google.android.finsky.tvsettingssliceprovider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10055,
+   "usesLibraries": [],
+   "versionCode": 85440928,
+   "versionName": "54.4.09-34"
+  },
+  "com.android.virtualmachine.res": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.virt/app/android.system.virtualmachine.res@UKG3.240613.001/android.system.virtualmachine.res.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10084,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.vpndialogs": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/VpnDialogs/VpnDialogs.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10030,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.wallpaperbackup": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/WallpaperBackup/WallpaperBackup.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "BACKUP_IN_FOREGROUND",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.wifi.dialog": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.wifi/app/WifiDialog@UKG3.240613.001/WifiDialog.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10087,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.android.wifi.resources": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.wifi/priv-app/ServiceWifiResources@UKG3.240613.001/ServiceWifiResources.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10086,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "R-initial"
+  },
+  "com.droidlogic": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/system_ext/priv-app/droidlogic-res/droidlogic-res.apk",
+   "persistent": true,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "PERSISTENT",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "SYSTEM_EXT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.droidlogic.database"
+   ],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.droidlogic.overlay": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/DroidOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10003,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.droidlogic.tv.extras": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/system_ext/priv-app/DroidTvExtras/DroidTvExtras.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "SYSTEM_EXT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.droidlogic.tv.settings": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/system_ext/priv-app/DroidTvSettings/DroidTvSettings.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "SYSTEM_EXT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.tv.btservices.settings.sliceprovider",
+    "com.google.android.tv.settings.advancedsound.sliceprovider",
+    "com.google.android.tv.settings.displaysound.hdmi.sliceprovider",
+    "com.google.android.tv.settings.general.sliceprovider",
+    "com.google.android.tv.settings.hdr.sliceprovider",
+    "com.google.android.tv.settings.powerbehavior.sliceprovider",
+    "com.google.android.tv.settings.vendor.generic.sliceprovider"
+   ],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.droidlogic.tv.settings.resoverlay": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/DroidATVTvSettingsResOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10002,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.droidlogic.tvinput": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/vendor/app/DroidLogicTvInput/DroidLogicTvInput.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "VENDOR",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10042,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.droidlogic.tvprovider.overlay": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/TvProviderOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10009,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.droidlogic.updater": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/Nes_OtaUpdater_Newest/Nes_OtaUpdater_Newest.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 2025102802,
+   "versionName": "2025102802-fit34"
+  },
+  "com.droidlogic.wifitetheringoverlay": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/WiFiTetheringOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10012,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.google.android.apps.mediashell": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~6FyMfk7bzXdCYbDyEwbYmQ==/com.google.android.apps.mediashell-9kdn8zkWcb8exc4TnWVjzA==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.apps.mediashell.settings.CastSettingsSliceProvider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10047,
+   "usesLibraries": [],
+   "versionCode": 508210640,
+   "versionName": "3.74.1015734857.04"
+  },
+  "com.google.android.backdrop": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~5JOFfEsHr_ofjO0Ea2mCkw==/com.google.android.backdrop-S7B3EF7XHv4G03cwRsIwww==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10044,
+   "usesLibraries": [],
+   "versionCode": 2300005,
+   "versionName": "2.3.5"
+  },
+  "com.google.android.ext.services": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.extservices/priv-app/GoogleExtServices@341816020/GoogleExtServices.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10085,
+   "usesLibraries": [],
+   "versionCode": 341816020,
+   "versionName": "aml_ext_341816020"
+  },
+  "com.google.android.ext.shared": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/GoogleExtShared/GoogleExtShared.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10034,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1"
+  },
+  "com.google.android.feedback": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "SYSTEM_EXT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10066,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14-10342258"
+  },
+  "com.google.android.gms": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~7xC9JAzJla3dl5tok9GWQQ==/com.google.android.gms-ZAt5L5BLeo8yw16qEJEryQ==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP",
+    "ALLOW_BACKUP",
+    "RESTORE_ANY_VERSION"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "HAS_DOMAIN_URLS",
+    "ISOLATED_SPLIT_LOADING",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.chimera",
+    "com.google.android.chimera.router.gms",
+    "com.google.android.chimera.router.persistent",
+    "com.google.android.chimera.router.remapping1",
+    "com.google.android.chimera.router.singleton",
+    "com.google.android.gms",
+    "com.google.android.gms.accountsettings.content",
+    "com.google.android.gms.auth.accounts",
+    "com.google.android.gms.auth.accountstate",
+    "com.google.android.gms.auth.confirm",
+    "com.google.android.gms.chimera",
+    "com.google.android.gms.chimera.empty.provider",
+    "com.google.android.gms.chromesync",
+    "com.google.android.gms.clienterrorhandling",
+    "com.google.android.gms.common.appdoctor",
+    "com.google.android.gms.fileprovider",
+    "com.google.android.gms.fonts",
+    "com.google.android.gms.games",
+    "com.google.android.gms.games.background",
+    "com.google.android.gms.gservices.provider.do.not.use",
+    "com.google.android.gms.icing.indexapi",
+    "com.google.android.gms.icing.proxy",
+    "com.google.android.gms.icing.proxy.apps",
+    "com.google.android.gms.importexport.provider",
+    "com.google.android.gms.instantapps.provider.api",
+    "com.google.android.gms.location.settings",
+    "com.google.android.gms.nearby.fastpair",
+    "com.google.android.gms.nearby.fastpair.card",
+    "com.google.android.gms.nearby.sharing",
+    "com.google.android.gms.people",
+    "com.google.android.gms.people.gal.provider",
+    "com.google.android.gms.phenotype",
+    "com.google.android.gms.security.provider",
+    "com.google.android.gms.settings.gms",
+    "com.google.android.gms.settings.persistent",
+    "com.google.android.gms.settings.ui",
+    "com.google.android.gms.subscribedfeeds",
+    "com.google.android.gmscore.providersettings.do.not.use",
+    "com.google.android.location.drivingmode.provider",
+    "com.google.android.location.reporting"
+   ],
+   "sharedUser": "com.google.uid.shared",
+   "system": true,
+   "uid": 10054,
+   "usesLibraries": [],
+   "versionCode": 264832115,
+   "versionName": "26.48.32"
+  },
+  "com.google.android.gsf": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "SYSTEM_EXT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.gsf.gservices",
+    "com.google.settings",
+    "does.not.matter.CarUiInstaller",
+    "does.not.matter.SearchResultsProvider"
+   ],
+   "sharedUser": "com.google.uid.shared",
+   "system": true,
+   "uid": 10054,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14-10342258"
+  },
+  "com.google.android.inputmethod.latin": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 1,
+   "path": "/data/app/~~Rb4wf28ezJLOB7RHFM06PQ==/com.google.android.inputmethod.latin-AFy2fmgKfJAbt_3Oqso4zg==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "com.google.android.inputmethod.latin.fileprovider",
+    "com.google.android.inputmethod.latin.tracing",
+    "com.google.android.inputmethod.latin.tv.sliceprovider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10061,
+   "usesLibraries": [],
+   "versionCode": 175783349,
+   "versionName": "17.3.11.902587967-tv_release-armeabi-v7a"
+  },
+  "com.google.android.katniss": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 1,
+   "path": "/data/app/~~0-nIUG6fwqbo5lDTdiaAwg==/com.google.android.katniss-JUI44h9y0lV7ZnnXjGHtlA==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP",
+    "ALLOW_BACKUP",
+    "LARGE_HEAP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "HAS_DOMAIN_URLS",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.apps.tvsearch.fcm.firebaseinitprovider",
+    "com.google.android.apps.tvsearch.fileprovider",
+    "com.google.android.apps.tvsearch.providers.suggestionchips.SuggestionChipProvider",
+    "com.google.android.apps.tvsearch.voice.controller.AudioFileDescriptorProvider",
+    "com.google.android.katniss.AudioRecordingProvider",
+    "com.google.android.katniss.search.WidgetInfoProvider",
+    "com.google.android.katniss.search.searchapi.VoiceInteractionProvider",
+    "com.google.android.katniss.sliceprovider.AssistantSettingsSliceProvider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10050,
+   "usesLibraries": [],
+   "versionCode": 15040685,
+   "versionName": "7.55.87+1041829412.20"
+  },
+  "com.google.android.marvin.talkback": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~BkY9ozayWaLw3xic9AkdFQ==/com.google.android.marvin.talkback-fLJgc7cncj4C_IGwPACUhQ==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP",
+    "ALLOW_BACKUP",
+    "KILL_AFTER_RESTORE",
+    "RESTORE_ANY_VERSION"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.marvin.talkback.mlkitinitprovider",
+    "com.google.android.marvin.talkback.preference.search.TalkBackSearchIndexablesProvider",
+    "com.google.android.marvin.talkback.providers.FileProvider",
+    "com.google.android.marvin.talkback.providers.LabelProvider",
+    "com.google.android.marvin.talkback.providers.MigrationProvider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10056,
+   "usesLibraries": [],
+   "versionCode": 60146745,
+   "versionName": "14.2.0.740629310"
+  },
+  "com.google.android.modulemetadata": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/app/com.google.android.modulemetadata/com.google.android.modulemetadata.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10063,
+   "usesLibraries": [],
+   "versionCode": 341837004,
+   "versionName": "2024-06-01"
+  },
+  "com.google.android.networkstack.tethering.google": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/vendor/overlay/GoogleTetheringOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "VENDOR",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10016,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.google.android.onetimeinitializer": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10045,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14-10342258"
+  },
+  "com.google.android.overlay.googlewebview": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/GoogleWebViewOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10006,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.google.android.overlay.gtvsconfig": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/GTVSConfigOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10000,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.google.android.overlay.modules.ext.services": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/GoogleExtServicesConfigOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10001,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.google.android.overlay.modules.modulemetadata.forframework": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/ModuleMetadataGoogleOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10007,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.google.android.overlay.modules.permissioncontroller": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/GooglePermissionControllerOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10005,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.google.android.overlay.modules.permissioncontroller.forframework": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/GooglePermissionControllerFrameworkOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10004,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.google.android.packageinstaller": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/GooglePackageInstaller_tv/GooglePackageInstaller_tv.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.packageinstaller.wear.provider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10023,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14-13687712"
+  },
+  "com.google.android.partnersetup": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/system_ext/priv-app/GooglePartnerSetup/GooglePartnerSetup.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "SYSTEM_EXT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.partnersetup.dynamicproperties.provider",
+    "com.google.android.partnersetup.rlzappprovider",
+    "com.google.android.partnersetup.rlzprovider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10067,
+   "usesLibraries": [],
+   "versionCode": 1450,
+   "versionName": "100.448391512"
+  },
+  "com.google.android.permissioncontroller": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.permission/priv-app/GooglePermissionController@341810000/GooglePermissionController.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.permissioncontroller",
+    "com.android.permissioncontroller.CarUiInstaller",
+    "com.android.permissioncontroller.SearchResultsProvider",
+    "com.android.permissioncontroller.role",
+    "com.android.permissioncontroller.safetycenter"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10078,
+   "usesLibraries": [],
+   "versionCode": 341810000,
+   "versionName": "aml_per_341810000"
+  },
+  "com.google.android.play.games": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~E5zXTpQK0_1Ch0CkwuKXjw==/com.google.android.play.games-lNsIgH3k9w2d9UH6yakXeg==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "com.google.android.gms.games.pano",
+    "com.google.android.play.games.mobileadsinitprovider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10064,
+   "usesLibraries": [],
+   "versionCode": 722275470,
+   "versionName": "2026.12.72227"
+  },
+  "com.google.android.safetycenter.resources": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/apex/com.android.permission/priv-app/GoogleSafetyCenterResources@341810000/GoogleSafetyCenterResources.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10077,
+   "usesLibraries": [],
+   "versionCode": 339999900,
+   "versionName": "33"
+  },
+  "com.google.android.syncadapters.calendar": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": "com.google.android.calendar.uid.shared",
+   "system": true,
+   "uid": 10057,
+   "usesLibraries": [],
+   "versionCode": 2017191822,
+   "versionName": "2023.18.3-530889391-release"
+  },
+  "com.google.android.tts": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 1,
+   "path": "/data/app/~~zk1XhGT52b8K7bsl2aZKsA==/com.google.android.tts-ILVDFRaa-4yj6Dv8ZtO26g==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP",
+    "ALLOW_BACKUP",
+    "KILL_AFTER_RESTORE",
+    "RESTORE_ANY_VERSION"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.tts.AudioRecordingProvider",
+    "com.google.android.tts.CarUiInstaller",
+    "com.google.android.tts.SearchResultsProvider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10049,
+   "usesLibraries": [],
+   "versionCode": 210701394,
+   "versionName": "googletts.google-speech-apk_20261109.02_p0-tv.1017739697"
+  },
+  "com.google.android.tungsten.setupwraith": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~ATxOq02JaWd2nMWcushyLA==/com.google.android.tungsten.setupwraith-rj5XUQgGss7urtZgQOiFHQ==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "HAS_DOMAIN_URLS",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.libraries.tv.widgets.updatablesettings.sliceprovider",
+    "com.google.android.settings.usage",
+    "com.google.android.tungsten.setupwraith",
+    "com.google.android.tungsten.setupwraith.appfunctions",
+    "com.google.android.tungsten.setupwraith.firebaseinitprovider",
+    "com.google.android.tungsten.setupwraith.locales",
+    "com.google.android.tvsetup.app.deferred",
+    "com.google.android.tvsetup.app.machine.services.castsetup.castsetupinfo.CastInfoProvider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10051,
+   "usesLibraries": [],
+   "versionCode": 2018125044,
+   "versionName": "1.0.1040347183"
+  },
+  "com.google.android.tv.axel": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/Google_Axel_Newest/Google_Axel_Newest.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.tv.axel.sliceprovider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10022,
+   "usesLibraries": [],
+   "versionCode": 76,
+   "versionName": "0.27.437263842"
+  },
+  "com.google.android.tv.dfuservice": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~LrpzJsEu4-7pk8dOVvGTxQ==/com.google.android.tv.dfuservice-2HgJBLBXRDw0ZIGuiytZMg==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10092,
+   "usesLibraries": [],
+   "versionCode": 954,
+   "versionName": "dfuservice_20260819_2358.1024337753"
+  },
+  "com.google.android.tv.overlay.wifi.resources": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/TvWifiOverlayGoogle.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10013,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.google.android.tv.remote.service": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~6V7znOFeKu50k9t6ICBskQ==/com.google.android.tv.remote.service-y5kxJ2pm29V7PvxaU-Kp0w==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.tv.remote.service.SearchAssistantSupportedKeyCodesProvider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10046,
+   "usesLibraries": [],
+   "versionCode": 95855584,
+   "versionName": "7.00.999235495"
+  },
+  "com.google.android.tv.settings.energymodes.resoverlay": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/product/overlay/TvSettingsFeatureStringsOverlay.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10091,
+   "usesLibraries": [],
+   "versionCode": 1,
+   "versionName": "1.0"
+  },
+  "com.google.android.tvlauncher": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~4OCx5Pfp_Q3SeGGQknZ2FQ==/com.google.android.tvlauncher-16Qj002t4jAL2GxJvoM4OA==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "HAS_DOMAIN_URLS",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.google.android.tvlauncher.chime_sdk_file_provider",
+    "com.google.android.tvlauncher.contentprovider.WatsonKatnissConfigContentProvider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10052,
+   "usesLibraries": [],
+   "versionCode": 1010944416,
+   "versionName": "7.8.9-1024466822-f"
+  },
+  "com.google.android.tvrecommendations": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 1,
+   "path": "/data/app/~~morpAraw1pqYeX45DAx0Fw==/com.google.android.tvrecommendations-bgAhXuRKXpMj3iPj_To4kg==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "HAS_DOMAIN_URLS",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVILEGED",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.android.tv.notifications.NotificationContentProvider",
+    "com.google.android.tvrecommendations",
+    "com.google.android.tvrecommendations.ForegroundActivityContentProvider",
+    "com.google.android.tvrecommendations.NotificationContentProvider",
+    "com.google.android.tvrecommendations.ads.signals.AdsSignalsContentProvider",
+    "com.google.android.tvrecommendations.backdrop.BackdropInfoContentProvider",
+    "tvrecs.config"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10053,
+   "usesLibraries": [],
+   "versionCode": 1010926449,
+   "versionName": "7.4.0-848496343-f"
+  },
+  "com.google.android.tvsetup.partnercustomizer": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/RetailTvSetupCustomizer/RetailTvSetupCustomizer.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 20240611,
+   "versionName": "v1.0.0.2"
+  },
+  "com.google.android.webview": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~uUzgdbZzAqO81TIA-hmDag==/com.google.android.webview-rtM2Z0r4kL7Vk48qKszfhw==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "ISOLATED_SPLIT_LOADING",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "com.google.android.webview.DeveloperModeContentProvider",
+    "com.google.android.webview.LicenseContentProvider",
+    "com.google.android.webview.SafeModeContentProvider",
+    "com.google.android.webview.SafeModeVariationsSeedContentProvider",
+    "com.google.android.webview.net_logs_provider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10060,
+   "usesLibraries": [],
+   "versionCode": 812709200,
+   "versionName": "158.0.8127.92"
+  },
+  "com.google.android.youtube.tv": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~JOQPgD9WEZHooVoy2gGr7w==/com.google.android.youtube.tv-0RTH-SPrDvWvLd1wSKM03A==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "HAS_DOMAIN_URLS",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10062,
+   "usesLibraries": [],
+   "versionCode": 803302320,
+   "versionName": "8.03.302"
+  },
+  "com.google.android.youtube.tvmusic": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~YXZhG4Ek-yBOGBZiuK1EVA==/com.google.android.youtube.tvmusic-8QFdmLpXC_qEcmCTn5mCSw==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "HAS_DOMAIN_URLS",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10065,
+   "usesLibraries": [],
+   "versionCode": 112007300,
+   "versionName": "1.12.07"
+  },
+  "com.limelight": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~jX9AGTsDXwt9Eden-2l9QQ==/com.limelight-zTNk4AI0mLBjIJE0Rvy6Ww==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "poster.com.limelight"
+   ],
+   "sharedUser": null,
+   "system": false,
+   "uid": 10097,
+   "usesLibraries": [],
+   "versionCode": 315,
+   "versionName": "12.2"
+  },
+  "com.neilturner.aerialviews": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~eB3LvLdIqvNC7Hq5Oxyq3g==/com.neilturner.aerialviews-xQTrRp7KAsRW2ZltlhIKSw==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "com.neilturner.aerialviews.appleproxy",
+    "com.neilturner.aerialviews.firebaseinitprovider"
+   ],
+   "sharedUser": null,
+   "system": false,
+   "uid": 10059,
+   "usesLibraries": [],
+   "versionCode": 159,
+   "versionName": "1.9.1"
+  },
+  "com.nes.blerc": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/Nes_Bluetooth_RCU_Newest/Nes_Bluetooth_RCU_Newest.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "com.nes.blerc.info.provider"
+   ],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 20241009,
+   "versionName": "v4.1.94.0"
+  },
+  "com.nes.coreservice": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/Nes_CoreService_Newest/Nes_CoreService_Newest.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "atv.hotwordmic",
+    "com.firmware.tr369",
+    "com.nes.coreservice.DT_DEVICE_INFO_PROVIDER",
+    "com.nes.coreservice.DataShareProvider",
+    "com.nes.coreservice.PressKeyProvider",
+    "com.nes.coreservice.dataprovider",
+    "com.nes.coreservice.displaymode",
+    "com.nes.coreservice.isadbenabled",
+    "com.nes.coreservice.serialno",
+    "com.nes.serialprovider.DataShareProvider"
+   ],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 260210501,
+   "versionName": "1.0.6.41"
+  },
+  "com.nes.daemon": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/Nes_Daemon_Newest/Nes_Daemon_Newest.apk",
+   "persistent": true,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "PERSISTENT",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 20230512,
+   "versionName": "20230512-fit31"
+  },
+  "com.nes.dvb.playtest": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/Nes_DvbPlayTest/Nes_DvbPlayTest.apk",
+   "persistent": true,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "PERSISTENT",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 202411280,
+   "versionName": "V.1.0.5.0"
+  },
+  "com.nes.leanbacklauncher.partnercustomizer": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/RetailTvLauncherConfig/RetailTvLauncherConfig.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "tvlauncher.apprecs",
+    "tvlauncher.config",
+    "tvlauncher.widget"
+   ],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 20240611,
+   "versionName": "v1.0.0.2"
+  },
+  "com.nes.recents": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/Nes_RecentTasks_U_Newest/Nes_RecentTasks_U_Newest.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 2026012001,
+   "versionName": "1.4.2-fit36-2026012001"
+  },
+  "com.nes.remoteota.one": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/Nes_Bluetooth_RCU_Update_Haobo_Newest/Nes_Bluetooth_RCU_Update_Haobo_Newest.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "com.nes.remoteota.one.fileProvider",
+    "com.realsil.ota.provider"
+   ],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 20240604,
+   "versionName": "2.1.32.00"
+  },
+  "com.nes.remoteota.six": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/Nes_Bluetooth_RCU_Update_Weina_Newest/Nes_Bluetooth_RCU_Update_Weina_Newest.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "com.nes.remoteota.six.crashlyticsinitprovider",
+    "com.nes.remoteota.six.firebaseinitprovider"
+   ],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 20260207,
+   "versionName": "1.2.21.0"
+  },
+  "com.nes.remoteota.two": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/Nes_Bluetooth_RCU_Update_Telink_Newest/Nes_Bluetooth_RCU_Update_Telink_Newest.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 20260206,
+   "versionName": "1.0.88.0"
+  },
+  "com.nes.seilivetv": {
+   "declaresPermissions": [],
+   "enabled": false,
+   "enabledState": 2,
+   "path": "/product/app/Nes_Sei_LiveTv_NewUI/Nes_Sei_LiveTv_NewUI.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "android.sei.live.tv",
+    "android.sei.live.tv.dtv.setup.DvbProvider",
+    "com.nes.seilivetv.firebaseinitprovider"
+   ],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 202602030,
+   "versionName": "V.1.4.2.0"
+  },
+  "com.nes.skywayclient": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/Nes_Skyway_Newest/Nes_Skyway_Newest.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [
+    "com.dish.skyway.provider",
+    "com.gtpl.skyway.provider",
+    "com.nes.skyway.provider",
+    "com.nes.skywayclient.files",
+    "com.scv.skyway.provider"
+   ],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 2026020601,
+   "versionName": "4.12.4-2026020601-fit35"
+  },
+  "com.nes.tvglobalkeyhandler": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/TvGlobalKeyHandler/TvGlobalKeyHandler.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 202408230,
+   "versionName": "1.0.202408230"
+  },
+  "com.netflix.ninja": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~UI5s3NyheR4a7GmHQVSzHQ==/com.netflix.ninja-ZO-HfxRbPkWd8YRZ-tzePA==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "UPDATED_SYSTEM_APP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "HAS_DOMAIN_URLS",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRODUCT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "com.netflix.mediaclient.preapp",
+    "com.netflix.ninja.firebaseinitprovider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10058,
+   "usesLibraries": [],
+   "versionCode": 29003,
+   "versionName": "13.2.5"
+  },
+  "com.netflix.tokenmanager": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/system_ext/app/NfxTokenManager/NfxTokenManager.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "SYSTEM_EXT",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 34,
+   "versionName": "14"
+  },
+  "com.standard.irtvcontrol": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/app/Nes_Ir_Control_Newest/Nes_Ir_Control_Newest.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "com.standard.irtvcontrol"
+   ],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 20260206,
+   "versionName": "5.3.23.0"
+  },
+  "com.utsmta.app": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/system/priv-app/Nes_FactoryTest_Install_Newest/Nes_FactoryTest_Install_Newest.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVILEGED",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": true,
+   "providers": [],
+   "sharedUser": "android.uid.system",
+   "system": true,
+   "uid": 1000,
+   "usesLibraries": [],
+   "versionCode": 29,
+   "versionName": "v1.28"
+  },
+  "de.prosiebensat1digital.seventv": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~03T_Oy7sUpCJIqO5ATIY5A==/de.prosiebensat1digital.seventv-uXXuBmquhFQkHw3fwu7LtA==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "LARGE_HEAP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "HAS_DOMAIN_URLS",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "de.prosiebensat1digital.seventv.fileprovider",
+    "de.prosiebensat1digital.seventv.provider.datadog.rum"
+   ],
+   "sharedUser": null,
+   "system": false,
+   "uid": 10095,
+   "usesLibraries": [],
+   "versionCode": 606245058,
+   "versionName": "6.6.2-ATV-606245058"
+  },
+  "org.dtvkit.inputsource": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/vendor/app/Nes_DtvkitInputSource_R_Newest/Nes_DtvkitInputSource_R_Newest.apk",
+   "persistent": true,
+   "pkgFlags": [
+    "SYSTEM",
+    "HAS_CODE",
+    "PERSISTENT",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "DEFAULT_TO_DEVICE_PROTECTED_STORAGE",
+    "DIRECT_BOOT_AWARE",
+    "VENDOR",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "com.nes.dtvkit.tvsetting",
+    "org.dtvkit.inputsource.data.DvbProvider"
+   ],
+   "sharedUser": null,
+   "system": true,
+   "uid": 10043,
+   "usesLibraries": [],
+   "versionCode": 202602120,
+   "versionName": "V.1.0.42.0"
+  },
+  "org.jellyfin.androidtv": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~Wej7xpDykC6YiItwbXGSvA==/org.jellyfin.androidtv-w80coeajuUegmqAiEYuzPA==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP",
+    "LARGE_HEAP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "org.jellyfin.androidtv.acra",
+    "org.jellyfin.androidtv.content",
+    "org.jellyfin.androidtv.integration.provider.ImageProvider"
+   ],
+   "sharedUser": null,
+   "system": false,
+   "uid": 10094,
+   "usesLibraries": [],
+   "versionCode": 200299,
+   "versionName": "0.20.2"
+  },
+  "org.smarttube.stable": {
+   "declaresPermissions": [],
+   "enabled": true,
+   "enabledState": 0,
+   "path": "/data/app/~~oSAq0Hj4OHvMuSQMGj7GSw==/org.smarttube.stable-kbtLVb5EghWZp24wP_LW3w==/base.apk",
+   "persistent": false,
+   "pkgFlags": [
+    "HAS_CODE",
+    "ALLOW_CLEAR_USER_DATA",
+    "ALLOW_BACKUP",
+    "LARGE_HEAP"
+   ],
+   "privateFlags": [
+    "PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION",
+    "ALLOW_AUDIO_PLAYBACK_CAPTURE",
+    "PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE",
+    "HAS_DOMAIN_URLS",
+    "PARTIALLY_DIRECT_BOOT_AWARE",
+    "PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING"
+   ],
+   "privileged": false,
+   "providers": [
+    "org.smarttube.stable",
+    "org.smarttube.stable.firebaseinitprovider",
+    "org.smarttube.stable.update_provider"
+   ],
+   "sharedUser": null,
+   "system": false,
+   "uid": 10096,
+   "usesLibraries": [],
+   "versionCode": 2470,
+   "versionName": "32.80"
+  }
+ },
+ "props": {
+  "ro.board.platform": "sm1",
+  "ro.boot.hardware.sku": "",
+  "ro.build.characteristics": "tv,nosdcard",
+  "ro.build.fingerprint": "BOTECH/SEI600BT4/HND:14/UKG3.240613.001/7620:user/release-keys",
+  "ro.build.id": "UKG3.240613.001",
+  "ro.build.version.release": "14",
+  "ro.build.version.sdk": "34",
+  "ro.build.version.security_patch": "2026-01-05",
+  "ro.hardware": "amlogic",
+  "ro.product.brand": "BOTECH",
+  "ro.product.cpu.abi": "armeabi-v7a",
+  "ro.product.cpu.abilist": "armeabi-v7a,armeabi",
+  "ro.product.device": "HND",
+  "ro.product.manufacturer": "SEI Robotics",
+  "ro.product.model": "WZONE",
+  "ro.product.name": "SEI600BT4",
+  "ro.soc.manufacturer": "Amlogic",
+  "ro.soc.model": "AMLS905X3"
+ },
+ "resolvers": {
+  "accessibility": [
+   "com.google.android.marvin.talkback/.TalkBackService",
+   "com.google.android.marvin.talkback/com.android.switchaccess.SwitchAccessService"
+  ],
+  "app_details": [
+   "com.android.tv.settings/.device.apps.AppManagementActivity"
+  ],
+  "assist": [
+   "com.google.android.katniss/com.google.android.apps.tvsearch.app.launch.trampoline.SearchActivityTrampoline"
+  ],
+  "bluetooth_settings": [],
+  "display_settings": [],
+  "dream": [
+   "com.android.dreams.basic/.Colors",
+   "com.google.android.backdrop/.Backdrop",
+   "com.neilturner.aerialviews/.ui.screensaver.DreamActivity",
+   "org.jellyfin.androidtv/.integration.dream.LibraryDreamService"
+  ],
+  "dream_settings": [],
+  "home": [
+   "com.google.android.tvlauncher/.MainActivity",
+   "com.android.tv.settings/.system.FallbackHome"
+  ],
+  "ime": [
+   "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME",
+   "com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService",
+   "com.google.android.tv.remote.service/.ImeBridgeService"
+  ],
+  "install_package": [],
+  "leanback_launcher_apps": [
+   "com.android.vending/com.google.android.finsky.tvmainactivity.TvMainActivity",
+   "com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity",
+   "com.google.android.youtube.tvmusic/com.google.android.apps.youtube.tvmusic.activity.MainActivity",
+   "com.neilturner.aerialviews/.ui.MainActivity",
+   "de.prosiebensat1digital.seventv/.MainActivity",
+   "org.smarttube.stable/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity",
+   "com.amazon.amazonvideo.livingroom/com.amazon.ignition.IgnitionActivity",
+   "com.google.android.play.games/com.google.android.apps.play.games.app.atv.features.home.HomeActivity",
+   "com.netflix.ninja/.MainActivity",
+   "com.limelight/.PcView",
+   "org.jellyfin.androidtv/.ui.startup.StartupActivity"
+  ],
+  "notification_listener": [
+   "com.google.android.tvrecommendations/.NotificationsService",
+   "com.neilturner.aerialviews/.services.NotificationService"
+  ],
+  "recognition": [
+   "com.google.android.katniss/com.google.android.apps.tvsearch.voice.recognition.KatnissRecognitionService",
+   "com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService"
+  ],
+  "recognize_speech": [
+   "com.google.android.katniss/com.google.android.apps.tvsearch.voice.voiceinput.VoiceInputActivity",
+   "com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSActivity"
+  ],
+  "search_long_press": [
+   "com.google.android.katniss/com.google.android.apps.tvsearch.app.launch.trampoline.SearchActivityTrampoline"
+  ],
+  "settings": [
+   "com.android.tv.settings/.MainSettings"
+  ],
+  "sound_settings": [
+   "com.android.tv.settings/.device.displaysound.DisplaySoundActivity",
+   "com.droidlogic.tv.settings/.SoundActivity"
+  ],
+  "tts": [
+   "com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTtsService"
+  ],
+  "tv_input": [
+   "org.dtvkit.inputsource/.DtvkitTvInput",
+   "com.droidlogic.tvinput/.services.Hdmi1InputService",
+   "com.droidlogic.tvinput/.services.Hdmi2InputService",
+   "com.droidlogic.tvinput/.services.Hdmi3InputService",
+   "com.droidlogic.tvinput/.services.Hdmi4InputService",
+   "com.droidlogic.tvinput/.services.AV1InputService",
+   "com.droidlogic.tvinput/.services.AV2InputService",
+   "com.droidlogic.tvinput/.services.DTVInputService",
+   "com.droidlogic.tvinput/.services.ATVInputService",
+   "com.droidlogic.tvinput/.services.ADTVInputService",
+   "com.droidlogic.tvinput/.services.SPDIFInputService",
+   "com.droidlogic.tvinput/.services.AUXInputService",
+   "com.droidlogic.tvinput/.services.ArcInputService",
+   "de.prosiebensat1digital.seventv/.launcher.utils.LiveTvInputService"
+  ],
+  "voice_command": [],
+  "voice_interaction": [
+   "com.google.android.katniss/.search.serviceapi.KatnissVoiceInteractionService"
+  ],
+  "web_search": [
+   "com.google.android.katniss/com.google.android.apps.tvsearch.app.launch.trampoline.SearchActivityTrampoline"
+  ],
+  "wifi_settings": [
+   "com.android.tv.settings/.connectivity.NetworkActivity"
+  ]
+ },
+ "roles": {
+  "android.app.role.ASSISTANT": [
+   "com.google.android.katniss"
+  ],
+  "android.app.role.BROWSER": [
+   "com.android.tv.frameworkpackagestubs"
+  ],
+  "android.app.role.HOME": [
+   "com.google.android.tvlauncher"
+  ],
+  "android.app.role.SYSTEM_ACTIVITY_RECOGNIZER": [
+   "com.google.android.gms"
+  ],
+  "android.app.role.SYSTEM_BLUETOOTH_STACK": [
+   "com.android.bluetooth"
+  ],
+  "android.app.role.SYSTEM_CONTACTS": [
+   "com.android.tv.frameworkpackagestubs"
+  ],
+  "android.app.role.SYSTEM_DOCUMENT_MANAGER": [
+   "com.android.tv.frameworkpackagestubs"
+  ],
+  "android.app.role.SYSTEM_FINANCED_DEVICE_CONTROLLER": [
+   "com.android.devicelockcontroller"
+  ],
+  "android.app.role.SYSTEM_SETTINGS_INTELLIGENCE": [
+   "com.android.settings.intelligence"
+  ],
+  "android.app.role.SYSTEM_SHELL": [
+   "com.android.shell"
+  ],
+  "android.app.role.SYSTEM_SPEECH_RECOGNIZER": [
+   "com.google.android.tts"
+  ],
+  "android.app.role.SYSTEM_TELEVISION_NOTIFICATION_HANDLER": [
+   "com.google.android.tvrecommendations"
+  ],
+  "android.app.role.SYSTEM_TELEVISION_REMOTE_SERVICE": [
+   "com.google.android.tv.remote.service"
+  ],
+  "android.app.role.SYSTEM_UI": [
+   "com.android.systemui"
+  ]
+ },
+ "running_services": [
+  "com.android.bluetooth",
+  "com.android.networkstack",
+  "com.android.networkstack.tethering",
+  "com.android.providers.media.module",
+  "com.android.se",
+  "com.android.systemui",
+  "com.android.tv.settings",
+  "com.android.vending",
+  "com.droidlogic",
+  "com.droidlogic.tv.settings",
+  "com.droidlogic.tvinput",
+  "com.google.android.apps.mediashell",
+  "com.google.android.ext.services",
+  "com.google.android.gms",
+  "com.google.android.inputmethod.latin",
+  "com.google.android.katniss",
+  "com.google.android.play.games",
+  "com.google.android.tv.axel",
+  "com.google.android.tv.remote.service",
+  "com.google.android.tvrecommendations",
+  "com.google.android.webview",
+  "com.nes.blerc",
+  "com.nes.coreservice",
+  "com.nes.daemon",
+  "com.nes.dvb.playtest",
+  "com.nes.skywayclient",
+  "com.nes.tvglobalkeyhandler",
+  "com.netflix.ninja",
+  "com.standard.irtvcontrol",
+  "com.utsmta.app",
+  "org.dtvkit.inputsource",
+  "org.smarttube.stable"
+ ],
+ "settings": {
+  "global": {
+   "adb_wifi_enabled": "1",
+   "hdmi_control_auto_device_off_enabled": "1",
+   "hdmi_control_auto_wakeup_enabled": "null",
+   "hdmi_control_enabled": "1",
+   "package_verifier_enable": "null"
+  },
+  "secure": {
+   "accessibility_enabled": "0",
+   "assistant": "com.google.android.katniss/.search.serviceapi.KatnissVoiceInteractionService",
+   "default_input_method": "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME",
+   "enabled_accessibility_services": "null",
+   "enabled_input_methods": "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME;-987746381:com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService",
+   "screensaver_activate_on_sleep": "1",
+   "screensaver_components": "org.jellyfin.androidtv/org.jellyfin.androidtv.integration.dream.LibraryDreamService",
+   "screensaver_enabled": "1",
+   "voice_interaction_service": "com.google.android.katniss/.search.serviceapi.KatnissVoiceInteractionService",
+   "voice_recognition_service": "com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService"
+  }
+ }
+}

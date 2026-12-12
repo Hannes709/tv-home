@@ -1,12 +1,18 @@
-# Private to your machine / your TV
-tools/venv/
-tools/adbkey/
-tools/.tv_host
-launcher/debug.keystore
-backup/
+# Private to your machine / your box
+state/
+backups/
 shots/
+launcher/keystore.properties
+launcher/*.jks
+launcher/*.keystore
+local.properties
 
 # Build output
 launcher/build/
+launcher/app/build/
+launcher/.gradle/
+launcher/.kotlin/
+.idea/
+*.iml
 .DS_Store
 __pycache__/

@@ -1,0 +1,669 @@
+# Paketbewertung für die WZONE-Box (SEI Robotics, Gerät HND, Android 14, Build UKG3.240613.001)
+# Grundlage: tools\tvdebloat analyze auf genau diesem Gerät (devices/wzone-hnd/device-report.json).
+#
+# Kategorien
+#   1 = unkritisch, wahrscheinlich unnötig
+#   2 = optional, hängt von deiner Nutzung ab
+#   3 = wichtig für Android-TV-Funktionen (Deaktivieren nur mit doppelter Bestätigung)
+#   4 = systemkritisch, das Tool deaktiviert es nie
+#
+# Unabhängig von dieser Datei sperrt das Tool zur Laufzeit alles, was die Analyse als aktiv
+# benötigt erkennt (Rollen, Assistant, Tastatur, Bildschirmschoner, Eingänge, persistente Dienste).
+# Pakete, die hier fehlen, gelten als Kategorie 3 ("unbekannt").
+#
+# Felder: name, function, category, reason, risk (gering|mittel|hoch), effects, restore (optional)
+
+# ---------------------------------------------------------------- Regeln nach Präfix ---------
+[[rule]]
+prefix = "com.droidlogic"
+category = 4
+function = "Amlogic-Hardwareschicht (HDMI, CEC, Video, Audio, Display)"
+reason = "Herstellertreiber-Oberfläche des Chips"
+risk = "hoch"
+effects = "Bild, Ton, HDMI-CEC oder Einstellungen können ausfallen."
+
+[[rule]]
+prefix = "com.google.android.overlay"
+category = 4
+function = "Ressourcen-Overlay für Systemmodule"
+reason = "Konfiguriert Systemmodule; kein eigener Prozess, nichts zu gewinnen"
+risk = "hoch"
+effects = "Systemmodule verhalten sich falsch."
+
+[[rule]]
+prefix = "com.android.tv.overlay"
+category = 4
+function = "Ressourcen-Overlay für Android TV"
+reason = "Kein eigener Prozess, nichts zu gewinnen"
+risk = "hoch"
+effects = "Systemverhalten ändert sich unerwartet."
+
+[[rule]]
+prefix = "com.android.providers"
+category = 4
+function = "Systemdatenanbieter"
+reason = "Andere Apps lesen und schreiben darüber Daten"
+risk = "hoch"
+effects = "Apps stürzen ab oder verlieren Daten."
+
+[[rule]]
+suffix = ".resoverlay"
+category = 4
+function = "Ressourcen-Overlay"
+reason = "Kein eigener Prozess, nichts zu gewinnen"
+risk = "hoch"
+effects = "Einstellungen oder Systemmodule verhalten sich falsch."
+
+[[rule]]
+suffix = ".resources"
+category = 4
+function = "Ressourcenpaket eines Systemmoduls"
+reason = "Kein eigener Prozess, nichts zu gewinnen"
+risk = "hoch"
+effects = "Systemmodul funktioniert nicht."
+
+# ---------------------------------------------------------------- Kategorie 1 ----------------
+[[package]]
+id = "android.autoinstalls.config.sei"
+name = "Play Auto Installs (SEI)"
+function = "Installiert Partner-Apps des Herstellers automatisch nach"
+category = 1
+reason = "Ungefragte App-Installationen; für den Betrieb nicht nötig"
+risk = "gering"
+effects = "Es werden keine Partner-Apps mehr automatisch installiert. Bereits installierte bleiben."
+
+[[package]]
+id = "com.nes.leanbacklauncher.partnercustomizer"
+name = "Partner-Anpassung für den Stock-Launcher"
+function = "Liefert Partner-Reihen, vorgegebene Apps und Werbeflächen an den Google-Launcher"
+category = 1
+reason = "Wird vom eigenen Launcher nicht benutzt; Quelle für Promotions im Stock-Launcher"
+risk = "mittel"
+effects = "Der Stock-Launcher zeigt keine Partner-Reihen/vorgegebenen Apps mehr. Läuft als System-UID, daher Risiko 'mittel'."
+
+[[package]]
+id = "com.google.android.feedback"
+name = "Google Feedback"
+function = "Sendet Absturz- und Feedbackberichte an Google"
+category = 1
+reason = "Telemetrie, für den Betrieb nicht nötig"
+risk = "gering"
+effects = "Der Dialog 'Feedback senden' fehlt."
+
+[[package]]
+id = "com.google.android.play.games"
+name = "Google Play Spiele"
+function = "Spiele-Hub und Spielstände für Play-Spiele"
+category = 1
+reason = "Nur nötig, wenn du Play-Spiele mit Google-Konto spielst"
+risk = "gering"
+effects = "Spielstände/Erfolge in Play-Spielen nicht verfügbar."
+
+[[package]]
+id = "com.android.printspooler"
+name = "Druckdienst"
+function = "Android-Druckunterstützung"
+category = 1
+reason = "Auf einer TV-Box ungenutzt"
+risk = "gering"
+effects = "Drucken aus Apps nicht möglich."
+
+[[package]]
+id = "com.utsmta.app"
+name = "UTS MTA (Hersteller-Testwerkzeug)"
+function = "Reagiert beim Booten und auf USB-Geräte; vermutlich Werks-/Produktionstest"
+category = 1
+reason = "Kein Nutzen im Alltag erkennbar (nur Boot-/USB-Empfänger und eine Activity)"
+risk = "mittel"
+effects = "Unbekannt; Funktion ist nicht dokumentiert. Läuft als System-UID."
+
+# ---------------------------------------------------------------- Kategorie 2 ----------------
+[[package]]
+id = "com.google.android.apps.mediashell"
+name = "Chromecast built-in"
+function = "Streamen vom Handy auf die Box (Cast)"
+category = 2
+reason = "Nur nötig, wenn du vom Handy castest"
+risk = "gering"
+effects = "Die Box erscheint nicht mehr als Cast-Ziel."
+
+[[package]]
+id = "com.google.android.youtube.tvmusic"
+name = "YouTube Music"
+function = "YouTube-Music-App"
+category = 2
+reason = "Nur nötig, wenn du YouTube Music nutzt"
+risk = "gering"
+effects = "App nicht verfügbar."
+
+[[package]]
+id = "com.google.android.youtube.tv"
+name = "YouTube (offiziell)"
+function = "Offizielle YouTube-App"
+category = 2
+reason = "Du nutzt SmartTube; die offizielle App wird aber von der YouTube-Taste und von Cast-Anfragen benutzt"
+risk = "mittel"
+effects = "YouTube-Taste der Fernbedienung tut nichts mehr (außer sie wird im Launcher umbelegt); Casten von YouTube aufs TV geht nicht mehr."
+
+[[package]]
+id = "com.netflix.ninja"
+name = "Netflix"
+function = "Netflix-App"
+category = 2
+reason = "Nur nötig, wenn du Netflix nutzt; Netflix-Taste startet sie"
+risk = "gering"
+effects = "Netflix-Taste startet nichts mehr (außer umbelegt)."
+
+[[package]]
+id = "com.amazon.amazonvideo.livingroom"
+name = "Prime Video"
+function = "Prime-Video-App"
+category = 2
+reason = "Nur nötig, wenn du Prime Video nutzt; wird von der Prime-Taste gestartet"
+risk = "gering"
+effects = "Prime-Taste und Prime-Reihe im Launcher funktionieren nicht."
+
+[[package]]
+id = "com.google.android.backdrop"
+name = "Ambient-Modus (Google-Bildschirmschoner)"
+function = "Google-Bildschirmschoner mit Fotos/Kunst"
+category = 2
+reason = "Du nutzt Aerial Views bzw. Jellyfin als Bildschirmschoner"
+risk = "gering"
+effects = "Der Ambient-Bildschirmschoner steht nicht mehr zur Auswahl."
+
+[[package]]
+id = "com.android.dreams.basic"
+name = "Bildschirmschoner 'Farben'"
+function = "Einfacher Farbverlauf-Bildschirmschoner"
+category = 2
+reason = "Nur eine weitere Auswahl im Bildschirmschoner-Menü"
+risk = "gering"
+effects = "Bildschirmschoner 'Farben' fehlt in der Auswahl."
+
+[[package]]
+id = "com.google.android.marvin.talkback"
+name = "TalkBack"
+function = "Screenreader (Bedienungshilfe)"
+category = 2
+reason = "Nur nötig, wenn jemand Sprachausgabe der Oberfläche braucht"
+risk = "gering"
+effects = "Screenreader nicht verfügbar."
+
+[[package]]
+id = "com.google.android.syncadapters.calendar"
+name = "Google Kalender-Synchronisierung"
+function = "Synchronisiert Google-Kalender"
+category = 2
+reason = "Auf dem TV meist ungenutzt"
+risk = "gering"
+effects = "Kalender-Apps erhalten keine Google-Termine."
+
+[[package]]
+id = "com.android.htmlviewer"
+name = "HTML-Viewer"
+function = "Zeigt lokale HTML-Dateien (z. B. Lizenzen) an"
+category = 2
+reason = "Wird fast nur für 'Rechtliche Hinweise' gebraucht"
+risk = "gering"
+effects = "Lizenztexte in den Einstellungen lassen sich nicht öffnen."
+
+[[package]]
+id = "com.nes.skywayclient"
+name = "SEI Skyway Client"
+function = "Hersteller-Cloud: Firmware-Prüfung, Datenschutzabfrage, Smart-Home, Mandanten-Code"
+category = 2
+reason = "Verbindet die Box mit dem Hersteller-Backend; enthält auch die Firmware-Prüfung"
+risk = "mittel"
+effects = "Keine Herstellerkommunikation mehr; Firmware-Update-Hinweise können ausbleiben. Läuft als System-UID."
+
+[[package]]
+id = "com.nes.remoteota.one"
+name = "Fernbedienungs-/OTA-Update (1)"
+function = "Hersteller-OTA-Updates"
+category = 2
+reason = "Sicherheits- und Firmwareupdates; Deaktivieren nicht empfohlen"
+risk = "mittel"
+effects = "Keine Firmwareupdates mehr. Läuft als System-UID."
+
+[[package]]
+id = "com.nes.remoteota.two"
+name = "Fernbedienungs-/OTA-Update (2)"
+function = "Hersteller-OTA-Updates"
+category = 2
+reason = "Sicherheits- und Firmwareupdates; Deaktivieren nicht empfohlen"
+risk = "mittel"
+effects = "Keine Firmwareupdates mehr. Läuft als System-UID."
+
+[[package]]
+id = "com.nes.remoteota.six"
+name = "Fernbedienungs-/OTA-Update (6)"
+function = "Hersteller-OTA-Updates"
+category = 2
+reason = "Sicherheits- und Firmwareupdates; Deaktivieren nicht empfohlen"
+risk = "mittel"
+effects = "Keine Firmwareupdates mehr. Läuft als System-UID."
+
+[[package]]
+id = "com.google.android.tv.axel"
+name = "Google TV Remote/Setup-Helfer"
+function = "Fernbedienungs-Kopplung (A2DP-Status), Einrichtungsassistent, Einstellungs-Slices"
+category = 3
+reason = "Gehört zur Fernbedienungs- und Einrichtungslogik"
+risk = "hoch"
+effects = "Kopplung oder Einstellungen der Fernbedienung können fehlen."
+
+# ---------------------------------------------------------------- Kategorie 3 ----------------
+[[package]]
+id = "com.google.android.tvlauncher"
+name = "Android-TV-Startbildschirm (Stock)"
+function = "Originaler Launcher, bleibt als Rückfallebene"
+category = 3
+reason = "Wird bewusst NICHT deaktiviert, damit du jederzeit zurück kannst. Nur falls er sich nach einem Neustart gegen den eigenen Launcher durchsetzt, separat entscheiden."
+risk = "mittel"
+effects = "Ohne ihn gibt es nur noch den eigenen Launcher und die Notfall-Home der Einstellungen."
+
+[[package]]
+id = "com.nes.recents"
+name = "Zuletzt verwendet (Hersteller)"
+function = "Übersicht der zuletzt genutzten Apps (vermutlich langes Drücken von Home)"
+category = 3
+reason = "Teil der Systemnavigation"
+risk = "mittel"
+effects = "App-Übersicht fehlt."
+
+[[package]]
+id = "com.standard.irtvcontrol"
+name = "Smart RCU / IR-TV-Steuerung"
+function = "Lässt die Fernbedienung den Fernseher per IR steuern (Ein/Aus, Lautstärke, Eingang)"
+category = 3
+reason = "Wichtig für Power/Lautstärke am Fernseher"
+risk = "hoch"
+effects = "Fernbedienung steuert den Fernseher eventuell nicht mehr."
+
+[[package]]
+id = "com.google.android.tvsetup.partnercustomizer"
+name = "Partner-Einrichtung (Google)"
+function = "Einrichtungs- und Energiespar-Hooks des Herstellers"
+category = 3
+reason = "Wird bei Einrichtung, Energiesparen und IR-Einrichtung aufgerufen"
+risk = "mittel"
+effects = "Energiespar- oder IR-Einrichtungsdialoge können fehlen."
+
+[[package]]
+id = "com.google.android.partnersetup"
+name = "Google Partner Setup"
+function = "Herstellerspezifische Google-Konfiguration"
+category = 3
+reason = "Wird von Google-Diensten benutzt"
+risk = "mittel"
+effects = "Google-Dienste können falsch konfiguriert sein."
+
+[[package]]
+id = "com.google.android.tv.dfuservice"
+name = "Fernbedienungs-Firmwareupdate"
+function = "Aktualisiert die Firmware von Bluetooth-Fernbedienungen"
+category = 3
+reason = "Fernbedienung"
+risk = "mittel"
+effects = "Keine Firmwareupdates für die Fernbedienung."
+
+[[package]]
+id = "com.netflix.tokenmanager"
+name = "Netflix Token Manager"
+function = "Geräte-Identität (ESN) und DRM-Hilfe für Netflix"
+category = 3
+reason = "Netflix-Wiedergabe; läuft als System-UID"
+risk = "mittel"
+effects = "Netflix kann nicht mehr abspielen."
+
+[[package]]
+id = "com.android.adservices.api"
+name = "Android AdServices (Privacy Sandbox)"
+function = "Werbe-Schnittstellen der Privacy Sandbox (Mainline-Modul)"
+category = 3
+reason = "Mainline-Modul; besser in Einstellungen > Datenschutz > Anzeigen abschalten als deaktivieren"
+risk = "mittel"
+effects = "Kann bei Modul-Updates wieder aktiviert werden oder Updates blockieren."
+
+[[package]]
+id = "com.android.ondevicepersonalization.services"
+name = "On-Device-Personalisierung"
+function = "Mainline-Modul"
+category = 3
+reason = "Mainline-Modul, kaum Ressourcen"
+risk = "mittel"
+effects = "Systemmodul-Updates können fehlschlagen."
+
+[[package]]
+id = "com.android.federatedcompute.services"
+name = "Federated Compute"
+function = "Mainline-Modul"
+category = 3
+reason = "Mainline-Modul, kaum Ressourcen"
+risk = "mittel"
+effects = "Systemmodul-Updates können fehlschlagen."
+
+[[package]]
+id = "com.droidlogic.updater"
+name = "Lokales Systemupdate (Amlogic)"
+function = "Installiert Firmware-Updates"
+category = 3
+reason = "Firmwareupdates"
+risk = "mittel"
+effects = "Lokale/OTA-Updates nicht möglich."
+
+[[package]]
+id = "com.nes.dvb.playtest"
+name = "DVB-Wiedergabetest (Hersteller)"
+function = "Hersteller-Komponente, als persistent gekennzeichnet"
+category = 3
+reason = "Persistent markiert; Funktion unklar"
+risk = "hoch"
+effects = "Unbekannt."
+
+# ---------------------------------------------------------------- Kategorie 4 ----------------
+[[package]]
+id = "android"
+name = "Android-Framework"
+function = "Betriebssystem"
+category = 4
+reason = "Kern des Systems"
+risk = "hoch"
+effects = "Gerät startet nicht."
+
+[[package]]
+id = "com.android.systemui"
+name = "System-UI"
+function = "Benachrichtigungen, Dialoge, Lautstärkeanzeige"
+category = 4
+reason = "Kern des Systems"
+risk = "hoch"
+effects = "Bedienung bricht zusammen."
+
+[[package]]
+id = "com.android.tv.settings"
+name = "Android-TV-Einstellungen"
+function = "Systemeinstellungen und Notfall-Home"
+category = 4
+reason = "Wird vom Launcher für alle Systemeinstellungen geöffnet"
+risk = "hoch"
+effects = "Keine Einstellungen mehr erreichbar."
+
+[[package]]
+id = "com.google.android.katniss"
+name = "Google Assistant / Sprachsuche"
+function = "Assistant-Taste, Sprachsuche, Voice-Interaction-Service"
+category = 4
+reason = "Assistant und Sprachsteuerung müssen erhalten bleiben"
+risk = "hoch"
+effects = "Assistant und Sprachsuche fallen aus."
+
+[[package]]
+id = "com.google.android.tts"
+name = "Google Sprachdienste"
+function = "Sprachausgabe und Systemspracherkennung"
+category = 4
+reason = "Sprachsteuerung"
+risk = "hoch"
+effects = "Sprachsuche/-ausgabe fällt aus."
+
+[[package]]
+id = "com.google.android.inputmethod.latin"
+name = "Gboard für TV"
+function = "Bildschirmtastatur"
+category = 4
+reason = "Einzige Tastatur"
+risk = "hoch"
+effects = "Keine Texteingabe mehr."
+
+[[package]]
+id = "com.google.android.gms"
+name = "Google Play-Dienste"
+function = "Konten, Cast-Grundlagen, Sicherheit, Standort, Updates"
+category = 4
+reason = "Viele Apps und der Assistant hängen davon ab"
+risk = "hoch"
+effects = "Google-Apps, Play Store und Assistant funktionieren nicht."
+
+[[package]]
+id = "com.google.android.gsf"
+name = "Google Services Framework"
+function = "Basis der Google-Dienste"
+category = 4
+reason = "Play-Dienste hängen davon ab"
+risk = "hoch"
+effects = "Google-Dienste fallen aus."
+
+[[package]]
+id = "com.android.vending"
+name = "Google Play Store"
+function = "App-Installation und Updates"
+category = 4
+reason = "Updates deiner Apps"
+risk = "hoch"
+effects = "Keine App-Updates mehr."
+
+[[package]]
+id = "com.google.android.tvrecommendations"
+name = "TV-Empfehlungen/Benachrichtigungen"
+function = "Systemrolle 'TV Notification Handler'"
+category = 4
+reason = "Hält die Systemrolle für TV-Benachrichtigungen"
+risk = "hoch"
+effects = "Benachrichtigungen funktionieren nicht."
+
+[[package]]
+id = "com.google.android.tv.remote.service"
+name = "Android TV Remote Service"
+function = "Handy-Fernbedienung, Sprachsuche über Fernbedienung"
+category = 4
+reason = "Systemrolle Fernbedienung"
+risk = "hoch"
+effects = "Fernbedienungs-App und Sprachtaste fallen aus."
+
+[[package]]
+id = "com.nes.blerc"
+name = "Bluetooth-Fernbedienung (Hersteller)"
+function = "Kopplung und Sondertasten der Bluetooth-Fernbedienung"
+category = 4
+reason = "Fernbedienung"
+risk = "hoch"
+effects = "Fernbedienung funktioniert nicht oder nur eingeschränkt."
+
+[[package]]
+id = "com.nes.tvglobalkeyhandler"
+name = "Globale Tasten (Hersteller)"
+function = "Verarbeitet Netflix-/YouTube-/Prime-/Play-Tasten"
+category = 4
+reason = "Sondertasten der Fernbedienung"
+risk = "hoch"
+effects = "App-Tasten der Fernbedienung funktionieren nicht."
+
+[[package]]
+id = "com.nes.coreservice"
+name = "Hersteller-Kerndienst"
+function = "LED, Audio-Umschaltung, Speicher, Boot-Aufgaben"
+category = 4
+reason = "Hardwarefunktionen der Box"
+risk = "hoch"
+effects = "LED, Audioausgabe oder Speicherverwaltung fallen aus."
+
+[[package]]
+id = "com.nes.daemon"
+name = "Hersteller-Daemon"
+function = "Persistenter Hintergrunddienst des Herstellers"
+category = 4
+reason = "Persistent"
+risk = "hoch"
+effects = "Unbekannt, potentiell instabil."
+
+[[package]]
+id = "com.android.bluetooth"
+name = "Bluetooth"
+function = "Bluetooth-Stack"
+category = 4
+reason = "Fernbedienung ist per Bluetooth verbunden"
+risk = "hoch"
+effects = "Fernbedienung und Bluetooth fallen aus."
+
+[[package]]
+id = "com.google.android.webview"
+name = "Android System WebView"
+function = "Web-Inhalte in Apps (Anmeldungen, Hilfeseiten)"
+category = 4
+reason = "Viele Apps brauchen es"
+risk = "hoch"
+effects = "Anmeldeseiten und Web-Inhalte in Apps fehlen."
+
+[[package]]
+id = "com.google.android.packageinstaller"
+name = "Paketinstallation"
+function = "App-Installation"
+category = 4
+reason = "App-Installation und Updates"
+risk = "hoch"
+effects = "Keine Installationen mehr."
+
+[[package]]
+id = "com.google.android.permissioncontroller"
+name = "Berechtigungsverwaltung"
+function = "Berechtigungsdialoge"
+category = 4
+reason = "Systemkern"
+risk = "hoch"
+effects = "Berechtigungen nicht verwaltbar."
+
+[[package]]
+id = "com.android.tv.frameworkpackagestubs"
+name = "TV-Framework-Platzhalter"
+function = "Hält Rollen (Browser, Kontakte, Dokumente) für TV"
+category = 4
+reason = "Systemrollen"
+risk = "hoch"
+effects = "Apps finden keine Standard-Handler."
+
+[[package]]
+id = "com.android.shell"
+name = "Shell"
+function = "ADB-Shell"
+category = 4
+reason = "Ohne sie keine Wiederherstellung per ADB"
+risk = "hoch"
+effects = "ADB-Befehle funktionieren nicht mehr."
+
+[[package]]
+id = "org.dtvkit.inputsource"
+name = "DTVKit-Eingangsquelle"
+function = "TV-Eingangsdienst"
+category = 3
+reason = "TV-Eingänge"
+risk = "mittel"
+effects = "TV-Eingang fehlt."
+
+[[package]]
+id = "com.google.android.ext.services"
+name = "Android-Systemdienste (ExtServices)"
+function = "Benachrichtigungs-Ranking, Autofill-Hilfe"
+category = 4
+reason = "Mainline-Systemmodul"
+risk = "hoch"
+effects = "Benachrichtigungen und Systemfunktionen fehlerhaft."
+
+[[package]]
+id = "com.android.networkstack"
+name = "Netzwerk-Stack"
+function = "WLAN/LAN-Verbindungen"
+category = 4
+reason = "Netzwerk"
+risk = "hoch"
+effects = "Kein Netzwerk."
+
+[[package]]
+id = "com.android.inputdevices"
+name = "Eingabegeräte"
+function = "Tastaturlayouts"
+category = 4
+reason = "Fernbedienung/Tastatur"
+risk = "hoch"
+effects = "Tastenbelegungen fehlerhaft."
+
+[[package]]
+id = "com.neilturner.aerialviews"
+name = "Aerial Views"
+function = "Bildschirmschoner mit Luftaufnahmen"
+category = 4
+reason = "Soll erhalten bleiben (Vorgabe)"
+risk = "hoch"
+effects = "Bildschirmschoner fehlt."
+
+# ---------------------------------------------------------------- Ergänzungen ---------------
+[[package]]
+id = "com.nes.seilivetv"
+name = "SEI Live TV"
+function = "Live-TV-App des Herstellers"
+category = 2
+reason = "War schon ab Werk bzw. vor diesem Projekt deaktiviert"
+risk = "gering"
+effects = "Keine Änderung durch dieses Projekt."
+
+[[package]]
+id = "com.google.android.tungsten.setupwraith"
+name = "Google-TV-Einrichtung (Setup Wraith)"
+function = "Einrichtungsassistent; auf Google TV auch Home-Fallback"
+category = 3
+reason = "Einrichtung/Werksreset; auf dieser Box kein Home-Kandidat"
+risk = "mittel"
+effects = "Einrichtung nach Werksreset kann fehlschlagen."
+
+[[package]]
+id = "com.android.externalstorage"
+name = "Externer Speicher"
+function = "Zugriff auf USB-Speicher und /sdcard für Apps"
+category = 4
+reason = "Speicherzugriff, auch für eigene Hintergrundbilder"
+risk = "hoch"
+effects = "Apps können nicht auf Speicher zugreifen."
+
+[[package]]
+id = "com.android.intentresolver"
+name = "App-Auswahldialog"
+function = "Dialog 'Öffnen mit …'"
+category = 4
+reason = "Systemnavigation"
+risk = "hoch"
+effects = "Auswahldialoge fehlen."
+
+[[package]]
+id = "com.android.keychain"
+name = "Schlüsselbund"
+function = "Zertifikate und Schlüssel"
+category = 4
+reason = "Sicherheit"
+risk = "hoch"
+effects = "TLS-Zertifikate/Anmeldungen fehlerhaft."
+
+[[package]]
+id = "com.android.captiveportallogin"
+name = "WLAN-Anmeldeseiten"
+function = "Anmeldung in Hotel-/Gast-WLANs"
+category = 3
+reason = "Netzwerk"
+risk = "mittel"
+effects = "Gast-WLANs mit Anmeldeseite funktionieren nicht."
+
+[[rule]]
+prefix = "com.android."
+category = 3
+function = "AOSP-Systemkomponente"
+reason = "Teil des Android-Grundsystems; wenig RAM-Ersparnis, unklare Abhängigkeiten. Im Zweifel behalten."
+risk = "hoch"
+effects = "Einzelne Systemfunktionen können ausfallen."
+
+[[rule]]
+prefix = "com.google.android."
+category = 3
+function = "Google-Systemkomponente"
+reason = "Teil der Google-TV-Dienste; im Zweifel behalten."
+risk = "hoch"
+effects = "Einzelne Google-Funktionen können ausfallen."
