@@ -40,8 +40,8 @@ Apple-TV-artige Java-Launcher und die Bash-Skripte sind ersetzt (sie liegen in d
 Voraussetzungen: Android SDK Platform-Tools (adb), JDK 17, Python 3.11 oder neuer.
 
 ```powershell
-python -I tools/tvdebloat.py pair 192.168.178.51:<kopplungsport> <kopplungscode>
-python -I tools/tvdebloat.py connect 192.168.178.51:<port>
+python -I tools/tvdebloat.py pair <box-ip>:<kopplungsport> <kopplungscode>
+python -I tools/tvdebloat.py connect <box-ip>:<port>
 .\launcher\gradlew.bat -p launcher assembleRelease
 ```
 

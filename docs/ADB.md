@@ -13,14 +13,14 @@ Einstellungen → Geräteeinstellungen → Entwickleroptionen → **Kabelloses D
 „Gerät mit Kopplungscode koppeln“. Die Box zeigt Adresse, Kopplungsport und sechsstelligen Code.
 
 ```powershell
-python -I tools\tvdebloat.py pair 192.168.178.51:<kopplungsport> <code>
+python -I tools\tvdebloat.py pair <box-ip>:<kopplungsport> <code>
 ```
 
 Danach steht auf derselben Seite der **Verbindungsport** (er ist ein anderer als der Kopplungsport
 und ändert sich nach jedem Neustart der Box):
 
 ```powershell
-python -I tools\tvdebloat.py connect 192.168.178.51:<port>
+python -I tools\tvdebloat.py connect <box-ip>:<port>
 ```
 
 Das Werkzeug merkt sich das Gerät in `state/device-serial.txt` (nicht eingecheckt). Für direkte
@@ -32,7 +32,7 @@ adb devices -l
 ```
 
 ```powershell
-adb -s 192.168.178.51:<port> shell getprop ro.product.model
+adb -s <box-ip>:<port> shell getprop ro.product.model
 ```
 
 ## Nach einem Neustart der Box

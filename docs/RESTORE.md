@@ -40,13 +40,13 @@ python -I tools\tvdebloat.py home reset
 Ein deaktiviertes Paket lässt sich immer direkt per ADB einschalten:
 
 ```powershell
-adb -s 192.168.178.51:<port> shell pm enable <paket>
+adb -s <box-ip>:<port> shell pm enable <paket>
 ```
 
 Liste aller deaktivierten Pakete:
 
 ```powershell
-adb -s 192.168.178.51:<port> shell pm list packages -d
+adb -s <box-ip>:<port> shell pm list packages -d
 ```
 
 Ohne PC: Einstellungen → Apps → „Alle Apps anzeigen“ → deaktivierte App → **Aktivieren**
@@ -58,7 +58,7 @@ Kann eigentlich nicht passieren, weil der Original-Launcher nie deaktiviert wird
 sonst `FallbackHome` der Einstellungen nutzt. Falls doch: ADB verbinden und
 
 ```powershell
-adb -s 192.168.178.51:<port> shell cmd package set-home-activity com.google.android.tvlauncher/.MainActivity
+adb -s <box-ip>:<port> shell cmd package set-home-activity com.google.android.tvlauncher/.MainActivity
 ```
 
 Als letzter Ausweg setzt ein Zurücksetzen auf Werkseinstellungen alle Deaktivierungen zurück

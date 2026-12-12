@@ -47,15 +47,15 @@ reagiert. Das funktioniert ohne Root.
 Alternativ per ADB (nur wenn du das willst; vorher den alten Wert notieren):
 
 ```powershell
-adb -s 192.168.178.51:<port> shell settings get secure enabled_accessibility_services
+adb -s <box-ip>:<port> shell settings get secure enabled_accessibility_services
 ```
 
 ```powershell
-adb -s 192.168.178.51:<port> shell settings put secure enabled_accessibility_services de.hannes.tvhome/de.hannes.tvhome.keys.KeyRemapService
+adb -s <box-ip>:<port> shell settings put secure enabled_accessibility_services de.hannes.tvhome/de.hannes.tvhome.keys.KeyRemapService
 ```
 
 ```powershell
-adb -s 192.168.178.51:<port> shell settings put secure accessibility_enabled 1
+adb -s <box-ip>:<port> shell settings put secure accessibility_enabled 1
 ```
 
 Achtung: der zweite Befehl **ersetzt** die Liste. Waren schon andere Dienste aktiv, sie mit `:`

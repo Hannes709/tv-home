@@ -55,7 +55,7 @@ class ShellResult:
 
 
 class Adb:
-    """Talks to exactly one device, chosen by serial (e.g. 192.168.178.51:45559)."""
+    """Talks to exactly one device, chosen by serial (e.g. <box-ip>:<port>)."""
 
     def __init__(self, serial: str | None = None, adb_path: str | None = None):
         self.adb = adb_path or find_adb()

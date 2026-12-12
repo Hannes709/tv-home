@@ -19,7 +19,7 @@ Verbindung zur Box: siehe [ADB.md](ADB.md).
 ```
 
 ```powershell
-adb -s 192.168.178.51:<port> install -r launcher\app\build\outputs\apk\debug\app-debug.apk
+adb -s <box-ip>:<port> install -r launcher\app\build\outputs\apk\debug\app-debug.apk
 ```
 
 Der Debug-Build heißt `de.hannes.tvhome.debug` und kann neben dem Release-Build installiert sein.
@@ -55,7 +55,7 @@ keyPassword=<dein Passwort>
 ```
 
 ```powershell
-adb -s 192.168.178.51:<port> install -r launcher\app\build\outputs\apk\release\app-release.apk
+adb -s <box-ip>:<port> install -r launcher\app\build\outputs\apk\release\app-release.apk
 ```
 
 Ohne `keystore.properties` entsteht `app-release-unsigned.apk`, das Android nicht installiert.
@@ -82,7 +82,7 @@ python -I tools\tvdebloat.py home reset
 ```
 
 ```powershell
-adb -s 192.168.178.51:<port> uninstall de.hannes.tvhome
+adb -s <box-ip>:<port> uninstall de.hannes.tvhome
 ```
 
 Zuerst `home reset`, damit der Original-Launcher wieder Standard ist.
