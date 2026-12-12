@@ -88,7 +88,8 @@ data class SourceState(
     val loading: Boolean = false,
 )
 
-data class SubRow(val key: String, val label: String, val defaultOn: Boolean = true)
+/** [addedLater]: the row came with an update; switch it on for existing setups too if [defaultOn]. */
+data class SubRow(val key: String, val label: String, val defaultOn: Boolean = true, val addedLater: Boolean = false)
 
 /** One provider. Implementations only use official APIs and intents (see docs/CONTENT-SOURCES.md). */
 abstract class ContentSource(protected val ctx: Context, protected val prefs: Prefs, protected val vault: TokenVault) {
@@ -102,7 +103,18 @@ abstract class ContentSource(protected val ctx: Context, protected val prefs: Pr
 
     val defaults get() = SourceConfig(enabled = defaultEnabled, intervalMin = defaultInterval,
         rows = subRows.filter { it.defaultOn }.map { it.key }.toSet())
-    val config get() = prefs.sourceConfig(id, defaults)
+    val config: SourceConfig get() {
+        val c = prefs.sourceConfig(id, defaults)
+        // Sub-rows added in a later version start with their default instead of "off".
+        val seenKey = "source.$id.rowsSeen"
+        val known = prefs.str(seenKey, "").split(',').filter { it.isNotEmpty() }.toSet()
+        val all = subRows.map { it.key }
+        if (known.containsAll(all)) return c
+        val added = subRows.filter { it.key !in known && it.defaultOn && (known.isNotEmpty() || it.addedLater) }.map { it.key }
+        prefs.setStr(seenKey, all.joinToString(","))
+        if (added.isEmpty() || prefs.str("source.$id", "").isEmpty()) return c   // nothing new, or never configured: defaults apply
+        return c.copy(rows = c.rows + added).also { prefs.setSourceConfig(id, it) }
+    }
 
     /** Has everything it needs to fetch (server, sign-in, client id …). */
     abstract fun isConfigured(): Boolean

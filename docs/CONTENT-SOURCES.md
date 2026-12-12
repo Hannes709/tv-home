@@ -82,8 +82,22 @@ eine andere App, die ihn öffnen kann; gibt es keine, erscheint ein kurzer Hinwe
 7. **Anmelden** → auf dem Handy `google.com/device` öffnen, den angezeigten Code eingeben, dein
    Konto wählen und „YouTube-Konto ansehen“ erlauben. Nach wenigen Sekunden steht dort „Angemeldet“.
 
-Die Reihe „Neu von deinen Abos“ erscheint dann unter „Für dich empfohlen“ und – falls „Eigene
-Reihe je Anbieter“ an ist – als eigene Reihe. Ein Klick spielt das Video in SmartTube ab.
+Danach gibt es diese YouTube-Reihen (einzeln abschaltbar unter Content-Anbieter → YouTube):
+
+| Reihe | Inhalt | Standard |
+|---|---|---|
+| Live von deinen Abos | Kanäle, die du abonniert hast und die gerade live sind | an |
+| Neue Videos deiner Abos | neueste Uploads deiner Abos, ohne Livestreams und angekündigte Premieren | an |
+| Empfohlen | **Annäherung:** die beliebtesten Videos in Deutschland aus den (bis zu drei) Kategorien, in denen deine Abos am meisten posten – ohne Kanäle, die du schon abonniert hast | an |
+| Beliebt in Deutschland | die allgemeinen YouTube-Trends | aus |
+
+Ehrlich zu „Empfohlen“: YouTube gibt den persönlichen Startseiten-Feed und den Wiedergabeverlauf
+über die offizielle Schnittstelle nicht heraus. Die Reihe ist deshalb nicht dieselbe wie die
+Startseite in der YouTube-App, sondern nur aus deinen Abos abgeleitet.
+
+Alle Reihen erscheinen zusätzlich gemischt unter „Für dich empfohlen“. Ein Klick spielt das Video in
+SmartTube ab. Kontingent: etwa 35 bis 40 von 10.000 kostenlosen Einheiten pro Aktualisierung
+(standardmäßig stündlich).
 
 Ehrliche Grenzen: Die API liefert **keinen** persönlichen YouTube-Startseiten-Feed. TV Home zeigt
 deshalb neue Videos deiner Abos (bis zu 30 Kanäle) und optional die beliebten Videos der Region.

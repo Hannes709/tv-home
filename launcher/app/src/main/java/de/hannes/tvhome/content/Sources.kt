@@ -259,15 +259,25 @@ class TwitchSource(ctx: Context, prefs: Prefs, vault: TokenVault) : ContentSourc
 // ================================================================ YouTube ====================
 /**
  * YouTube Data API v3 with OAuth for TVs and limited-input devices (scope youtube.readonly).
- * The API offers no personal home feed; what it does offer: new uploads of your subscriptions
- * and the regional "most popular" chart. Videos open in SmartTube (falls back to YouTube).
+ * The API offers no personal home feed and no watch history. What it does offer, and what is used:
+ *  - uploads of your subscriptions, split by videos.list's liveBroadcastContent into "live now" and
+ *    "new videos" (upcoming premieres/streams are left out),
+ *  - "Empfohlen": the regional most-popular chart in the categories your subscriptions post in,
+ *    without channels you already follow (an approximation, labelled as such in the settings),
+ *  - the regional most-popular chart.
+ * Videos open in SmartTube (falls back to YouTube).
  */
 class YouTubeSource(ctx: Context, prefs: Prefs, vault: TokenVault) : ContentSource(ctx, prefs, vault), DeviceAuth {
     override val id = "youtube"
     override val name = "YouTube / SmartTube"
     override val appPackage = "org.smarttube.stable"
     override val defaultInterval = 60
-    override val subRows = listOf(SubRow("subs", "Neu von deinen Abos"), SubRow("popular", "Beliebt in Deutschland", defaultOn = false))
+    override val subRows = listOf(
+        SubRow("live", "Live von deinen Abos", addedLater = true),
+        SubRow("subs", "Neue Videos deiner Abos"),
+        SubRow("recommended", "Empfohlen (Beliebtes in deinen Themen, ohne deine Abos)", addedLater = true),
+        SubRow("popular", "Beliebt in Deutschland", defaultOn = false),
+    )
     private val scope = "https://www.googleapis.com/auth/youtube.readonly"
 
     var clientId: String
@@ -332,22 +342,36 @@ class YouTubeSource(ctx: Context, prefs: Prefs, vault: TokenVault) : ContentSour
 
     override suspend fun fetch(cfg: SourceConfig): List<ContentRow> = coroutineScope {
         val rows = mutableListOf<ContentRow>()
-        if ("subs" in cfg.rows) {
+        val wantSubs = "subs" in cfg.rows || "live" in cfg.rows || "recommended" in cfg.rows
+        var subscribed = emptySet<String>()
+        var subVideos = emptyList<JSONObject>()      // videos.list items of recent uploads, newest first
+        if (wantSubs) {
             val channels = api("subscriptions?part=snippet&mine=true&maxResults=50&order=relevance")
                 .getJSONArray("items").objects().map { it.getJSONObject("snippet").getJSONObject("resourceId").getString("channelId") }
-                .take(30)    // quota: 1 unit per call, 31 per refresh
+            subscribed = channels.toSet()
             val gate = Semaphore(4)
-            val uploads = channels.map { ch ->
+            val ids = channels.take(30).map { ch ->       // quota: 1 unit per call
                 async { runCatching { gate.withPermit {
-                    api("playlistItems?part=snippet&maxResults=2&playlistId=UU${ch.removePrefix("UC")}").getJSONArray("items").objects()
+                    api("playlistItems?part=contentDetails&maxResults=3&playlistId=UU${ch.removePrefix("UC")}").getJSONArray("items").objects()
+                        .mapNotNull { it.optJSONObject("contentDetails")?.optString("videoId")?.ifEmpty { null } }
                 } }.getOrDefault(emptyList()) }
-            }.flatMap { it.await() }
-                .filter { it.getJSONObject("snippet").optJSONObject("resourceId")?.optString("kind") == "youtube#video" }
-                .sortedByDescending { it.getJSONObject("snippet").optString("publishedAt") }
-            rows += ContentRow("youtube:subs", "YouTube · Neu von deinen Abos", uploads.take(cfg.limit).map {
-                val s = it.getJSONObject("snippet")
-                video(s.getJSONObject("resourceId").getString("videoId"), s)
-            })
+            }.flatMap { it.await() }.distinct()
+            // videos.list tells live/upcoming/none and the category: 1 unit per 50 videos
+            subVideos = ids.chunked(50).flatMap { chunk ->
+                runCatching { api("videos?part=snippet&id=${chunk.joinToString(",")}").getJSONArray("items").objects() }.getOrDefault(emptyList())
+            }.sortedByDescending { it.getJSONObject("snippet").optString("publishedAt") }
+        }
+        fun broadcast(v: JSONObject) = v.getJSONObject("snippet").optString("liveBroadcastContent", "none")
+        if ("live" in cfg.rows) {
+            rows += ContentRow("youtube:live", "YouTube · Live von deinen Abos",
+                subVideos.filter { broadcast(it) == "live" }.take(cfg.limit).map { video(it.getString("id"), it.getJSONObject("snippet"), live = true) })
+        }
+        if ("subs" in cfg.rows) {
+            rows += ContentRow("youtube:subs", "YouTube · Neue Videos deiner Abos",
+                subVideos.filter { broadcast(it) == "none" }.take(cfg.limit).map { video(it.getString("id"), it.getJSONObject("snippet")) })
+        }
+        if ("recommended" in cfg.rows) {
+            rows += ContentRow("youtube:recommended", "YouTube · Empfohlen", recommended(subVideos, subscribed, cfg.limit))
         }
         if ("popular" in cfg.rows) {
             rows += ContentRow("youtube:popular", "YouTube · Beliebt", api("videos?part=snippet&chart=mostPopular&regionCode=$region&maxResults=${cfg.limit}")
@@ -356,13 +380,35 @@ class YouTubeSource(ctx: Context, prefs: Prefs, vault: TokenVault) : ContentSour
         rows.filter { it.items.isNotEmpty() }
     }
 
-    private fun video(id: String, s: JSONObject): ContentItem {
+    /**
+     * Most popular videos in the (up to three) categories your subscriptions post in most, without
+     * channels you already subscribe to, interleaved. Some categories have no chart: skipped.
+     */
+    private suspend fun recommended(subVideos: List<JSONObject>, subscribed: Set<String>, limit: Int): List<ContentItem> = coroutineScope {
+        val cats = subVideos.mapNotNull { it.getJSONObject("snippet").optString("categoryId").ifEmpty { null } }
+            .groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(3).map { it.key }
+        val perCat = cats.map { cat ->
+            async { runCatching {
+                api("videos?part=snippet&chart=mostPopular&regionCode=$region&videoCategoryId=$cat&maxResults=25").getJSONArray("items").objects()
+                    .filter { it.getJSONObject("snippet").optString("channelId") !in subscribed }
+            }.getOrDefault(emptyList()) }
+        }.map { it.await() }
+        val out = LinkedHashMap<String, ContentItem>()
+        var i = 0
+        while (out.size < limit && perCat.any { i < it.size }) {
+            for (list in perCat) list.getOrNull(i)?.let { out.putIfAbsent(it.getString("id"), video(it.getString("id"), it.getJSONObject("snippet"))) }
+            i++
+        }
+        out.values.take(limit)
+    }
+
+    private fun video(id: String, s: JSONObject, live: Boolean = false): ContentItem {
         val thumbs = s.optJSONObject("thumbnails")
         val img = (thumbs?.optJSONObject("high") ?: thumbs?.optJSONObject("medium") ?: thumbs?.optJSONObject("default"))?.optString("url")
         val player = if (installed(ctx, appPackage)) appPackage else "com.google.android.youtube.tv"
         return ContentItem(id, s.optString("title"),
-            listOf(s.optString("videoOwnerChannelTitle").ifEmpty { s.optString("channelTitle") }, ago(s.optString("publishedAt"))).filter { it.isNotEmpty() }.joinToString(" · "),
-            img, launch = LaunchSpec(data = "https://www.youtube.com/watch?v=$id", pkg = player))
+            listOf(s.optString("videoOwnerChannelTitle").ifEmpty { s.optString("channelTitle") }, if (live) "" else ago(s.optString("publishedAt"))).filter { it.isNotEmpty() }.joinToString(" · "),
+            img, live = live, launch = LaunchSpec(data = "https://www.youtube.com/watch?v=$id", pkg = player))
     }
 
     private fun ago(iso: String): String = runCatching {

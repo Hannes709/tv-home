@@ -66,6 +66,8 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | Apps-Übersicht `com.nes.recents` (Close All) per Intent erreichbar | ✅ Bildschirmfoto |
 | Home zweimal mit der echten Fernbedienung → Apps-Übersicht | ✅ vom Nutzer bestätigt |
 | YouTube: Anmeldung per Code, Reihe „Neu von deinen Abos“ | ✅ Bildschirmfoto |
+| YouTube: getrennte Reihen „Live von deinen Abos“, „Neue Videos deiner Abos“, „Empfohlen“ | ✅ Bildschirmfoto |
+| Neue Unterreihen werden bei bestehender Einrichtung automatisch eingeschaltet | ✅ (Einstellung danach `live, subs, recommended`) |
 | Twitch: Anmeldung per Code, Reihe „Gefolgt & live“ | ✅ Bildschirmfoto |
 | Twitch-Kachel startet den Live-Stream in der Twitch-App (`twitch://stream/…`) | ✅ Bildschirmfoto |
 | Nach einem Update von TV Home werden zwischengespeicherte Reihen sofort neu geladen | ✅ (Cache enthielt danach die neuen Links) |
