@@ -37,8 +37,18 @@ adb -s <box-ip>:<port> shell getprop ro.product.model
 
 ## Nach einem Neustart der Box
 
-Kabelloses Debugging bleibt meist an, aber der Port wechselt: neuen Port auf der Box ablesen und
-`connect` erneut ausführen. Die Kopplung bleibt bestehen.
+Auf der WZONE-Box (geprüft am 12.12.2026) ist „Kabelloses Debugging“ nach dem Neustart **aus**.
+Solange die Entwickleroption **USB-Debugging** an ist, lauscht die Firmware aber von selbst auf
+Port **5555** im Heimnetz (`service.adb.tcp.port=5555`, ohne dass dieses Projekt etwas eingestellt
+hat). Ein bereits gekoppelter PC kommt so wieder hinein:
+
+```powershell
+python -I tools\tvdebloat.py connect <box-ip>:5555
+```
+
+Fremde PCs brauchen trotzdem eine Bestätigung am Fernseher (`ro.adb.secure=1`, Schlüsselprüfung).
+Wer das nicht will: USB-Debugging in den Entwickleroptionen ausschalten, wenn es nicht gebraucht
+wird. Alternativ „Kabelloses Debugging“ wieder einschalten und den neuen Port verwenden.
 
 ## Sicherheit
 

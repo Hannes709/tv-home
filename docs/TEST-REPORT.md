@@ -7,7 +7,7 @@ Fernbedienung wurden von Hand gedrückt.
 
 `home set --debug` wurde mit Zustimmung ausgeführt: TV Home hält jetzt die Home-Rolle, **die
 Home-Taste öffnet aber weiter den Original-Launcher**, weil dieser mit Priorität 2 jede gewählte
-Home-App schlägt (siehe HOME-APP.md). Die Box wurde nicht neu gestartet.
+Home-App schlägt (siehe HOME-APP.md). Die Home-Taste übernimmt deshalb der Tasten-Dienst.
 
 Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 
@@ -59,7 +59,8 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | TV-Taste → TV Home („Original-Startbildschirm ersetzen“) | ✅ |
 | Home-Aufruf einer App (`am start -c HOME`) → TV Home | ✅ |
 | Assistant-Taste und Suche-Taste öffnen den Google Assistant | ✅ Bildschirmfoto |
-| Verhalten nach Neustart der Box | ❌ Neustart noch nicht freigegeben |
+| Neustart (mit Zustimmung): Dienst startet automatisch, TV Home nach ca. 3,5 s im Vordergrund; davor ist der Original-Launcher zu sehen | ✅ logcat |
+| Einstellungen (Favoriten, Tasten-Optionen) nach Neustart erhalten | ✅ |
 
 ## Debloat-Werkzeug auf der Box
 
@@ -74,7 +75,6 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 
 ## Noch offen (braucht dich)
 
-1. Zustimmung zu einem Neustart, um den Start über den Dienst zu prüfen.
-3. Optional ein Probe-Paket aus Kategorie 1 deaktivieren und mit `restore --all` zurückholen.
-4. Jellyfin-Server-Adresse (und bei Bedarf Twitch-/YouTube-Zugangsdaten), Wetter-Ort.
-5. Eigenen Release-Schlüssel anlegen.
+1. Optional ein Probe-Paket aus Kategorie 1 deaktivieren und mit `restore --all` zurückholen.
+2. Jellyfin-Server-Adresse (und bei Bedarf Twitch-/YouTube-Zugangsdaten), Wetter-Ort.
+3. Eigenen Release-Schlüssel anlegen.

@@ -62,8 +62,8 @@ Auf der Box geprüft: Home aus Jellyfin, TV-Taste und der Home-Aufruf einer App 
 Assistant-Taste und Suche funktionieren unverändert.
 
 Grenzen: Ist der Dienst aus (oder hat Android ihn nach einem Absturz beendet), verhält sich alles
-wieder wie ab Werk. Beim Einschalten der Box ist voraussichtlich kurz der Original-Launcher zu
-sehen, bis der Dienst läuft (nach einem Neustart noch nicht geprüft). Langes Home öffnet bei aktivem „Home öffnet TV Home“ ebenfalls TV Home (oder das
+wieder wie ab Werk. Nach dem Einschalten der Box ist etwa 3–4 Sekunden der Original-Launcher zu
+sehen, bis der Dienst läuft (nach einem Neustart geprüft). Langes Home öffnet bei aktivem „Home öffnet TV Home“ ebenfalls TV Home (oder das
 App-Menü, wenn diese Option an ist), nicht mehr den App-Bereich des Original-Launchers.
 
 ### Firmwares ohne diese Sperre
