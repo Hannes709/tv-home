@@ -35,7 +35,7 @@ object Theme {
     fun accent(p: Prefs): Int = if (p.colorMode == "dynamic") dynamicAccent ?: p.accentColor else p.accentColor
     fun text(p: Prefs) = if (isLight(p)) 0xFF15181C.toInt() else Color.WHITE
     fun textDim(p: Prefs) = if (isLight(p)) 0xFF4A5058.toInt() else 0xCCFFFFFF.toInt()
-    fun panel(p: Prefs) = if (isLight(p)) 0xF2F3F5F7.toInt() else 0xF0202429.toInt()
+    fun panel(p: Prefs) = if (isLight(p)) 0xFFF3F5F7.toInt() else 0xFF202429.toInt()
     fun panelItem(p: Prefs) = if (isLight(p)) 0x14000000 else 0x14FFFFFF
     fun tileBg(p: Prefs) = if (isLight(p)) 0xFFE6E9ED.toInt() else 0xFF2A2F36.toInt()
     /** Text colour drawn directly over the wallpaper (scrim keeps it readable). */

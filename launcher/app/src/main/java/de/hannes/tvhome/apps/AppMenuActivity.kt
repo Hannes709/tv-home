@@ -55,7 +55,7 @@ class AppMenuActivity : Activity() {
         super.onCreate(savedInstanceState)
         val light = Theme.isLight(prefs)
         root = FrameLayout(this)
-        root.setBackgroundColor(if (light) 0xF0EEF1F4.toInt() else 0xEE0E1114.toInt())
+        root.setBackgroundColor(if (light) 0xFAEEF1F4.toInt() else 0xFA0E1114.toInt())
         content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false }
         root.addView(content, lp(MATCH, MATCH))
 
@@ -168,7 +168,7 @@ class AppMenuActivity : Activity() {
 
     // ------------------------------------------------------------------ voice -----------------
     private fun startVoice() {
-        val i = Actions.voiceIntent()
+        val i = Actions.voiceIntent(this)
         if (packageManager.resolveActivity(i, 0) == null) {
             Toast.makeText(this, "Keine Sprachsuche auf diesem Gerät verfügbar.", Toast.LENGTH_SHORT).show(); return
         }

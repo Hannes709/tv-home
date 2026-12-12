@@ -80,10 +80,19 @@ object Actions {
     fun canStartScreensaver(c: Context) = c.packageManager.resolveActivity(
         Intent(Intent.ACTION_MAIN).setComponent(ComponentName("com.android.systemui", "com.android.systemui.Somnambulator")), 0) != null
 
-    fun voiceIntent(): Intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-        .putExtra(RecognizerIntent.EXTRA_PROMPT, "App-Namen sagen")
-        .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
+    /** Prefers the Assistant's own recogniser (Katniss) so no chooser pops up; else the system picks. */
+    fun voiceIntent(c: Context? = null): Intent {
+        val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(RecognizerIntent.EXTRA_PROMPT, "App-Namen sagen")
+            .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
+        if (c != null) {
+            val handlers = c.packageManager.queryIntentActivities(i, 0).map { it.activityInfo.packageName }
+            PREFERRED_RECOGNIZERS.firstOrNull { it in handlers }?.let { i.setPackage(it) }
+        }
+        return i
+    }
+    private val PREFERRED_RECOGNIZERS = listOf("com.google.android.katniss", "com.google.android.googlequicksearchbox")
 
     fun start(c: Context, i: Intent, quiet: Boolean = false): Boolean = try {
         c.startActivity(i); true
