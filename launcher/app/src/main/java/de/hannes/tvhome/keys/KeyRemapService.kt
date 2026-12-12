@@ -39,9 +39,15 @@ class KeyRemapService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())
     private var homeDownAt = 0L
     private var homeLongFired = false
+    private var homeDoubleFired = false
+    private var homeSinglePending = false
     private val homeLong = Runnable {
         homeLongFired = true
         Actions.run(this, "appmenu")
+    }
+    private val homeSingle = Runnable {
+        homeSinglePending = false
+        singleHome()
     }
 
     override fun onServiceConnected() {
@@ -67,7 +73,7 @@ class KeyRemapService : AccessibilityService() {
         val prefs = TvHomeApp.of(this).prefs
         if (prefs.keyDiagnostics || de.hannes.tvhome.BuildConfig.DEBUG) KeyLog.add("Dienst", e)
 
-        if (e.keyCode == KeyEvent.KEYCODE_HOME && (prefs.homeLongPressAppMenu || prefs.homeOpensTvHome)) return handleHome(e)
+        if (e.keyCode == KeyEvent.KEYCODE_HOME && (prefs.homeLongPressAppMenu || prefs.homeOpensTvHome || prefs.homeDoubleRecents)) return handleHome(e)
 
         val action = prefs.keyBindings[RemapKeys.id(e.keyCode)] ?: return false
         if (e.action == KeyEvent.ACTION_UP && !e.isCanceled) Actions.run(this, action)
@@ -76,28 +82,46 @@ class KeyRemapService : AccessibilityService() {
 
     /**
      * Short press: TV Home (if "Home öffnet TV Home") or normal Home via the system's own global
-     * action. Long press: app menu if enabled, otherwise the same as a short press.
+     * action. Long press: app menu if enabled. Two quick presses: task overview (close apps); the
+     * single press then waits [DOUBLE_MS] for a possible second one.
      */
     private fun handleHome(e: KeyEvent): Boolean {
         val prefs = TvHomeApp.of(this).prefs
         when (e.action) {
             KeyEvent.ACTION_DOWN -> if (e.repeatCount == 0) {
+                if (homeSinglePending) {                       // second press within the window
+                    handler.removeCallbacks(homeSingle)
+                    homeSinglePending = false
+                    homeDoubleFired = true
+                    Actions.openRecents(this)
+                    return true
+                }
                 homeDownAt = e.eventTime
                 homeLongFired = false
+                homeDoubleFired = false
                 if (prefs.homeLongPressAppMenu) handler.postDelayed(homeLong, LONG_PRESS_MS)
             }
             KeyEvent.ACTION_UP -> {
                 handler.removeCallbacks(homeLong)
-                if (!homeLongFired) {
-                    if (!prefs.homeOpensTvHome || !Actions.run(this, "home")) performGlobalAction(GLOBAL_ACTION_HOME)
+                when {
+                    homeDoubleFired -> homeDoubleFired = false
+                    homeLongFired -> {}
+                    prefs.homeDoubleRecents -> { homeSinglePending = true; handler.postDelayed(homeSingle, DOUBLE_MS) }
+                    else -> singleHome()
                 }
             }
         }
         return true
     }
 
+    private fun singleHome() {
+        val prefs = TvHomeApp.of(this).prefs
+        if (!prefs.homeOpensTvHome || !Actions.run(this, "home")) performGlobalAction(GLOBAL_ACTION_HOME)
+    }
+
     companion object {
         private const val LONG_PRESS_MS = 600L
+        private const val DOUBLE_MS = 350L
         private const val BOOT_WINDOW_MS = 3 * 60_000L
         const val STOCK_PKG = "com.google.android.tvlauncher"
         const val STOCK_HOME_CLASS = "com.google.android.tvlauncher.MainActivity"

@@ -8,6 +8,7 @@ logcat und einem Test-Bedienungshilfen-Dienst; jede Taste wurde von Hand gedrüc
 | Taste | Keycode | Ab Werk | Im Launcher | Umbelegbar |
 |---|---|---|---|---|
 | Home | 3 `HOME` | Home-App | Startbildschirm | nein (bleibt Home) |
+| Home zweimal | 3, 3 | – | – | ja, optional → Apps-Übersicht (Standard an) |
 | Home lang | 3 lang | App-Bereich des Original-Launchers | – | ja, optional → App-Menü |
 | Zurück | 4 `BACK` | zurück | auf Start: keine Aktion | nein |
 | D-Pad, OK | 19–23 | Navigation | Navigation | nein |
@@ -71,6 +72,14 @@ Für die WZONE-Box, auf der sich der Original-Launcher nicht als Home ablösen l
 (siehe [HOME-APP.md](HOME-APP.md)). „Home öffnet TV Home“ fängt die Home-Taste ab; „Original-
 Startbildschirm ersetzen“ wechselt zu TV Home, sobald `com.google.android.tvlauncher.MainActivity`
 erscheint. Dafür empfängt der Dienst Fensterwechsel-Ereignisse (nur Paket- und Klassenname).
+
+### Home zweimal drücken: Apps schließen
+
+Standardmäßig an (bei aktivem Dienst). Zweimal schnell Home öffnet die Übersicht der zuletzt
+verwendeten Apps der Box (`com.nes.recents`), wo man Apps einzeln oder mit „Close All“ schließt.
+Ein einfaches Home reagiert dadurch etwa 0,35 Sekunden später, weil der Dienst auf einen zweiten
+Druck wartet. Abschaltbar unter Fernbedienungstasten. Die Übersicht ist auch als Ziel für jede
+umbelegbare Taste wählbar („Zuletzt verwendete Apps“).
 
 ### Home lang drücken
 

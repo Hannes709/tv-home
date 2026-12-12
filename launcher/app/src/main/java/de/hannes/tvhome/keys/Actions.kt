@@ -16,7 +16,7 @@ import de.hannes.tvhome.settings.SettingsActivity
 
 /**
  * Actions a remote key (or a UI element) can trigger. Stored as strings in the settings:
- *   "app:<package>", "appmenu", "home", "quick", "settings", "content", "screensaver", "voice", "android_settings"
+ *   "app:<package>", "appmenu", "home", "quick", "settings", "content", "screensaver", "voice", "android_settings", "recents"
  */
 object Actions {
     /** Set when the user deliberately opens the stock launcher, so the service does not replace it. */
@@ -30,7 +30,19 @@ object Actions {
         "android_settings" to "Android-Einstellungen",
         "voice" to "Sprachsuche (App-Menü)",
         "screensaver" to "Bildschirmschoner starten",
+        "recents" to "Zuletzt verwendete Apps (Apps schließen)",
     )
+
+    /** The box's task overview (com.nes.recents on the WZONE), where apps can be closed. */
+    private const val TOGGLE_RECENTS = "com.android.systemui.recents.TOGGLE_RECENTS"
+
+    fun openRecents(c: Context): Boolean {
+        val i = Intent(TOGGLE_RECENTS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (c.packageManager.resolveActivity(i, 0) != null && start(c, i, quiet = true)) return true
+        if (c is android.accessibilityservice.AccessibilityService)
+            return c.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_RECENTS)
+        return false
+    }
 
     fun label(c: Context, action: String?): String = when {
         action.isNullOrEmpty() -> "Standard (nicht umbelegt)"
@@ -52,6 +64,7 @@ object Actions {
             action == "settings" -> start(c, Intent(c, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             action == "android_settings" -> start(c, Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             action == "screensaver" -> startScreensaver(c)
+            action == "recents" -> openRecents(c)
             else -> false
         }
     }

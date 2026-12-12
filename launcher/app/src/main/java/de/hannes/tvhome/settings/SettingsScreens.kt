@@ -292,6 +292,8 @@ class SettingsScreens(private val a: SettingsActivity) {
                 { p.homeOpensTvHome }, { p.homeOpensTvHome = it }))
             add(Item.Toggle("Original-Startbildschirm ersetzen", "Erscheint er trotzdem (nach dem Einschalten, wenn eine App \"nach Hause\" springt, TV-Taste), wechselt der Dienst zu TV Home.",
                 { p.replaceStockHome }, { p.replaceStockHome = it }))
+            add(Item.Toggle("Home zweimal drücken: Apps schließen", "Öffnet die Übersicht der zuletzt verwendeten Apps (dort einzeln oder \"Close All\"). Einfaches Home reagiert dann ca. 0,35 s später.",
+                { p.homeDoubleRecents }, { p.homeDoubleRecents = it }))
             add(Item.Toggle("Home lang drücken öffnet das App-Menü", "Nur mit aktivem Dienst. Sonst öffnet langes Home den App-Bereich des Original-Launchers.",
                 { p.homeLongPressAppMenu }, { p.homeLongPressAppMenu = it }))
             add(Item.Nav("Tastentest", { "Zeigt, welche Tasten beim Launcher bzw. Dienst ankommen" }) { keyTest() })

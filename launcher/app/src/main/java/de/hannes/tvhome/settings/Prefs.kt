@@ -142,6 +142,8 @@ class Prefs(context: Context) {
     var homeOpensTvHome by BoolPref(K_HOME_TVHOME, false)
     /** When the stock launcher's start screen appears anyway (boot, apps going "home"), switch to TV Home. */
     var replaceStockHome by BoolPref(K_REPLACE_STOCK, false)
+    /** Pressing Home twice quickly opens the task overview (close apps). */
+    var homeDoubleRecents by BoolPref("keys.homeDoubleRecents", true)
     var keyDiagnostics by BoolPref(K_KEY_DIAG, false)
 
     // ---- delegates ----------------------------------------------------------------------------
