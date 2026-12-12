@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
@@ -43,33 +44,53 @@ class KeyRemapService : AccessibilityService() {
         Actions.run(this, "appmenu")
     }
 
-    override fun onServiceConnected() { running = true }
+    override fun onServiceConnected() {
+        running = true
+        // Right after boot the stock launcher is already on screen before this service binds.
+        val prefs = TvHomeApp.of(this).prefs
+        if (prefs.replaceStockHome && SystemClock.elapsedRealtime() < BOOT_WINDOW_MS) Actions.run(this, "home")
+    }
     override fun onDestroy() { running = false; handler.removeCallbacksAndMessages(null); super.onDestroy() }
-    override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
+
+    /** Only window-state changes are delivered (package and class name, never content). */
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        if (event?.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
+        val pkg = event.packageName?.toString() ?: return
+        val cls = event.className?.toString() ?: ""
+        if (pkg != STOCK_PKG) { if (pkg != "android" && pkg != "com.android.systemui") Actions.stockAllowed = false; return }
+        if (cls != STOCK_HOME_CLASS || Actions.stockAllowed) return
+        if (TvHomeApp.of(this).prefs.replaceStockHome) Actions.run(this, "home")
+    }
     override fun onInterrupt() {}
 
     override fun onKeyEvent(e: KeyEvent): Boolean {
         val prefs = TvHomeApp.of(this).prefs
         if (prefs.keyDiagnostics || de.hannes.tvhome.BuildConfig.DEBUG) KeyLog.add("Dienst", e)
 
-        if (e.keyCode == KeyEvent.KEYCODE_HOME && prefs.homeLongPressAppMenu) return handleHome(e)
+        if (e.keyCode == KeyEvent.KEYCODE_HOME && (prefs.homeLongPressAppMenu || prefs.homeOpensTvHome)) return handleHome(e)
 
         val action = prefs.keyBindings[RemapKeys.id(e.keyCode)] ?: return false
         if (e.action == KeyEvent.ACTION_UP && !e.isCanceled) Actions.run(this, action)
         return true   // consume both down and up so the original function does not run
     }
 
-    /** Short press: normal Home (via the system's own global action). Long press: app menu. */
+    /**
+     * Short press: TV Home (if "Home öffnet TV Home") or normal Home via the system's own global
+     * action. Long press: app menu if enabled, otherwise the same as a short press.
+     */
     private fun handleHome(e: KeyEvent): Boolean {
+        val prefs = TvHomeApp.of(this).prefs
         when (e.action) {
             KeyEvent.ACTION_DOWN -> if (e.repeatCount == 0) {
                 homeDownAt = e.eventTime
                 homeLongFired = false
-                handler.postDelayed(homeLong, LONG_PRESS_MS)
+                if (prefs.homeLongPressAppMenu) handler.postDelayed(homeLong, LONG_PRESS_MS)
             }
             KeyEvent.ACTION_UP -> {
                 handler.removeCallbacks(homeLong)
-                if (!homeLongFired) performGlobalAction(GLOBAL_ACTION_HOME)
+                if (!homeLongFired) {
+                    if (!prefs.homeOpensTvHome || !Actions.run(this, "home")) performGlobalAction(GLOBAL_ACTION_HOME)
+                }
             }
         }
         return true
@@ -77,6 +98,9 @@ class KeyRemapService : AccessibilityService() {
 
     companion object {
         private const val LONG_PRESS_MS = 600L
+        private const val BOOT_WINDOW_MS = 3 * 60_000L
+        const val STOCK_PKG = "com.google.android.tvlauncher"
+        const val STOCK_HOME_CLASS = "com.google.android.tvlauncher.MainActivity"
         @Volatile var running = false
             private set
 

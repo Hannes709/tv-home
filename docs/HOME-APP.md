@@ -44,8 +44,32 @@ höchsten Priorität aus, und eine App ohne Systemrechte kann keine höhere Prio
 TV Home wird auf dieser Box also nur dann Startbildschirm, wenn der Original-Launcher
 **deaktiviert** wird. **Auf der WZONE-Firmware (Build 7620) ist das gesperrt:** `pm disable-user
 com.google.android.tvlauncher` antwortet mit „Warning! This command is illegal!“ und ändert nichts
-(geprüft am 12.12.2026). Die folgenden Abschnitte gelten für Firmwares ohne diese Sperre. Das ist eine eigene, ausdrücklich bestätigte und umkehrbare Änderung
-(Kategorie 3, Bestätigung mit dem vollen Paketnamen):
+(geprüft am 12.12.2026). Dasselbe gilt für das Deaktivieren nur der Activity
+`com.google.android.tvlauncher/.MainActivity`.
+
+### Lösung auf der WZONE-Box: Home über den Tasten-Dienst
+
+Ohne weitere Systemänderung übernimmt der Bedienungshilfen-Dienst „TV Home – Tastenbelegung“
+([REMOTE.md](REMOTE.md)) die Home-Funktion. In den Launcher-Einstellungen → Fernbedienungstasten:
+
+- **Home öffnet TV Home**: der Dienst fängt die Home-Taste ab und öffnet TV Home.
+- **Original-Startbildschirm ersetzen**: erscheint der Startbildschirm des Original-Launchers
+  trotzdem (nach dem Einschalten, wenn eine App „nach Hause“ springt, TV-Taste), wechselt der
+  Dienst sofort zu TV Home. Dafür sieht er nur Paket- und Klassennamen neuer Fenster, keine Inhalte.
+  „Original-Launcher einmal öffnen“ in den Einstellungen bleibt möglich.
+
+Auf der Box geprüft: Home aus Jellyfin, TV-Taste und der Home-Aufruf einer App öffnen TV Home;
+Assistant-Taste und Suche funktionieren unverändert.
+
+Grenzen: Ist der Dienst aus (oder hat Android ihn nach einem Absturz beendet), verhält sich alles
+wieder wie ab Werk. Beim Einschalten der Box ist voraussichtlich kurz der Original-Launcher zu
+sehen, bis der Dienst läuft (nach einem Neustart noch nicht geprüft). Langes Home öffnet bei aktivem „Home öffnet TV Home“ ebenfalls TV Home (oder das
+App-Menü, wenn diese Option an ist), nicht mehr den App-Bereich des Original-Launchers.
+
+### Firmwares ohne diese Sperre
+
+Auf Firmwares ohne diese Sperre ist das Deaktivieren eine eigene, ausdrücklich bestätigte und
+umkehrbare Änderung (Kategorie 3, Bestätigung mit dem vollen Paketnamen):
 
 ```powershell
 python -I tools\tvdebloat.py apply com.google.android.tvlauncher

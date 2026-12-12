@@ -35,7 +35,8 @@ reagiert. Das funktioniert ohne Root.
 - Belegte Tasten lösen ihre Aktion beim Loslassen aus.
 - Mögliche Ziele: beliebige App, App-Menü, Startbildschirm, Empfehlungen, Schnelleinstellungen,
   Launcher-Einstellungen, Android-Einstellungen, Bildschirmschoner, Sprachsuche.
-- Der Dienst liest keine Bildschirminhalte (`canRetrieveWindowContent=false`) und keine Eingaben.
+- Der Dienst liest keine Bildschirminhalte (`canRetrieveWindowContent=false`) und keine Eingaben;
+  er sieht nur, welche App ein neues Fenster öffnet (für „Original-Startbildschirm ersetzen“).
   Das Tastenprotokoll für den Tastentest ist standardmäßig aus und nur im Arbeitsspeicher.
 
 ### Einschalten
@@ -54,6 +55,8 @@ adb -s <box-ip>:<port> shell settings get secure enabled_accessibility_services
 adb -s <box-ip>:<port> shell settings put secure enabled_accessibility_services de.hannes.tvhome/de.hannes.tvhome.keys.KeyRemapService
 ```
 
+(Debug-Build: `de.hannes.tvhome.debug/de.hannes.tvhome.keys.KeyRemapService`)
+
 ```powershell
 adb -s <box-ip>:<port> shell settings put secure accessibility_enabled 1
 ```
@@ -61,6 +64,13 @@ adb -s <box-ip>:<port> shell settings put secure accessibility_enabled 1
 Achtung: der zweite Befehl **ersetzt** die Liste. Waren schon andere Dienste aktiv, sie mit `:`
 getrennt anhängen. Ausschalten: in den Bedienungshilfen oder
 `settings delete secure enabled_accessibility_services` und `accessibility_enabled 0`.
+
+### Home öffnet TV Home / Original-Startbildschirm ersetzen
+
+Für die WZONE-Box, auf der sich der Original-Launcher nicht als Home ablösen lässt
+(siehe [HOME-APP.md](HOME-APP.md)). „Home öffnet TV Home“ fängt die Home-Taste ab; „Original-
+Startbildschirm ersetzen“ wechselt zu TV Home, sobald `com.google.android.tvlauncher.MainActivity`
+erscheint. Dafür empfängt der Dienst Fensterwechsel-Ereignisse (nur Paket- und Klassenname).
 
 ### Home lang drücken
 

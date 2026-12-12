@@ -281,7 +281,12 @@ class SettingsScreens(private val a: SettingsActivity) {
                     p.keyBindings = if (v.isEmpty()) p.keyBindings - id else p.keyBindings + (id to v)
                 }, k.note))
             }
-            add(Item.Toggle("Home lang drücken öffnet das App-Menü", "Nur mit aktivem Dienst. Kurzes Drücken bleibt normales Home.",
+            add(Item.Header("Home-Taste"))
+            add(Item.Toggle("Home öffnet TV Home", "Nur mit aktivem Dienst. Für Boxen, auf denen sich der Original-Launcher nicht ersetzen lässt.",
+                { p.homeOpensTvHome }, { p.homeOpensTvHome = it }))
+            add(Item.Toggle("Original-Startbildschirm ersetzen", "Erscheint er trotzdem (nach dem Einschalten, wenn eine App \"nach Hause\" springt, TV-Taste), wechselt der Dienst zu TV Home.",
+                { p.replaceStockHome }, { p.replaceStockHome = it }))
+            add(Item.Toggle("Home lang drücken öffnet das App-Menü", "Nur mit aktivem Dienst. Sonst öffnet langes Home den App-Bereich des Original-Launchers.",
                 { p.homeLongPressAppMenu }, { p.homeLongPressAppMenu = it }))
             add(Item.Nav("Tastentest", { "Zeigt, welche Tasten beim Launcher bzw. Dienst ankommen" }) { keyTest() })
         }
@@ -323,7 +328,7 @@ class SettingsScreens(private val a: SettingsActivity) {
                 add(Item.Action("Android: Standard-Home wählen") { Actions.start(a, homeSettings.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) })
             val stock = Intent(Intent.ACTION_MAIN).setComponent(ComponentName("com.google.android.tvlauncher", "com.google.android.tvlauncher.MainActivity"))
             if (a.packageManager.resolveActivity(stock, 0) != null)
-                add(Item.Action("Original-Launcher einmal öffnen") { Actions.start(a, stock.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) })
+                add(Item.Action("Original-Launcher einmal öffnen") { Actions.stockAllowed = true; Actions.start(a, stock.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) })
         }
     }
 

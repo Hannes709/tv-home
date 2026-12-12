@@ -53,8 +53,13 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | Alle Sondertasten erreichen einen Bedienungshilfen-Dienst vor der Firmware | ✅ (Test-Dienst, danach wieder ausgeschaltet und Einstellungen auf den alten Wert zurückgesetzt) |
 | Keycodes Netflix 5117, YouTube 5118, Prime 5116, Play 5122, TV = GUIDE | ✅ |
 | Langes Home sichtbar für den Dienst | ✅ |
-| Umbelegung mit dem fertigen Dienst „TV Home – Tastenbelegung“ | ❌ Dienst nicht eingeschaltet |
-| Home-Taste aus einer App heraus → TV Home | ❌ erst nach `home set` prüfbar |
+| Umbelegung der Sondertasten mit dem fertigen Dienst | ❌ noch keine Taste belegt |
+| Dienst per ADB eingeschaltet (vorher: keine Bedienungshilfen, `accessibility_enabled=0`) | ✅ |
+| Home aus Jellyfin → TV Home (Dienst, „Home öffnet TV Home“) | ✅ |
+| TV-Taste → TV Home („Original-Startbildschirm ersetzen“) | ✅ |
+| Home-Aufruf einer App (`am start -c HOME`) → TV Home | ✅ |
+| Assistant-Taste und Suche-Taste öffnen den Google Assistant | ✅ Bildschirmfoto |
+| Verhalten nach Neustart der Box | ❌ Neustart noch nicht freigegeben |
 
 ## Debloat-Werkzeug auf der Box
 
@@ -69,9 +74,7 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 
 ## Noch offen (braucht dich)
 
-1. Entscheidung, ob der Original-Launcher deaktiviert wird (nur so wird TV Home Startbildschirm);
-   danach Home aus Apps heraus, Assistant und Verhalten nach Neustart prüfen.
-2. Zustimmung zu einem Neustart der Box.
+1. Zustimmung zu einem Neustart, um den Start über den Dienst zu prüfen.
 3. Optional ein Probe-Paket aus Kategorie 1 deaktivieren und mit `restore --all` zurückholen.
 4. Jellyfin-Server-Adresse (und bei Bedarf Twitch-/YouTube-Zugangsdaten), Wetter-Ort.
 5. Eigenen Release-Schlüssel anlegen.

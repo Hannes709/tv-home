@@ -133,6 +133,10 @@ class Prefs(context: Context) {
         }.getOrDefault(emptyMap())
         set(v) = sp.edit().putString(K_KEYS, JSONObject(v).toString()).apply()
     var homeLongPressAppMenu by BoolPref(K_HOME_LONG, false)
+    /** Short Home opens TV Home (for firmwares where the stock launcher cannot be outranked). */
+    var homeOpensTvHome by BoolPref(K_HOME_TVHOME, false)
+    /** When the stock launcher's start screen appears anyway (boot, apps going "home"), switch to TV Home. */
+    var replaceStockHome by BoolPref(K_REPLACE_STOCK, false)
     var keyDiagnostics by BoolPref(K_KEY_DIAG, false)
 
     // ---- delegates ----------------------------------------------------------------------------
@@ -185,6 +189,8 @@ class Prefs(context: Context) {
         private const val K_SOURCE_ORDER = "content.order"
         private const val K_KEYS = "keys.bindings"
         private const val K_HOME_LONG = "keys.homeLongAppMenu"
+        private const val K_HOME_TVHOME = "keys.homeOpensTvHome"
+        private const val K_REPLACE_STOCK = "keys.replaceStockHome"
         private const val K_KEY_DIAG = "keys.diagnostics"
     }
 }

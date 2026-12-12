@@ -19,6 +19,8 @@ import de.hannes.tvhome.settings.SettingsActivity
  *   "app:<package>", "appmenu", "home", "quick", "settings", "content", "screensaver", "voice", "android_settings"
  */
 object Actions {
+    /** Set when the user deliberately opens the stock launcher, so the service does not replace it. */
+    @Volatile var stockAllowed = false
     val launcherActions = listOf(
         "appmenu" to "App-Menü öffnen",
         "home" to "Startbildschirm",
