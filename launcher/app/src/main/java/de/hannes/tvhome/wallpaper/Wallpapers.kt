@@ -32,7 +32,7 @@ object WallpaperSources {
     val sources = listOf(
         "aerial" to "Luftaufnahmen (Aerial-Stil)",
         "own" to "Eigene Bilder",
-        "mix" to "Luftaufnahmen + eigene Bilder",
+        "mix" to "Mischung (alle Bilder)",
         "landscape" to "Landschaften",
         "solid" to "Einfarbig (kein Bild)",
     )
@@ -54,10 +54,11 @@ object WallpaperSources {
 
     /** All images of a source, including excluded ones (for the picker). */
     fun all(c: Context, source: String): List<String> = when (source) {
-        "aerial" -> assets(c, "aerial")
+        // The aerial set is optional (see assets/wallpapers/README.md); without it the landscapes stand in.
+        "aerial" -> assets(c, "aerial").ifEmpty { assets(c, "landscape") }
         "landscape" -> assets(c, "landscape")
         "own" -> own(c)
-        "mix" -> assets(c, "aerial") + own(c)
+        "mix" -> (assets(c, "aerial") + assets(c, "landscape") + own(c)).distinct()
         else -> emptyList()
     }
 
