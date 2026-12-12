@@ -37,7 +37,6 @@ import de.hannes.tvhome.ui.lp
 import de.hannes.tvhome.ui.rounded
 import de.hannes.tvhome.ui.text
 import de.hannes.tvhome.ui.withAlpha
-import java.text.Normalizer
 
 /** All installed, not hidden apps in one alphabetical grid, with keyboard and voice search. */
 class AppMenuActivity : Activity() {
@@ -153,12 +152,9 @@ class AppMenuActivity : Activity() {
         if (adapter.itemCount > 0) grid.focusPosition(0) else search.requestFocus()
     }
 
-    private fun normalize(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "")
-
     private fun filter() {
-        val q = normalize(search.text.toString().trim())
-        val all = app.apps.visible()
-        adapter.items = if (q.isEmpty()) all else all.filter { normalize(it.label).contains(q) || it.pkg.contains(q) }
+        val q = search.text.toString()
+        adapter.items = app.apps.visible().filter { AppSearch.matches(it.label, it.pkg, q) }
         adapter.notifyDataSetChanged()
         empty.visibility = if (adapter.items.isEmpty()) View.VISIBLE else View.GONE
         grid.lastFocusedPos = 0
@@ -181,9 +177,7 @@ class AppMenuActivity : Activity() {
         @Suppress("DEPRECATION") super.onActivityResult(requestCode, resultCode, data)
         if (requestCode != REQ_VOICE || resultCode != RESULT_OK) return
         val results = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS) ?: return
-        // pick the first spoken alternative that matches an app; else show the first as filter
-        val apps = app.apps.visible()
-        val hit = results.firstOrNull { r -> apps.any { normalize(it.label).contains(normalize(r)) } } ?: results.firstOrNull() ?: return
+        val hit = AppSearch.fromSpeech(results, app.apps.visible().map { it.label }) ?: return
         search.setText(hit)
         search.setSelection(hit.length)
         grid.post { focusGrid() }
