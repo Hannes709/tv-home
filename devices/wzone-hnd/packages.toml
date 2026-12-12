@@ -257,11 +257,11 @@ effects = "Kopplung oder Einstellungen der Fernbedienung können fehlen."
 [[package]]
 id = "com.google.android.tvlauncher"
 name = "Android-TV-Startbildschirm (Stock)"
-function = "Originaler Launcher, bleibt als Rückfallebene"
+function = "Originaler Launcher mit Werbe- und Empfehlungszeilen, App-Bereich (Home lang) und Eingangsauswahl"
 category = 3
-reason = "Wird bewusst NICHT deaktiviert, damit du jederzeit zurück kannst. Nur falls er sich nach einem Neustart gegen den eigenen Launcher durchsetzt, separat entscheiden."
+reason = "Meldet sich mit Priorität 2 als Home und schlägt damit jede gewählte Home-App (auf der Box geprüft). Nur deaktivieren, wenn TV Home die Home-Rolle hält; das Werkzeug erlaubt es sonst nicht."
 risk = "mittel"
-effects = "Ohne ihn gibt es nur noch den eigenen Launcher und die Notfall-Home der Einstellungen."
+effects = "Home öffnet TV Home. Es fehlen der App-Bereich bei langem Home, die Funktion der TV-Taste (umbelegbar) und die Eingangsauswahl. Er stellt Katniss eine Konfiguration bereit: Assistant und Sprachsuche nach dem Deaktivieren sofort prüfen, bei Problemen wiederherstellen."
 
 [[package]]
 id = "com.nes.recents"

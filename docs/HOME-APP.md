@@ -34,9 +34,32 @@ und bietet „Original-Launcher einmal öffnen“ an.
   Tasten-Dienst kann es stattdessen das App-Menü von TV Home öffnen ([REMOTE.md](REMOTE.md)).
 - **TV-Taste (GUIDE)**: öffnet ab Werk den Original-Launcher. Auf Wunsch umbelegen.
 
-## Wenn sich der Original-Launcher wieder vordrängt
+## WZONE-Box: der Original-Launcher gewinnt immer
 
-Der Original-Launcher hat eine höhere Priorität als normale Apps. Falls er nach einem Neustart
-wieder Standard ist, zuerst `home set` wiederholen. Erst wenn das nicht hält, kann man ihn
-als **eigene, ausdrücklich bestätigte und umkehrbare** Änderung deaktivieren
-(`apply com.google.android.tvlauncher`, Kategorie 3). Das ist bewusst nicht der Standard.
+Auf der Box geprüft: `home set` macht TV Home zum Inhaber der Home-Rolle, die Home-Taste öffnet
+aber trotzdem `com.google.android.tvlauncher`. Der Original-Launcher meldet sich mit Priorität 2,
+TV Home mit 0. Android wertet die gewählte Standard-App nur unter den Kandidaten mit der
+höchsten Priorität aus, und eine App ohne Systemrechte kann keine höhere Priorität bekommen.
+
+TV Home wird auf dieser Box also nur dann Startbildschirm, wenn der Original-Launcher
+**deaktiviert** wird. Das ist eine eigene, ausdrücklich bestätigte und umkehrbare Änderung
+(Kategorie 3, Bestätigung mit dem vollen Paketnamen):
+
+```powershell
+python -I tools\tvdebloat.py apply com.google.android.tvlauncher
+```
+
+Was dann wegfällt, solange er deaktiviert ist:
+
+- die Werbe- und Empfehlungszeilen des Original-Launchers (gewollt),
+- sein App-Bereich beim langen Drücken von Home (TV Home kann das mit dem Tasten-Dienst ersetzen),
+- die TV-Taste (GUIDE) hat ohne Umbelegung keine Funktion mehr,
+- seine Eingangsauswahl und Startbildschirm-Einstellungen.
+
+Assistant, Sprachsuche, Play Store, Einstellungen und alle Apps bleiben unberührt. Fällt TV Home
+aus, springt Android auf `FallbackHome` der TV-Einstellungen; über ADB ist der Launcher jederzeit
+wieder da:
+
+```powershell
+python -I tools\tvdebloat.py restore com.google.android.tvlauncher
+```

@@ -95,6 +95,21 @@ class ParseTests(unittest.TestCase):
                   "com.neilturner.aerialviews", "x.persist"):
             self.assertIn(p, prot)
 
+    def test_stock_home_protected_until_another_app_holds_home_role(self):
+        res = {"home": ["com.google.android.tvlauncher/.MainActivity", "com.android.tv.settings/.system.FallbackHome"]}
+        pkgs = {"com.google.android.tvlauncher": {"enabled": True}, "de.hannes.tvhome": {"enabled": True},
+                "com.android.tv.settings": {"enabled": True}}
+        stock = {"roles": {"android.app.role.HOME": ["com.google.android.tvlauncher"]}, "resolvers": res, "packages": pkgs}
+        self.assertIn("com.google.android.tvlauncher", analyze.protected_from_report(stock))
+        ours = {"roles": {"android.app.role.HOME": ["de.hannes.tvhome"]}, "resolvers": res, "packages": pkgs}
+        prot = analyze.protected_from_report(ours)
+        self.assertNotIn("com.google.android.tvlauncher", prot)
+        self.assertIn("de.hannes.tvhome", prot)
+        # a disabled role holder does not count as a replacement
+        pkgs_off = dict(pkgs, **{"de.hannes.tvhome": {"enabled": False}})
+        off = {"roles": {"android.app.role.HOME": ["de.hannes.tvhome"]}, "resolvers": res, "packages": pkgs_off}
+        self.assertIn("com.google.android.tvlauncher", analyze.protected_from_report(off))
+
 
 class CatalogTests(unittest.TestCase):
     def setUp(self):

@@ -240,6 +240,11 @@ def cmd_home(a, adb: Adb, store: Store, **_):
     store.log(action="set-home", target=target, previous=cur[-1] if cur else None, result="ok" if ok else "fehler",
               backup=bid, output=(res.out + res.err).strip(), serial=adb.serial)
     print(("Home-App gesetzt: " if ok else "FEHLER, Home-App ist jetzt: ") + (now[-1] if now else "?"))
+    if not ok and a.which == "set" and any(l.strip().startswith("com.google.android.tvlauncher/") for l in now[-1:]):
+        print("Ursache: Der Original-Launcher hat eine höhere Priorität (2) als andere Home-Apps. Android\n"
+              "wertet die gewählte Standard-App nur unter den Kandidaten mit der höchsten Priorität aus.\n"
+              "Abhilfe nur mit deiner Zustimmung: tvdebloat apply com.google.android.tvlauncher\n"
+              "(umkehrbar mit: tvdebloat restore com.google.android.tvlauncher). Siehe docs/HOME-APP.md.")
     if ok:
         # A stale home task can keep the old launcher in front (README "Gotchas").
         adb.shell("input keyevent KEYCODE_HOME")

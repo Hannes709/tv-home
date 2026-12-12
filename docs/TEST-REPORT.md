@@ -5,8 +5,9 @@ Stand: 12.12.2026. Getestet mit dem **Debug-Build** `de.hannes.tvhome.debug`, pe
 gesteuert (`input keyevent`) und mit Bildschirmfotos (`screencap`) geprüft. Tasten der echten
 Fernbedienung wurden von Hand gedrückt.
 
-**TV Home ist noch nicht als Standard-Home-App gesetzt** und die Box wurde nicht neu gestartet –
-beides nur mit ausdrücklicher Zustimmung.
+`home set --debug` wurde mit Zustimmung ausgeführt: TV Home hält jetzt die Home-Rolle, **die
+Home-Taste öffnet aber weiter den Original-Launcher**, weil dieser mit Priorität 2 jede gewählte
+Home-App schlägt (siehe HOME-APP.md). Die Box wurde nicht neu gestartet.
 
 Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 
@@ -17,7 +18,7 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | `assembleDebug`, `assembleRelease` | ✅ ohne Fehler |
 | Reproduzierbar: 2× `clean assembleRelease`, SHA-256 des unsignierten APK | ✅ identisch (`bf944be0…7e50`) |
 | Kotlin-Unit-Tests (Suche, Sprachsuche, Tastenliste, Wettersymbole) | ✅ 4/4 |
-| Python-Tests Debloat-Werkzeug (Parser, Schutzregeln, Bestätigungen, Journal, Restore) | ✅ 13/13 |
+| Python-Tests Debloat-Werkzeug (Parser, Schutzregeln, Bestätigungen, Journal, Restore) | ✅ 14/14 |
 | Signierter Release-Build | ❌ braucht deinen eigenen Schlüssel (INSTALL.md) |
 
 ## Launcher auf der Box
@@ -62,11 +63,13 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | `analyze` (nur lesend), Bericht ohne Seriennummer/BT-Adressen | ✅ |
 | `review`: alle Pakete eingestuft, keines „unbekannt“ | ✅ |
 | `apply`/`restore` an einem echten Paket | ❌ noch keine Zustimmung zu einem Paket |
-| `home set`/`home reset` | ❌ noch keine Zustimmung |
+| `home set` | ⚠️ Rolle gesetzt und im Journal, Home-Taste bleibt beim Original-Launcher (Priorität) |
+| `home reset` | ❌ |
 
 ## Noch offen (braucht dich)
 
-1. Zustimmung zu `home set`, danach Home aus Apps heraus und Verhalten nach Neustart prüfen.
+1. Entscheidung, ob der Original-Launcher deaktiviert wird (nur so wird TV Home Startbildschirm);
+   danach Home aus Apps heraus, Assistant und Verhalten nach Neustart prüfen.
 2. Zustimmung zu einem Neustart der Box.
 3. Optional ein Probe-Paket aus Kategorie 1 deaktivieren und mit `restore --all` zurückholen.
 4. Jellyfin-Server-Adresse (und bei Bedarf Twitch-/YouTube-Zugangsdaten), Wetter-Ort.

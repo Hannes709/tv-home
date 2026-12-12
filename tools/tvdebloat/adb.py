@@ -83,7 +83,7 @@ class Adb:
 
     def run(self, *args: str, timeout: int = 60, check: bool = False) -> ShellResult:
         cmd = self._base() + list(args)
-        p = subprocess.run(cmd, capture_output=True, timeout=timeout)
+        p = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout)
         res = ShellResult(" ".join(args), p.stdout.decode("utf-8", "replace"),
                           p.stderr.decode("utf-8", "replace"), p.returncode)
         if check and not res.ok:
@@ -100,7 +100,7 @@ class Adb:
         return self.shell(command, timeout=timeout).out
 
     def connect(self, address: str) -> str:
-        p = subprocess.run([self.adb, "connect", address], capture_output=True, timeout=30)
+        p = subprocess.run([self.adb, "connect", address], stdin=subprocess.DEVNULL, capture_output=True, timeout=30)
         text = p.stdout.decode("utf-8", "replace").strip()
         if "connected" not in text:
             raise AdbError(text or p.stderr.decode("utf-8", "replace"))
@@ -108,7 +108,7 @@ class Adb:
         return text
 
     def pair(self, address: str, code: str) -> str:
-        p = subprocess.run([self.adb, "pair", address, code], capture_output=True, timeout=30)
+        p = subprocess.run([self.adb, "pair", address, code], stdin=subprocess.DEVNULL, capture_output=True, timeout=30)
         return (p.stdout + p.stderr).decode("utf-8", "replace").strip()
 
     def is_online(self) -> bool:

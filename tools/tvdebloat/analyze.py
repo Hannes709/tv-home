@@ -210,6 +210,15 @@ def _input_devices(adb: Adb) -> list[dict]:
     return parse_input_devices(adb.out("dumpsys input"))
 
 
+def home_replaced(report: dict, pkg: str) -> bool:
+    """True if `pkg` only resolves as Home because of its priority while another, enabled app holds
+    the HOME role. Then `pkg` (e.g. a stock launcher that outranks every user launcher) may be
+    offered for disabling; the role holder and the settings' FallbackHome stay protected."""
+    holders = report.get("roles", {}).get("android.app.role.HOME", [])
+    pkgs = report.get("packages", {})
+    return bool(holders) and pkg not in holders and all(pkgs.get(h, {}).get("enabled") for h in holders)
+
+
 def protected_from_report(report: dict) -> dict[str, str]:
     """Packages that must never be disabled because the device uses them right now.
 
@@ -238,7 +247,10 @@ def protected_from_report(report: dict) -> dict[str, str]:
                      ("install_package", "App-Installation"),
                      ("home", "Home-App oder Rückfall-Home")]:
         for comp in r.get(key, []):
-            add(comp.split("/")[0], why)
+            pkg = comp.split("/")[0]
+            if key == "home" and home_replaced(report, pkg):
+                continue
+            add(pkg, why)
     s = report.get("settings", {}).get("secure", {})
     for key in ("screensaver_components", "voice_interaction_service", "voice_recognition_service",
                 "assistant", "default_input_method", "enabled_accessibility_services"):
