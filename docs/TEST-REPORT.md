@@ -72,6 +72,7 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | Neue Unterreihen werden bei bestehender Einrichtung automatisch eingeschaltet | ✅ (Einstellung danach `live, subs, recommended`) |
 | Twitch: Anmeldung per Code, Reihe „Gefolgt & live“ | ✅ Bildschirmfoto |
 | Twitch-Kacheln: Streamtitel oben, darunter Streamer · Spiel · Zuschauer | ✅ Bildschirmfoto |
+| Langer Titel der ausgewählten Kachel läuft durch (alle Anbieter) | ✅ zwei Bildschirmfotos im Abstand von 2 s |
 | Twitch-Kachel startet den Live-Stream in der Twitch-App (`twitch://stream/…`) | ✅ Bildschirmfoto |
 | Nach einem Update von TV Home werden zwischengespeicherte Reihen sofort neu geladen | ✅ (Cache enthielt danach die neuen Links) |
 | Neustart (mit Zustimmung): Dienst startet automatisch, TV Home nach ca. 3,5 s im Vordergrund; davor ist der Original-Launcher zu sehen | ✅ logcat |

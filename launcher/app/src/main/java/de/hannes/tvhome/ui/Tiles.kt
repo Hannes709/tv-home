@@ -120,6 +120,17 @@ class ContentTileView(context: Context, prefs: Prefs, w: Int, h: Int) : LinearLa
         addView(title, llp(w, WRAP).apply { topMargin = context.dp(8) })
         addView(subtitle, llp(w, WRAP).apply { topMargin = context.dp(3) })
         FocusEffect.attach(card, prefs, border, radius)
+        // The focused tile's title scrolls when it is too long (like Android TV); others end in "…".
+        // Off when animations are switched off.
+        title.setSingleLine(true)
+        title.marqueeRepeatLimit = -1
+        val focusEffect = card.onFocusChangeListener
+        card.onFocusChangeListener = OnFocusChangeListener { v, has ->
+            focusEffect?.onFocusChange(v, has)
+            val run = has && prefs.animEnabled
+            title.ellipsize = if (run) android.text.TextUtils.TruncateAt.MARQUEE else android.text.TextUtils.TruncateAt.END
+            title.isSelected = run
+        }
     }
 
     override fun setOnClickListener(l: OnClickListener?) = card.setOnClickListener(l)
