@@ -247,8 +247,11 @@ class TwitchSource(ctx: Context, prefs: Prefs, vault: TokenVault) : ContentSourc
 
     private fun toItem(o: JSONObject): ContentItem {
         val login = o.getString("user_login")
-        return ContentItem(o.getString("id"), o.optString("user_name", login),
-            "${o.optString("game_name")} · ${o.optInt("viewer_count")} Zuschauer",
+        val streamer = o.optString("user_name", login)
+        val title = o.optString("title").trim().ifEmpty { streamer }
+        // Title line: what the stream is about; second line: who, what game, how many watch.
+        return ContentItem(o.getString("id"), title,
+            listOf(streamer, o.optString("game_name"), "${o.optInt("viewer_count")} Zuschauer").filter { it.isNotEmpty() }.joinToString(" · "),
             o.optString("thumbnail_url").replace("{width}", "440").replace("{height}", "248"),
             live = true, launch = streamLaunch(login))
     }

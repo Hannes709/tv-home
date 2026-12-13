@@ -71,6 +71,7 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | Taste rechts gedrückt halten / schnell durch Reihen gehen (auch beim Nachladen): Fokus bleibt in der Reihe | ✅ per schnell gesendeten ADB-Tasten, 7 Reihen ohne Fokusverlust (vorher mit echter Fernbedienung nachgestellt und protokolliert); mit echter Fernbedienung vom Nutzer bestätigt |
 | Neue Unterreihen werden bei bestehender Einrichtung automatisch eingeschaltet | ✅ (Einstellung danach `live, subs, recommended`) |
 | Twitch: Anmeldung per Code, Reihe „Gefolgt & live“ | ✅ Bildschirmfoto |
+| Twitch-Kacheln: Streamtitel oben, darunter Streamer · Spiel · Zuschauer | ✅ Bildschirmfoto |
 | Twitch-Kachel startet den Live-Stream in der Twitch-App (`twitch://stream/…`) | ✅ Bildschirmfoto |
 | Nach einem Update von TV Home werden zwischengespeicherte Reihen sofort neu geladen | ✅ (Cache enthielt danach die neuen Links) |
 | Neustart (mit Zustimmung): Dienst startet automatisch, TV Home nach ca. 3,5 s im Vordergrund; davor ist der Original-Launcher zu sehen | ✅ logcat |
