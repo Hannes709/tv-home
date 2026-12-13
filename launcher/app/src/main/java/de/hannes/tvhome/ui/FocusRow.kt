@@ -89,7 +89,10 @@ open class FocusRow(context: Context, horizontal: Boolean = true, columns: Int =
                 else -> 0
             }
             if (dx == 0) return false
-            if (immediate) parent.scrollBy(dx, 0) else parent.smoothScrollBy(dx, 0)
+            // While a smooth scroll is still running (key held down), jump instead: queued smooth
+            // scrolls let the focused tile fall behind the layout and lose the focus.
+            if (immediate || parent.scrollState != SCROLL_STATE_IDLE) { parent.stopScroll(); parent.scrollBy(dx, 0) }
+            else parent.smoothScrollBy(dx, 0)
             return true
         }
     }

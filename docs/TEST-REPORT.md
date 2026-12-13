@@ -68,7 +68,7 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | YouTube: Anmeldung per Code, Reihe „Neu von deinen Abos“ | ✅ Bildschirmfoto |
 | YouTube: getrennte Reihen „Live von deinen Abos“, „Neue Videos deiner Abos“, „Empfohlen“ | ✅ Bildschirmfoto |
 | YouTube: „Empfohlen“ und „Empfohlene Shorts“ getrennt | ✅ Bildschirmfoto |
-| Schnell durch Reihen gehen, während sie nachladen: Fokus bleibt in der Reihe | ✅ per ADB-Tasten (Bildschirmfoto); mit echter Fernbedienung zu bestätigen |
+| Taste rechts gedrückt halten / schnell durch Reihen gehen (auch beim Nachladen): Fokus bleibt in der Reihe | ✅ per schnell gesendeten ADB-Tasten, 7 Reihen ohne Fokusverlust (vorher mit echter Fernbedienung nachgestellt und protokolliert); mit echter Fernbedienung zu bestätigen |
 | Neue Unterreihen werden bei bestehender Einrichtung automatisch eingeschaltet | ✅ (Einstellung danach `live, subs, recommended`) |
 | Twitch: Anmeldung per Code, Reihe „Gefolgt & live“ | ✅ Bildschirmfoto |
 | Twitch-Kachel startet den Live-Stream in der Twitch-App (`twitch://stream/…`) | ✅ Bildschirmfoto |

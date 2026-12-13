@@ -167,7 +167,18 @@ class HomeActivity : Activity() {
         setContentView(root)
         wallpaper = WallpaperController(this, prefs, wpLayer, scope) { accent -> applyDynamicAccent(prefs, accent) }
 
-        root.viewTreeObserver.addOnGlobalFocusChangeListener { _, now -> if (now != null) onFocusMoved(now) }
+        root.viewTreeObserver.addOnGlobalFocusChangeListener { old, now ->
+            // A tile that loses the focus by itself (old == null) hands it to the first focusable
+            // view at the top. Put it back into the row instead of scrolling up.
+            if (old == null && now != null && inContent && !rendering && !now.isInside(contentSection)) {
+                val row = lastContentRow?.let { rowViews[it] }?.takeIf { it.adapter.itemCount > 0 }
+                if (row != null) {
+                    row.list.focusPosition(row.list.lastFocusedPos.coerceIn(0, row.adapter.itemCount - 1))
+                    return@addOnGlobalFocusChangeListener
+                }
+            }
+            if (now != null) onFocusMoved(now)
+        }
         refreshFavorites()
         renderContent()
         status.updateClock()
@@ -289,9 +300,13 @@ class HomeActivity : Activity() {
     }
 
     // ------------------------------------------------------------------ focus / sections -------
+    /** Key of the content row that last had the focus. */
+    private var lastContentRow: String? = null
+
     private fun onFocusMoved(v: View) {
         if (rendering) return      // rows being rebuilt: focus is put back afterwards
         if (v.isInside(contentSection)) {
+            lastContentRow = rowViews.entries.firstOrNull { v.isInside(it.value.list) }?.key
             val row = generateSequence(v) { it.parent as? View }.firstOrNull { it.parent === contentSection }
             if (row != null) scrollColumnTo(-(contentSection.top + row.top - dp(70)).toFloat(), content = true)
         } else if (v.isInside(top) && inContent) {
