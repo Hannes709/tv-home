@@ -290,6 +290,7 @@ class HomeActivity : Activity() {
 
     // ------------------------------------------------------------------ focus / sections -------
     private fun onFocusMoved(v: View) {
+        if (rendering) return      // rows being rebuilt: focus is put back afterwards
         if (v.isInside(contentSection)) {
             val row = generateSequence(v) { it.parent as? View }.firstOrNull { it.parent === contentSection }
             if (row != null) scrollColumnTo(-(contentSection.top + row.top - dp(70)).toFloat(), content = true)
@@ -403,7 +404,38 @@ class HomeActivity : Activity() {
     // ------------------------------------------------------------------ content rows -----------
     private class RowHolder(val view: LinearLayout, val title: TextView, val list: FocusRow, val adapter: ContentAdapter)
 
+    /** True while [renderContent] changes rows, so focus hiccups do not scroll the screen. */
+    private var rendering = false
+
+    /**
+     * Rows reload in the background. Rebuilding or reordering them must not take the focus away
+     * from the tile you are on (it used to jump back to the favourites): remember the focused
+     * row and item before, put the focus back afterwards.
+     */
     private fun renderContent() {
+        val f = currentFocus
+        val focusedRow = if (inContent && f != null && f.isInside(contentSection))
+            rowViews.entries.firstOrNull { f.isInside(it.value.list) } else null
+        val focusedPos = focusedRow?.value?.list?.lastFocusedPos ?: -1
+        val focusedId = focusedRow?.value?.adapter?.items?.getOrNull(focusedPos)?.id
+        val focusedIndex = focusedRow?.let { contentSection.indexOfChild(it.value.view) } ?: -1
+        rendering = true
+        try { buildContent() } finally { rendering = false }
+        if (focusedRow == null) return
+        val f2 = currentFocus
+        val h = rowViews[focusedRow.key]
+        if (h != null && f2 != null && f2.isInside(h.list)) { onFocusMoved(f2); return }   // still where it was
+        // same row (by key), else the row now at the old place, else the nearest row with items
+        val target = h?.takeIf { it.adapter.itemCount > 0 }
+            ?: rowViews.values.filter { it.adapter.itemCount > 0 }
+                .minByOrNull { kotlin.math.abs(contentSection.indexOfChild(it.view) - focusedIndex) }
+        if (target == null) { showTop(focus = true); return }
+        val pos = target.adapter.items.indexOfFirst { it.id == focusedId }.takeIf { it >= 0 }
+            ?: focusedPos.coerceIn(0, target.adapter.itemCount - 1)
+        target.list.focusPosition(pos)
+    }
+
+    private fun buildContent() {
         val wanted = LinkedHashMap<String, Pair<String, List<ContentItem>>>()
         val notes = mutableListOf<String>()
         val visible = app.content.visibleRows()
@@ -441,7 +473,6 @@ class HomeActivity : Activity() {
             contentSection.addView(t, llp(WRAP, WRAP).apply { marginStart = dp(48); topMargin = dp(12) })
         }
         downHint.visibility = if (wanted.isNotEmpty()) View.VISIBLE else View.INVISIBLE
-        if (wanted.isEmpty() && inContent) showTop(focus = true)
     }
 
     /** Shown below the favourites while no provider is set up, so "Down" leads somewhere useful. */
@@ -464,10 +495,17 @@ class HomeActivity : Activity() {
 
     private inner class ContentAdapter(val w: Int, val h: Int) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
         var items: List<ContentItem> = emptyList()
+        /** Diffs by item id, so the tile that has the focus keeps its view (and the focus). */
         fun update(n: List<ContentItem>) {
             if (n == items) return
+            val old = items
             items = n
-            notifyDataSetChanged()
+            androidx.recyclerview.widget.DiffUtil.calculateDiff(object : androidx.recyclerview.widget.DiffUtil.Callback() {
+                override fun getOldListSize() = old.size
+                override fun getNewListSize() = n.size
+                override fun areItemsTheSame(o: Int, p: Int) = old[o].id == n[p].id
+                override fun areContentsTheSame(o: Int, p: Int) = old[o] == n[p]
+            }).dispatchUpdatesTo(this)
         }
         fun trim() {}
         override fun getItemCount() = items.size
