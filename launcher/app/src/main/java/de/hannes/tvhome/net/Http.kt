@@ -4,6 +4,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URLEncoder
@@ -43,6 +44,32 @@ object Http {
         } finally {
             c.disconnect()
         }
+    }
+
+    /** Saves a binary response. Redirects are not followed, so [headers] only reach this server. */
+    suspend fun download(url: String, headers: Map<String, String>, to: File, timeoutMs: Int = 15_000, maxBytes: Long = 40L * 1024 * 1024) = withContext(Dispatchers.IO) {
+        val c = LocalNet.open(url)
+        try {
+            c.instanceFollowRedirects = false
+            c.connectTimeout = timeoutMs
+            c.readTimeout = timeoutMs
+            c.setRequestProperty("User-Agent", USER_AGENT)
+            headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
+            val code = c.responseCode
+            if (code !in 200..299) throw HttpException(code, "HTTP $code")
+            var total = 0L
+            c.inputStream.use { i -> to.outputStream().use { o ->
+                val buf = ByteArray(64 * 1024)
+                while (true) {
+                    val n = i.read(buf); if (n < 0) break
+                    total += n
+                    if (total > maxBytes) throw HttpException(413, "Datei zu groß")
+                    o.write(buf, 0, n)
+                }
+            } }
+            val expected = c.contentLengthLong
+            if (expected >= 0 && total != expected) throw IOException("Übertragung abgebrochen")
+        } finally { c.disconnect() }
     }
 
     suspend fun json(url: String, method: String = "GET", headers: Map<String, String> = emptyMap(),

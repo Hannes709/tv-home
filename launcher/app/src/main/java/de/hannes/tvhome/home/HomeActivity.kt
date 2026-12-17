@@ -93,6 +93,7 @@ class HomeActivity : Activity() {
         override fun run() {
             app.content.refreshStale()
             refreshWeather()
+            app.immich.syncIfDue()
             handler.postDelayed(this, 60_000)
         }
     }
@@ -204,6 +205,7 @@ class HomeActivity : Activity() {
         super.onStart()
         if (signature() != uiSignature) { recreate(); return }
         wallpaper.start()
+        app.immich.onChanged = { wallpaper.reload() }
         registerReceiver(tick, IntentFilter().apply {
             addAction(Intent.ACTION_TIME_TICK); addAction(Intent.ACTION_TIME_CHANGED); addAction(Intent.ACTION_TIMEZONE_CHANGED)
         })
@@ -231,6 +233,7 @@ class HomeActivity : Activity() {
     }
 
     override fun onStop() {
+        app.immich.onChanged = null
         wallpaper.stop()
         runCatching { unregisterReceiver(tick) }
         runCatching { unregisterReceiver(packages) }

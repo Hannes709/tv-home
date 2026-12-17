@@ -77,7 +77,9 @@ class SettingsActivity : Activity() {
         if (stack.isNotEmpty()) refresh()
     }
 
-    override fun onDestroy() { KeyLog.listener = null; super.onDestroy() }
+    /** Run when this panel closes; a newer panel may already have registered its own listeners. */
+    var onClose: (() -> Unit)? = null
+    override fun onDestroy() { KeyLog.listener = null; onClose?.invoke(); super.onDestroy() }
 
     fun push(s: Screen, animate: Boolean = true) {
         if (stack.isNotEmpty()) stack[stack.lastIndex] = stack.last().first to currentPos()

@@ -13,6 +13,7 @@ import android.os.Handler
 import android.os.Looper
 import android.widget.FrameLayout
 import android.widget.ImageView
+import de.hannes.tvhome.TvHomeApp
 import de.hannes.tvhome.images.ImageLoader
 import de.hannes.tvhome.settings.Prefs
 import de.hannes.tvhome.ui.Anim
@@ -29,9 +30,11 @@ import java.io.File
 
 /** Where wallpapers come from. No videos: Aerial Views stays the (separate) screensaver. */
 object WallpaperSources {
+    const val IMMICH = "immich:"
     val sources = listOf(
         "aerial" to "Luftaufnahmen (Aerial-Stil)",
         "own" to "Eigene Bilder",
+        "immich" to "Immich-Alben",
         "mix" to "Mischung (alle Bilder)",
         "landscape" to "Landschaften",
         "solid" to "Einfarbig (kein Bild)",
@@ -52,26 +55,33 @@ object WallpaperSources {
             .sortedBy { it.name }.map { "file:${it.absolutePath}" }
     }
 
+    private fun immich(c: Context) = TvHomeApp.of(c).immich.local().map { IMMICH + it.id }
+
     /** All images of a source, including excluded ones (for the picker). */
     fun all(c: Context, source: String): List<String> = when (source) {
         // The aerial set is optional (see assets/wallpapers/README.md); without it the landscapes stand in.
         "aerial" -> assets(c, "aerial").ifEmpty { assets(c, "landscape") }
         "landscape" -> assets(c, "landscape")
         "own" -> own(c)
-        "mix" -> (assets(c, "aerial") + assets(c, "landscape") + own(c)).distinct()
+        "immich" -> immich(c)
+        "mix" -> (assets(c, "aerial") + assets(c, "landscape") + own(c) + immich(c)).distinct()
         else -> emptyList()
     }
 
     fun active(c: Context, p: Prefs): List<String> {
         val ex = p.wallpaperExcluded
-        return all(c, p.wallpaperSource).filter { it !in ex }
+        val list = all(c, p.wallpaperSource)
+        // Nothing synced yet: show the built-in pictures meanwhile.
+        if (list.isEmpty() && p.wallpaperSource == "immich") return assets(c, "landscape").filter { it !in ex }
+        return list.filter { it !in ex }
     }
 
-    fun displayName(id: String) = id.substringAfterLast('/').substringBeforeLast('.')
+    fun displayName(c: Context, id: String) = if (id.startsWith(IMMICH)) TvHomeApp.of(c).immich.nameOf(id.removePrefix(IMMICH)) else id.substringAfterLast('/').substringBeforeLast('.')
 
     fun open(c: Context, id: String) = when {
         id.startsWith("asset:") -> c.assets.open(id.removePrefix("asset:"))
         id.startsWith("file:") -> File(id.removePrefix("file:")).inputStream()
+        id.startsWith(IMMICH) -> TvHomeApp.of(c).immich.file(id.removePrefix(IMMICH)).inputStream()
         else -> throw IllegalArgumentException(id)
     }
 }

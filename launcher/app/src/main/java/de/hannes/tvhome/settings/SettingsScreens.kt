@@ -16,6 +16,7 @@ import de.hannes.tvhome.content.TwitchSource
 import de.hannes.tvhome.content.YouTubeSource
 import de.hannes.tvhome.ha.HaAction
 import de.hannes.tvhome.ha.HaEntity
+import de.hannes.tvhome.immich.ImmichAlbum
 import de.hannes.tvhome.keys.Actions
 import de.hannes.tvhome.keys.KeyLog
 import de.hannes.tvhome.keys.KeyRemapService
@@ -33,11 +34,13 @@ class SettingsScreens(private val a: SettingsActivity) {
     private val p = app.prefs
     private val scope = MainScope()
     private val ha = app.homeAssistant
+    private val im = app.immich
 
     fun byId(id: String): Screen? = when (id) {
         "keys" -> keys()
         "content" -> content()
         "ha" -> homeAssistant()
+        "immich" -> immich()
         "wallpaper" -> wallpaper()
         else -> null
     }
@@ -101,6 +104,7 @@ class SettingsScreens(private val a: SettingsActivity) {
             })
             if (p.wallpaperSource in setOf("own", "mix")) add(Item.Info("Eigene Bilder",
                 "Bilder (JPG/PNG/WEBP) nach ${WallpaperSources.ownDir.absolutePath} kopieren, z. B. vom PC:\npython -I tools/tvdebloat.py wallpapers <ordner>"))
+            add(Item.Nav("Immich-Alben", { if (im.isConfigured()) "${im.selected.size} Alben, ${im.local().size} Bilder auf der Box" else "Eigene Fotos vom Immich-Server, offline gespeichert" }) { immich() })
             if (p.wallpaperSource != "solid") {
                 add(Item.Toggle("Automatisch wechseln", "", { p.wallpaperAuto }, { p.wallpaperAuto = it }))
                 add(Item.Choice("Wechselintervall", { listOf(1, 5, 10, 15, 30, 60, 120, 360).map { "$it" to "$it Minuten" } },
@@ -116,10 +120,78 @@ class SettingsScreens(private val a: SettingsActivity) {
 
     private fun pickImages() = Screen("Bilder auswählen", "Ausgeschaltete Bilder werden übersprungen.") {
         WallpaperSources.all(a, p.wallpaperSource).map { id ->
-            Item.Toggle(WallpaperSources.displayName(id), if (id.startsWith("file:")) "eigenes Bild" else "", { id !in p.wallpaperExcluded }) { on ->
+            Item.Toggle(WallpaperSources.displayName(a, id), if (id.startsWith("file:")) "eigenes Bild" else if (id.startsWith(WallpaperSources.IMMICH)) "Immich" else "", { id !in p.wallpaperExcluded }) { on ->
                 p.wallpaperExcluded = if (on) p.wallpaperExcluded - id else p.wallpaperExcluded + id
             }
         }.ifEmpty { listOf(Item.Info("", "Keine Bilder in dieser Quelle gefunden.")) }
+    }
+
+    private fun immich(): Screen {
+        lateinit var screen: Screen
+        var shown = 0L
+        screen = Screen("Immich-Alben", "Die Bilder werden in Bildschirmgröße auf der Box gespeichert und auch ohne Server angezeigt. Abgeglichen wird, wenn der Startbildschirm offen und der Server erreichbar ist.") {
+            // Progress arrives once per picture; redraw at most once a second.
+            val progress = {
+                val now = android.os.SystemClock.elapsedRealtime()
+                if (!im.status.startsWith("Bild ") || now - shown > 1000) { shown = now; a.refreshIfShown(screen) }
+            }
+            im.onProgress = progress
+            a.onClose = { if (im.onProgress === progress) im.onProgress = null }
+            buildList {
+                val last = im.lastSync
+                add(Item.Info("Status", listOfNotNull(
+                    if (im.isConfigured()) im.status.ifEmpty { null } else "Adresse und API-Schlüssel eintragen",
+                    "${im.local().size} Bilder auf der Box (${im.sizeBytes() / 1_000_000} MB)",
+                    if (last > 0) "Letzter vollständiger Abgleich: " + android.text.format.DateFormat.format("dd.MM.yyyy HH:mm", last) else null).joinToString("\n")))
+                add(Item.TextInput("Server-Adresse", "http://192.168.178.20:2283", { im.server }, { im.server = it },
+                    note = "http:// geht nur im Heimnetz. Eine neue Adresse löscht den gespeicherten API-Schlüssel."))
+                add(Item.TextInput("API-Schlüssel", "API-Schlüssel", { if (im.hasKey) "gesetzt" else "" }, { im.setKey(it) }, secret = true,
+                    note = "Immich > Kontoeinstellungen > API-Schlüssel. Nötige Rechte: album.read, asset.read, asset.view."))
+                if (im.isConfigured()) {
+                    add(Item.Nav("Alben auswählen", { im.selected.values.joinToString().ifEmpty { "Noch keins ausgewählt" } }) { immichAlbums() })
+                    if (im.selected.isNotEmpty()) {
+                        if (p.wallpaperSource !in setOf("immich", "mix")) add(Item.Action("Als Hintergrund verwenden") { p.wallpaperSource = "immich"; p.wallpaperCurrent = "" })
+                        add(Item.Action("Jetzt abgleichen") { im.sync() })
+                    }
+                    add(Item.Choice("Höchstzahl Bilder", { listOf(100, 250, 500, 1000, 2000).map { "$it" to "$it (neueste zuerst)" } }, { "${im.limit}" }, { im.limit = it.toInt() }))
+                    add(Item.Action("Verbindung löschen", { "Entfernt Adresse, Schlüssel und alle Immich-Bilder von dieser Box" }) {
+                        a.confirm("Verbindung löschen?", "Die lokalen Kopien werden von der Box gelöscht. Auf dem Immich-Server ändert sich nichts. Den API-Schlüssel zusätzlich in Immich löschen.") { im.disconnect() }
+                    })
+                }
+            }
+        }
+        return screen
+    }
+
+    private fun immichAlbums(): Screen {
+        var albums: List<ImmichAlbum>? = null
+        var error = ""
+        lateinit var screen: Screen
+        fun load() {
+            albums = null; error = ""
+            scope.launch {
+                try { albums = im.albums() } catch (e: CancellationException) { throw e } catch (e: Exception) { error = im.errorText(e) }
+                a.refreshIfShown(screen)
+            }
+        }
+        screen = Screen("Alben auswählen", "Abgewählte Alben werden von der Box entfernt, nicht vom Server.") {
+            val list = albums
+            buildList {
+                if (error.isNotEmpty()) {
+                    add(Item.Info("Server nicht abrufbar", error))
+                    add(Item.Action("Erneut versuchen") { load(); a.refreshIfShown(screen) })
+                } else if (list == null) add(Item.Info("", "Alben werden geladen …"))
+                else if (list.isEmpty()) add(Item.Info("", "Keine Alben gefunden."))
+                // Selected albums stay listed while the server is off, so they can be removed.
+                val known = list.orEmpty()
+                val gone = im.selected.filterKeys { id -> known.none { it.id == id } }.map { (id, n) -> ImmichAlbum(id, n, -1) }
+                (known + if (list != null || error.isNotEmpty()) gone else emptyList()).forEach { al ->
+                    add(Item.Toggle(al.name, if (al.count >= 0) "${al.count} Elemente" else "Gerade nicht auf dem Server abrufbar", { al.id in im.selected }) { on -> im.select(al, on) })
+                }
+            }
+        }
+        load()
+        return screen
     }
 
     // ------------------------------------------------------------------ favourites / menu -----

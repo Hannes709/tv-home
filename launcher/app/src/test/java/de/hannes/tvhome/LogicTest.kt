@@ -115,3 +115,26 @@ class HaActionTest {
         assertTrue(A.commands("alarm_control_panel").isEmpty())
     }
 }
+
+class ImmichPlanTest {
+    private val P = de.hannes.tvhome.immich.ImmichPlan
+    private fun a(n: Int, date: String) = de.hannes.tvhome.immich.ImmichAsset("00000000-0000-4000-8000-00000000000$n", "b$n", date)
+
+    @Test fun newestFirstWithoutDuplicatesAndLimited() {
+        val r = P.wanted(listOf(listOf(a(1, "2024"), a(2, "2026")), listOf(a(2, "2026"), a(3, "2025"))), 2)
+        assertEquals(listOf("b2", "b3"), r.map { it.name })
+    }
+
+    @Test fun idsMustBeUuids() {
+        assertTrue(P.validId(a(1, "").id))
+        for (bad in listOf("", "../index", "00000000-0000-4000-8000-000000000001/..", "abc")) assertFalse(bad, P.validId(bad))
+    }
+
+    @Test fun sizeFillsScreenWithoutEnlarging() {
+        assertEquals(1920 to 1080, P.targetSize(2560, 1440, 1920, 1080))
+        assertEquals(1920 to 1440, P.targetSize(1920, 1440, 1920, 1080))
+        assertEquals(1440 to 1920, P.targetSize(1440, 1920, 1920, 1080))
+        assertEquals(800 to 600, P.targetSize(800, 600, 1920, 1080))
+        assertEquals(3840, P.targetSize(10000, 1440, 1920, 1080).first)
+    }
+}

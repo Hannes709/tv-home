@@ -6,6 +6,7 @@ import de.hannes.tvhome.apps.AppRepository
 import de.hannes.tvhome.content.ContentManager
 import de.hannes.tvhome.ha.HomeAssistant
 import de.hannes.tvhome.images.ImageLoader
+import de.hannes.tvhome.immich.Immich
 import de.hannes.tvhome.secure.TokenVault
 import de.hannes.tvhome.settings.Prefs
 import kotlinx.coroutines.CoroutineScope
@@ -20,6 +21,7 @@ class TvHomeApp : Application() {
     val images by lazy { ImageLoader(this) }
     val vault by lazy { TokenVault(this) }
     val homeAssistant by lazy { HomeAssistant(this, prefs, vault, appScope) }
+    val immich by lazy { Immich(this, prefs, vault, appScope) }
     val content by lazy { ContentManager(this, prefs, vault) }
 
     override fun onTrimMemory(level: Int) {

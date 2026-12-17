@@ -20,7 +20,7 @@ Apple-TV-artige Java-Launcher und die Bash-Skripte sind ersetzt (sie liegen in d
   begrenzbar. Ohne Netz bleiben zwischengespeicherte Inhalte bzw. die Reihen verschwinden sauber.
 - App-Menü: alle nicht ausgeblendeten Apps alphabetisch, Suche mit Bildschirmtastatur und
   Live-Filter, Sprachsuche über die vorhandene Google-Spracheingabe.
-- Hintergründe: Landschaften, „Luftaufnahmen“, eigene Bilder, Mischung oder einfarbig; Wechsel
+- Hintergründe: Landschaften, „Luftaufnahmen“, eigene Bilder, Immich-Alben (offline gespeichert), Mischung oder einfarbig; Wechsel
   automatisch/manuell, Intervall, Bildauswahl, Helligkeit, Abdunklung, Füllen/Einpassen.
   **Keine Video-Hintergründe** – Aerial Views bleibt der eigenständige Bildschirmschoner.
 - Schnelleinstellungen (Zahnrad) und vollständige Launcher-Einstellungen (Zahnrad lang drücken
@@ -56,6 +56,7 @@ Danach weiter in [docs/INSTALL.md](docs/INSTALL.md).
 | Bauen und installieren | [docs/INSTALL.md](docs/INSTALL.md) |
 | ADB-Verbindung per WLAN | [docs/ADB.md](docs/ADB.md) |
 | Als Standard-Home-App einrichten | [docs/HOME-APP.md](docs/HOME-APP.md) |
+| Immich-Alben als Hintergrund | [docs/IMMICH.md](docs/IMMICH.md) |
 | Fernbedienung und Tastenumbelegung | [docs/REMOTE.md](docs/REMOTE.md) |
 | Content-Anbieter einrichten | [docs/CONTENT-SOURCES.md](docs/CONTENT-SOURCES.md) |
 | Debloating | [docs/DEBLOAT.md](docs/DEBLOAT.md) |

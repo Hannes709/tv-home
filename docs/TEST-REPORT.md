@@ -17,7 +17,7 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 |---|---|
 | `assembleDebug`, `assembleRelease` | ✅ ohne Fehler |
 | Reproduzierbar: 2× `clean assembleRelease`, SHA-256 des unsignierten APK | ✅ identisch (`bf944be0…7e50`) |
-| Kotlin-Unit-Tests (Suche, Sprachsuche, Tasten, Wetter, Heimnetz-Prüfung, Sammelreihen, Home-Assistant-Aktionen) | ✅ 12/12 |
+| Kotlin-Unit-Tests (Suche, Sprachsuche, Tasten, Wetter, Heimnetz-Prüfung, Sammelreihen, Home-Assistant-Aktionen, Immich-Abgleich) | ✅ 15/15 |
 | Python-Tests Debloat-Werkzeug (Parser, Schutzregeln, Bestätigungen, Journal, Restore) | ✅ 14/14 |
 | Signierter Release-Build | ❌ braucht deinen eigenen Schlüssel (INSTALL.md) |
 
@@ -46,6 +46,9 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | Kachelinhalt mit denselben runden Ecken wie der Fokusrahmen | ✅ Bildschirmfoto |
 | Jellyfin, Twitch, YouTube, Plex | ❌ noch keine Zugangsdaten/Server eingetragen |
 | Wetter | ❌ noch kein Ort gewählt |
+| Immich: Albumauswahl, Abgleich, entferntes Bild wird gelöscht, neues kommt dazu | ✅ gegen einen nachgebauten Testserver; echter Immich-Server nicht getestet |
+| Immich: Server aus → Bilder bleiben und werden angezeigt, auch nach App-Neustart | ✅ Bildschirmfoto |
+| Immich: automatischer Abgleich über die Zeit, große Alben | ❌ noch nicht getestet |
 | Automatischer Hintergrundwechsel | ❌ |
 | Eigene Bilder | ❌ |
 | Arbeitsspeicher (PSS) | ✅ TV Home 66 MB (Debug) gegenüber Original-Launcher 152 MB |
