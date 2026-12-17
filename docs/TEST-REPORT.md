@@ -65,7 +65,8 @@ Legende: ✅ verifiziert · ⚠️ teilweise · ❌ nicht verifiziert
 | Garage: „Öffnen“ wird nicht angeboten | ✅ |
 | Bereitschaftsmodus: Power aus → Box wach, Fernseher meldet Standby; Power an → beide an, HDMI-Einstellungen zurückgestellt | ✅ ein Durchlauf mit simulierter Power-Taste, 30 s (Protokoll) |
 | Bereitschaftsmodus: Box lässt sich nicht wecken → echter Standby, Einstellungen zurückgestellt | ✅ (Protokoll) |
-| Bereitschaftsmodus: Home-Assistant-Taste der echten Fernbedienung, andere Taste zum Einschalten, mehrere Stunden | ❌ noch nicht getestet |
+| Bereitschaftsmodus mit der echten Fernbedienung | ✅ vom Nutzer bestätigt |
+| Bereitschaftsmodus über mehrere Stunden | ❌ noch nicht getestet |
 | Einstellungen → Home → Einstellungen: Einstellungen kommen wieder nach vorn | ✅ (vorher erschien nur der Startbildschirm) |
 | TV-Taste → TV Home („Original-Startbildschirm ersetzen“) | ✅ |
 | Home-Aufruf einer App (`am start -c HOME`) → TV Home | ✅ |
