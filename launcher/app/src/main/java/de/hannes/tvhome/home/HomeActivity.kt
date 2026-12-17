@@ -188,7 +188,7 @@ class HomeActivity : Activity() {
     }
 
     private fun signature() = listOf(prefs.themeMode, prefs.colorMode, prefs.accentColor, prefs.focusScale, prefs.favoritesPosition, prefs.clock24h,
-        prefs.wallpaperSource, prefs.wallpaperBrightness, prefs.wallpaperDim, prefs.wallpaperFit, prefs.fixedBgColor,
+        prefs.wallpaperSources, prefs.wallpaperBrightness, prefs.wallpaperDim, prefs.wallpaperFit, prefs.fixedBgColor,
         prefs.wallpaperExcluded, prefs.wallpaperAuto, prefs.wallpaperIntervalMin, prefs.weatherEnabled, prefs.weatherFahrenheit).joinToString("|")
 
     private fun updateScrim(content: Float) {

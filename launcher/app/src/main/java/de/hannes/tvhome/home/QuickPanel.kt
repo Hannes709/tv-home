@@ -75,7 +75,7 @@ class QuickPanel(private val activity: Activity, private val prefs: Prefs, priva
         if (Actions.canStartScreensaver(activity)) item("Bildschirmschoner starten", "Startet den eingestellten Bildschirmschoner") {
             close(); Actions.startScreensaver(activity)
         }
-        if (prefs.wallpaperSource != "solid" && WallpaperSources.active(activity, prefs).size > 1)
+        if (WallpaperSources.active(activity, prefs).size > 1)
             item("Nächster Hintergrund", null) { onNextWallpaper() }
         item("Alle Android-Einstellungen", "Originale Systemeinstellungen") { open(Intent(Settings.ACTION_SETTINGS)) }
         item("Launcher-Einstellungen", "Aussehen, Favoriten, Empfehlungen, Tasten …") {

@@ -88,7 +88,10 @@ class Prefs(context: Context) {
     var weatherFahrenheit by BoolPref(K_WEATHER_F, false)
 
     // ---- wallpaper ----------------------------------------------------------------------------
-    var wallpaperSource by StrPref(K_WP_SOURCE, "landscape")   // aerial | own | mix | landscape | solid
+    /** Selected picture sources (see WallpaperSources.sources); empty = plain colour. */
+    var wallpaperSources: Set<String>
+        get() = if (sp.contains(K_WP_SOURCES)) list(K_WP_SOURCES).toSet() else sourcesFromOld(str(K_WP_SOURCE, "landscape"))
+        set(v) = setList(K_WP_SOURCES, v.sorted())
     var wallpaperAuto by BoolPref(K_WP_AUTO, true)
     var wallpaperIntervalMin by IntPref(K_WP_INTERVAL, 15)
     var wallpaperBrightness by IntPref(K_WP_BRIGHT, 100)        // 30..100 %
@@ -177,7 +180,13 @@ class Prefs(context: Context) {
         private const val K_WEATHER_LAT = "weather.lat"
         private const val K_WEATHER_LON = "weather.lon"
         private const val K_WEATHER_F = "weather.fahrenheit"
-        private const val K_WP_SOURCE = "wallpaper.source"
+        private const val K_WP_SOURCE = "wallpaper.source"        // until December 2026: one of aerial, own, immich, mix, landscape, solid
+        private const val K_WP_SOURCES = "wallpaper.sources"
+        fun sourcesFromOld(old: String): Set<String> = when (old) {
+            "mix" -> setOf("landscape", "aerial", "own", "immich")
+            "solid" -> emptySet()
+            else -> setOf(old)
+        }
         private const val K_WP_AUTO = "wallpaper.auto"
         private const val K_WP_INTERVAL = "wallpaper.intervalMin"
         private const val K_WP_BRIGHT = "wallpaper.brightness"

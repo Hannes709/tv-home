@@ -39,7 +39,7 @@ object Theme {
     fun panelItem(p: Prefs) = if (isLight(p)) 0x14000000 else 0x14FFFFFF
     fun tileBg(p: Prefs) = if (isLight(p)) 0xFFE6E9ED.toInt() else 0xFF2A2F36.toInt()
     /** Text colour drawn directly over the wallpaper (scrim keeps it readable). */
-    fun overWallpaper(p: Prefs) = if (isLight(p) && p.wallpaperSource == "solid") 0xFF15181C.toInt() else Color.WHITE
+    fun overWallpaper(p: Prefs) = if (isLight(p) && p.wallpaperSources.isEmpty()) 0xFF15181C.toInt() else Color.WHITE
 }
 
 /** Animation durations honouring the user's settings. 0 means "jump". */

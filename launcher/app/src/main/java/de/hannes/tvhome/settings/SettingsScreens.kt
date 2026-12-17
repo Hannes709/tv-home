@@ -49,7 +49,7 @@ class SettingsScreens(private val a: SettingsActivity) {
         listOf(
             Item.Header("Startbildschirm"),
             Item.Nav("Erscheinungsbild", { "${if (p.themeMode == "light") "Hell" else "Dunkel"}, Farben ${if (p.colorMode == "dynamic") "dynamisch" else "fest"}" }) { appearance() },
-            Item.Nav("Hintergrund", { WallpaperSources.sources.first { it.first == p.wallpaperSource }.second }) { wallpaper() },
+            Item.Nav("Hintergrund", { wallpaperSummary() }) { wallpaper() },
             Item.Nav("Favoriten", { "${app.apps.favorites().size} Apps auf dem Startbildschirm" }) { favorites() },
             Item.Nav("App-Menü", { "${p.appMenuColumns} Spalten, ${p.hidden.size} ausgeblendet" }) { appMenu() },
             Item.Nav("Uhrzeit", { if (p.clock24h) "24-Stunden-Format" else "12-Stunden-Format" }) { clock() },
@@ -95,21 +95,34 @@ class SettingsScreens(private val a: SettingsActivity) {
     }
 
     // ------------------------------------------------------------------ wallpaper -------------
+    private fun wallpaperSummary(): String = p.wallpaperSources.let { sel ->
+        WallpaperSources.available(a).filter { it.first in sel }.joinToString { it.second }.ifEmpty { if (sel.isEmpty()) "Einfarbig" else "Landschaften" }
+    }
+
     private fun wallpaper(): Screen = Screen("Hintergrund", "Standbilder. Videos gibt es bewusst nicht: Aerial Views bleibt der eigenständige Bildschirmschoner.") {
-        val needsPerm = p.wallpaperSource in setOf("own", "mix") && !WallpaperSources.hasOwnPermission(a)
+        val needsPerm = "own" in p.wallpaperSources && !WallpaperSources.hasOwnPermission(a)
         buildList {
-            add(Item.Choice("Quelle", { WallpaperSources.sources }, { p.wallpaperSource }, { p.wallpaperSource = it; p.wallpaperCurrent = "" }))
+            add(Item.Header("Bildquellen"))
+            for ((id, label) in WallpaperSources.available(a)) {
+                val n = WallpaperSources.of(a, id).size
+                val info = if (n > 0) "$n Bilder" else if (id == "own" && !WallpaperSources.hasOwnPermission(a)) "Zugriff noch nicht erlaubt" else "Noch keine Bilder"
+                add(Item.Toggle(label, info, { id in p.wallpaperSources }) { on ->
+                    p.wallpaperSources = if (on) p.wallpaperSources + id else p.wallpaperSources - id
+                })
+            }
+            if (p.wallpaperSources.isEmpty()) add(Item.Info("", "Keine Quelle ausgewählt: Der Hintergrund ist einfarbig."))
             if (needsPerm) add(Item.Action("Zugriff auf eigene Bilder erlauben", { "Nötig für /sdcard/Pictures/TvHome" }) {
                 a.requestPermissions(arrayOf(WallpaperSources.ownPermission()), 1)
             })
-            if (p.wallpaperSource in setOf("own", "mix")) add(Item.Info("Eigene Bilder",
+            if ("own" in p.wallpaperSources) add(Item.Info("Eigene Bilder",
                 "Bilder (JPG/PNG/WEBP) nach ${WallpaperSources.ownDir.absolutePath} kopieren, z. B. vom PC:\npython -I tools/tvdebloat.py wallpapers <ordner>"))
-            add(Item.Nav("Immich-Alben", { if (im.isConfigured()) "${im.selected.size} Alben, ${im.local().size} Bilder auf der Box" else "Eigene Fotos vom Immich-Server, offline gespeichert" }) { immich() })
-            if (p.wallpaperSource != "solid") {
+            add(Item.Nav("Immich einrichten", { if (im.isConfigured()) "${im.selected.size} Alben, ${im.local().size} Bilder auf der Box" else "Eigene Fotos vom Immich-Server, offline gespeichert" }) { immich() })
+            if (p.wallpaperSources.isNotEmpty()) {
+                add(Item.Header("Anzeige"))
                 add(Item.Toggle("Automatisch wechseln", "", { p.wallpaperAuto }, { p.wallpaperAuto = it }))
                 add(Item.Choice("Wechselintervall", { listOf(1, 5, 10, 15, 30, 60, 120, 360).map { "$it" to "$it Minuten" } },
                     { "${p.wallpaperIntervalMin}" }, { p.wallpaperIntervalMin = it.toInt() }))
-                add(Item.Nav("Bilder auswählen", { val all = WallpaperSources.all(a, p.wallpaperSource); "${all.count { it !in p.wallpaperExcluded }} von ${all.size} aktiv" }) { pickImages() })
+                add(Item.Nav("Bilder auswählen", { val all = WallpaperSources.all(a, p); "${all.count { it !in p.wallpaperExcluded }} von ${all.size} aktiv" }) { pickImages() })
                 add(Item.Slider("Helligkeit", 30, 100, 5, { p.wallpaperBrightness }, { p.wallpaperBrightness = it }) { "$it %" })
                 add(Item.Choice("Darstellung", { listOf("crop" to "Bildschirm füllen (zuschneiden)", "fit" to "Ganzes Bild (mit Rand)") },
                     { p.wallpaperFit }, { p.wallpaperFit = it }))
@@ -119,11 +132,11 @@ class SettingsScreens(private val a: SettingsActivity) {
     }
 
     private fun pickImages() = Screen("Bilder auswählen", "Ausgeschaltete Bilder werden übersprungen.") {
-        WallpaperSources.all(a, p.wallpaperSource).map { id ->
+        WallpaperSources.all(a, p).map { id ->
             Item.Toggle(WallpaperSources.displayName(a, id), if (id.startsWith("file:")) "eigenes Bild" else if (id.startsWith(WallpaperSources.IMMICH)) "Immich" else "", { id !in p.wallpaperExcluded }) { on ->
                 p.wallpaperExcluded = if (on) p.wallpaperExcluded - id else p.wallpaperExcluded + id
             }
-        }.ifEmpty { listOf(Item.Info("", "Keine Bilder in dieser Quelle gefunden.")) }
+        }.ifEmpty { listOf(Item.Info("", "Keine Bilder in den ausgewählten Quellen gefunden.")) }
     }
 
     private fun immich(): Screen {
@@ -150,7 +163,7 @@ class SettingsScreens(private val a: SettingsActivity) {
                 if (im.isConfigured()) {
                     add(Item.Nav("Alben auswählen", { im.selected.values.joinToString().ifEmpty { "Noch keins ausgewählt" } }) { immichAlbums() })
                     if (im.selected.isNotEmpty()) {
-                        if (p.wallpaperSource !in setOf("immich", "mix")) add(Item.Action("Als Hintergrund verwenden") { p.wallpaperSource = "immich"; p.wallpaperCurrent = "" })
+                        if ("immich" !in p.wallpaperSources) add(Item.Action("Als Hintergrund verwenden") { p.wallpaperSources = p.wallpaperSources + "immich" })
                         add(Item.Action("Jetzt abgleichen") { im.sync() })
                     }
                     add(Item.Choice("Höchstzahl Bilder", { listOf(100, 250, 500, 1000, 2000).map { "$it" to "$it (neueste zuerst)" } }, { "${im.limit}" }, { im.limit = it.toInt() }))

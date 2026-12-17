@@ -20,7 +20,8 @@ Apple-TV-artige Java-Launcher und die Bash-Skripte sind ersetzt (sie liegen in d
   begrenzbar. Ohne Netz bleiben zwischengespeicherte Inhalte bzw. die Reihen verschwinden sauber.
 - App-Menü: alle nicht ausgeblendeten Apps alphabetisch, Suche mit Bildschirmtastatur und
   Live-Filter, Sprachsuche über die vorhandene Google-Spracheingabe.
-- Hintergründe: Landschaften, „Luftaufnahmen“, eigene Bilder, Immich-Alben (offline gespeichert), Mischung oder einfarbig; Wechsel
+- Hintergründe: Landschaften, „Luftaufnahmen“, eigene Bilder und
+  Immich-Alben (offline gespeichert), frei kombinierbar, oder einfarbig; Wechsel
   automatisch/manuell, Intervall, Bildauswahl, Helligkeit, Abdunklung, Füllen/Einpassen.
   **Keine Video-Hintergründe** – Aerial Views bleibt der eigenständige Bildschirmschoner.
 - Schnelleinstellungen (Zahnrad) und vollständige Launcher-Einstellungen (Zahnrad lang drücken

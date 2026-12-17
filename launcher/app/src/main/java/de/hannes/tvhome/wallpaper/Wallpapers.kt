@@ -32,13 +32,14 @@ import java.io.File
 object WallpaperSources {
     const val IMMICH = "immich:"
     val sources = listOf(
+        "landscape" to "Landschaften",
         "aerial" to "Luftaufnahmen (Aerial-Stil)",
         "own" to "Eigene Bilder",
         "immich" to "Immich-Alben",
-        "mix" to "Mischung (alle Bilder)",
-        "landscape" to "Landschaften",
-        "solid" to "Einfarbig (kein Bild)",
     )
+
+    /** The aerial set is optional (see assets/wallpapers/README.md) and only offered if it is included. */
+    fun available(c: Context) = sources.filter { it.first != "aerial" || assets(c, "aerial").isNotEmpty() }
     val ownDir: File get() = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "TvHome")
 
     fun ownPermission() = if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE
@@ -57,23 +58,22 @@ object WallpaperSources {
 
     private fun immich(c: Context) = TvHomeApp.of(c).immich.local().map { IMMICH + it.id }
 
-    /** All images of a source, including excluded ones (for the picker). */
-    fun all(c: Context, source: String): List<String> = when (source) {
-        // The aerial set is optional (see assets/wallpapers/README.md); without it the landscapes stand in.
-        "aerial" -> assets(c, "aerial").ifEmpty { assets(c, "landscape") }
-        "landscape" -> assets(c, "landscape")
+    /** All images of one source, including excluded ones. */
+    fun of(c: Context, source: String): List<String> = when (source) {
+        "aerial", "landscape" -> assets(c, source)
         "own" -> own(c)
         "immich" -> immich(c)
-        "mix" -> (assets(c, "aerial") + assets(c, "landscape") + own(c) + immich(c)).distinct()
         else -> emptyList()
     }
 
+    /** All images of the selected sources, including excluded ones (for the picker). */
+    fun all(c: Context, p: Prefs): List<String> = p.wallpaperSources.let { sel -> sources.filter { it.first in sel }.flatMap { of(c, it.first) } }
+
     fun active(c: Context, p: Prefs): List<String> {
+        if (p.wallpaperSources.isEmpty()) return emptyList()
         val ex = p.wallpaperExcluded
-        val list = all(c, p.wallpaperSource)
-        // Nothing synced yet: show the built-in pictures meanwhile.
-        if (list.isEmpty() && p.wallpaperSource == "immich") return assets(c, "landscape").filter { it !in ex }
-        return list.filter { it !in ex }
+        // Selected sources without any picture yet (e.g. nothing synced): built-in pictures meanwhile.
+        return all(c, p).ifEmpty { assets(c, "landscape") }.filter { it !in ex }
     }
 
     fun displayName(c: Context, id: String) = if (id.startsWith(IMMICH)) TvHomeApp.of(c).immich.nameOf(id.removePrefix(IMMICH)) else id.substringAfterLast('/').substringBeforeLast('.')
@@ -132,7 +132,7 @@ class WallpaperController(private val context: Context, private val prefs: Prefs
         handler.removeCallbacks(tick)
         job?.cancel()
         val fit = if (prefs.wallpaperFit == "fit") ImageView.ScaleType.FIT_CENTER else ImageView.ScaleType.CENTER_CROP
-        if (prefs.wallpaperSource == "solid" || id == null) {
+        if (id == null) {
             a.setImageDrawable(null); b.setImageDrawable(null)
             (a.parent as FrameLayout).setBackgroundColor(prefs.fixedBgColor)
             onAccent(null)

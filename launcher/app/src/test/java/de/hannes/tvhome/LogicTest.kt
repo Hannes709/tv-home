@@ -138,3 +138,12 @@ class ImmichPlanTest {
         assertEquals(3840, P.targetSize(10000, 1440, 1920, 1080).first)
     }
 }
+
+class WallpaperSourceMigrationTest {
+    @Test fun oldSingleSourceBecomesSelection() {
+        val f = de.hannes.tvhome.settings.Prefs.Companion::sourcesFromOld
+        assertEquals(setOf("landscape", "aerial", "own", "immich"), f("mix"))
+        assertEquals(emptySet<String>(), f("solid"))
+        assertEquals(setOf("immich"), f("immich"))
+    }
+}

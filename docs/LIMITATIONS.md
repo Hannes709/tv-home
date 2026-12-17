@@ -24,8 +24,8 @@ Ehrlich aufgeschrieben, was nicht geht oder nur eingeschränkt geht – und waru
 - Keine Video-Hintergründe (Absicht). Aerial Views bleibt der Bildschirmschoner und wird vom
   Launcher nicht verändert. Aktiver Bildschirmschoner der Box ist zurzeit der von Jellyfin.
 - „Luftaufnahmen“: Aerial Views liefert keine Standbilder, und Apples Aerial-Videos sind
-  urheberrechtlich geschützt. Der Ordner `assets/wallpapers/aerial` ist deshalb leer; bis dort
-  frei lizenzierte Bilder liegen, zeigt diese Quelle die Landschaftsbilder.
+  urheberrechtlich geschützt. Der Ordner `assets/wallpapers/aerial` ist deshalb leer; die Quelle
+  erscheint erst in der Auswahl, wenn dort frei lizenzierte Bilder liegen.
 - Eigene Bilder müssen in `/sdcard/Pictures/TvHome` liegen und brauchen die Bildberechtigung.
 
 ## Fernbedienung

@@ -7,10 +7,11 @@ lokale Kopien auf der Box, der Server darf also die meiste Zeit ausgeschaltet se
 
 1. In Immich: Kontoeinstellungen → **API-Schlüssel** → neuen Schlüssel anlegen. Nötige Rechte:
    `album.read`, `asset.read`, `asset.view`. Mehr braucht TV Home nicht, es ändert nichts in Immich.
-2. Am Fernseher: Launcher-Einstellungen → Hintergrund → **Immich-Alben**. Server-Adresse
+2. Am Fernseher: Launcher-Einstellungen → Hintergrund → **Immich einrichten**. Server-Adresse
    (z. B. `http://192.168.178.20:2283`) und API-Schlüssel eintragen.
 3. **Alben auswählen**. Der erste Abgleich startet sofort.
-4. **Als Hintergrund verwenden** (nur Immich) oder als Quelle „Mischung“ wählen.
+4. Unter Hintergrund → **Bildquellen** „Immich-Alben“ einschalten. Für nur Immich-Bilder die anderen
+   Quellen ausschalten.
 
 Den Schlüssel kannst du aus der Windows-Zwischenablage senden, während das Feld am Fernseher offen ist:
 

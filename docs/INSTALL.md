@@ -72,7 +72,7 @@ python -I tools\tests\test_tvdebloat.py
 2. Als Home-App einrichten: [HOME-APP.md](HOME-APP.md).
 3. Optional: Content-Anbieter ([CONTENT-SOURCES.md](CONTENT-SOURCES.md)) und Tasten ([REMOTE.md](REMOTE.md)).
 4. Eigene Hintergrundbilder: `python -I tools\tvdebloat.py wallpapers <ordner>` kopiert JPG/PNG/WebP
-   nach `/sdcard/Pictures/TvHome`; im Launcher unter Hintergrund → Quelle „Eigene Bilder“ den
+   nach `/sdcard/Pictures/TvHome`; im Launcher unter Hintergrund → Bildquellen „Eigene Bilder“ den
    Bildzugriff erlauben.
 
 ## Deinstallieren
