@@ -15,7 +15,7 @@ sealed class Item {
     data class Action(val title: String, val summary: () -> String = { "" }, val run: () -> Unit) : Item()
     /** Single-line text entry in a dialog. */
     data class TextInput(val title: String, val hint: String, val get: () -> String, val set: (String) -> Unit,
-                         val secret: Boolean = false, val note: String = "") : Item()
+                         val secret: Boolean = false, val note: String = "", val empty: String = "nicht gesetzt") : Item()
 }
 
 class Screen(val title: String, val subtitle: String = "", val items: () -> List<Item>)

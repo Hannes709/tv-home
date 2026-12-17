@@ -35,7 +35,8 @@ reagiert. Das funktioniert ohne Root.
   Tasten gehen unverändert an das System, auch die nicht belegten Sondertasten.
 - Belegte Tasten lösen ihre Aktion beim Loslassen aus.
 - Mögliche Ziele: beliebige App, App-Menü, Startbildschirm, Empfehlungen, Schnelleinstellungen,
-  Launcher-Einstellungen, Android-Einstellungen, Bildschirmschoner, Sprachsuche.
+  Launcher-Einstellungen, Android-Einstellungen, Bildschirmschoner, Sprachsuche, Geräte, Szenen und Skripte aus
+  [Home Assistant](#home-assistant).
 - Der Dienst liest keine Bildschirminhalte (`canRetrieveWindowContent=false`) und keine Eingaben;
   er sieht nur, welche App ein neues Fenster öffnet (für „Original-Startbildschirm ersetzen“).
   Das Tastenprotokoll für den Tastentest ist standardmäßig aus und nur im Arbeitsspeicher.
@@ -92,6 +93,43 @@ Wenn der Dienst abstürzt oder aus ist, funktioniert Home wie ab Werk.
 Ist der Dienst aus, gelten Belegungen nur, solange TV Home im Vordergrund ist und das System die
 Taste an die App weitergibt. Für die herstellereigenen App-Tasten ist das nicht der Fall – dafür
 ist der Dienst nötig.
+
+## Home Assistant
+
+Jede umbelegbare Taste kann etwas in Home Assistant auslösen, z. B. eine Lampe umschalten oder eine
+Szene starten. TV Home nutzt dafür die offizielle REST-API deines Servers, ohne Cloud-Umweg.
+
+### Einrichten
+
+1. Empfohlen: in Home Assistant einen eigenen Benutzer **ohne Adminrechte** für den Fernseher
+   anlegen und damit anmelden.
+2. Dort Profil → Sicherheit → **Langlebige Zugriffstokens** → Token erstellen und kopieren.
+3. Am Fernseher Launcher-Einstellungen → **Home Assistant**: Server-Adresse eintragen
+   (z. B. `http://192.168.178.20:8123`), danach das Zugangstoken. Der Status zeigt
+   „Verbunden mit …“.
+4. Launcher-Einstellungen → Fernbedienungstasten → Taste → „Gerät, Szene oder Skript wählen“.
+   „Jetzt testen“ führt die Aktion einmal aus.
+
+Das Token ist lang. Statt es mit der Fernbedienung zu tippen, am Fernseher das Token-Feld öffnen und
+es aus der Windows-Zwischenablage senden (so steht es nicht im Befehlsverlauf):
+
+```powershell
+adb -s <box-ip>:<port> shell input text "$(Get-Clipboard)"
+```
+
+### Was geht und was nicht
+
+- Lampen, Schalter, Szenen, Skripte, Automationen, Rollläden, Mediaplayer, Ventilatoren u. a.
+- Absichtlich nicht angeboten, weil jeder mit der Fernbedienung es auslösen könnte: Schlösser
+  aufschließen, Garagen, Tore und Türen öffnen, Alarmanlagen. Das ist nur eine Auswahl in TV Home,
+  kein Schutz: Ein Skript in Home Assistant kann so etwas trotzdem tun, und das Token selbst darf
+  alles, was sein Benutzer darf.
+- Das Token wird mit einem Schlüssel aus dem Android Keystore verschlüsselt gespeichert. Über
+  `http://` läuft es unverschlüsselt durchs Heimnetz; `http://` zu Internet-Adressen ist gesperrt.
+- `https://` braucht ein gültiges Zertifikat, selbst signierte funktionieren nicht.
+- Anfragen gehen nur beim Tastendruck und in den Einstellungen raus, es gibt keine Dauerverbindung.
+- „Verbindung löschen“ entfernt Adresse und Token von der Box. Das Token zusätzlich in Home
+  Assistant widerrufen.
 
 ## Tastentest
 

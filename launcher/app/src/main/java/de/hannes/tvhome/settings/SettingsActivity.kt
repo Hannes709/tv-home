@@ -100,6 +100,16 @@ class SettingsActivity : Activity() {
         show(true, forward = false)
     }
 
+    /** Back to [s] (e.g. after picking something several levels deeper). */
+    fun popTo(s: Screen) {
+        if (stack.none { it.first === s }) return
+        while (stack.last().first !== s) stack.removeLast()
+        show(true, forward = false)
+    }
+
+    /** Refresh after loading in the background, only if [s] is still the visible screen. */
+    fun refreshIfShown(s: Screen) { if (!isDestroyed && stack.lastOrNull()?.first === s) refresh() }
+
     private fun currentPos(): Int = list.focusedChild?.let { list.getChildAdapterPosition(it) }?.takeIf { it >= 0 } ?: stack.lastOrNull()?.second ?: 0
 
     private fun show(animate: Boolean, forward: Boolean) {
@@ -134,8 +144,10 @@ class SettingsActivity : Activity() {
     // ------------------------------------------------------------------ dialogs ---------------
     fun textDialog(t: Item.TextInput) {
         val e = EditText(this).apply {
-            setText(t.get())
-            hint = t.hint
+            // Saved secrets are never shown or extended: typing replaces them, empty keeps them.
+            val saved = t.secret && t.get().isNotEmpty()
+            if (!t.secret) setText(t.get())
+            hint = if (saved) "gespeichert – zum Ersetzen neu eingeben" else t.hint
             isSingleLine = true
             inputType = if (t.secret) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
                 else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
@@ -145,7 +157,7 @@ class SettingsActivity : Activity() {
         if (t.note.isNotEmpty()) box.addView(TextView(this).apply { text = t.note; textSize = 13f })
         box.addView(e)
         AlertDialog.Builder(this).setTitle(t.title).setView(box)
-            .setPositiveButton("Speichern") { _, _ -> t.set(e.text.toString()); refresh() }
+            .setPositiveButton("Speichern") { _, _ -> if (!t.secret || e.text.isNotBlank()) t.set(e.text.toString()); refresh() }
             .setNegativeButton("Abbrechen", null).show()
         e.requestFocus()
     }
@@ -222,7 +234,7 @@ class SettingsActivity : Activity() {
                 is Item.TextInput -> {
                     t.text = it.title
                     val cur = it.get()
-                    sub(if (cur.isEmpty()) "nicht gesetzt" else if (it.secret) "•••••• (gespeichert)" else cur)
+                    sub(if (cur.isEmpty()) it.empty else if (it.secret) "•••••• (gespeichert)" else cur)
                     row.setOnClickListener { _ -> textDialog(it) }
                 }
             }

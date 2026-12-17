@@ -35,6 +35,9 @@ Ehrlich aufgeschrieben, was nicht geht oder nur eingeschränkt geht – und waru
 - Langes Drücken von Home öffnet ohne Dienst den App-Bereich des Original-Launchers.
 - Power, Lautstärke, Stumm, Zurück und Assistant werden nie umbelegt.
 - Nach einem Firmware-Update können sich Keycodes ändern.
+- Home Assistant: Über `http://` wird das Token unverschlüsselt im Heimnetz übertragen; selbst
+  signierte `https`-Zertifikate funktionieren nicht. Aufschließen, Tore öffnen und Alarmanlagen
+  werden absichtlich nicht angeboten (siehe [REMOTE.md](REMOTE.md#home-assistant)).
 
 ## Schnelleinstellungen
 

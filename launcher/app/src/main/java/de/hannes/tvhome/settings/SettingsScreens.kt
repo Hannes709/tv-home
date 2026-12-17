@@ -14,12 +14,15 @@ import de.hannes.tvhome.content.PlexSource
 import de.hannes.tvhome.content.PrimeSource
 import de.hannes.tvhome.content.TwitchSource
 import de.hannes.tvhome.content.YouTubeSource
+import de.hannes.tvhome.ha.HaAction
+import de.hannes.tvhome.ha.HaEntity
 import de.hannes.tvhome.keys.Actions
 import de.hannes.tvhome.keys.KeyLog
 import de.hannes.tvhome.keys.KeyRemapService
 import de.hannes.tvhome.keys.RemapKeys
 import de.hannes.tvhome.wallpaper.WallpaperSources
 import de.hannes.tvhome.weather.Weather
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 
@@ -28,10 +31,12 @@ class SettingsScreens(private val a: SettingsActivity) {
     private val app = TvHomeApp.of(a)
     private val p = app.prefs
     private val scope = MainScope()
+    private val ha = app.homeAssistant
 
     fun byId(id: String): Screen? = when (id) {
         "keys" -> keys()
         "content" -> content()
+        "ha" -> homeAssistant()
         "wallpaper" -> wallpaper()
         else -> null
     }
@@ -51,6 +56,7 @@ class SettingsScreens(private val a: SettingsActivity) {
             Item.Nav("Reihen und Reihenfolge", { app.content.ordered().joinToString(" › ") { it.name } }) { order() },
             Item.Header("Fernbedienung"),
             Item.Nav("Fernbedienungstasten", { "${p.keyBindings.size} umbelegt" + if (KeyRemapService.isEnabled(a)) ", Dienst aktiv" else ", Dienst aus" }) { keys() },
+            Item.Nav("Home Assistant", { if (ha.isConfigured()) "Eingerichtet" else "Lampen, Szenen & Co. auf Tasten legen" }) { homeAssistant() },
             Item.Header("System"),
             Item.Nav("Debloating-Verwaltung", { "${app.apps.disabledPackages().size} deaktivierte Pakete" }) { debloat() },
             Item.Nav("Standard-Home-App", { if (isDefaultHome()) "Dieser Launcher ist Standard" else "Nicht Standard" }) { homeApp() },
@@ -283,9 +289,7 @@ class SettingsScreens(private val a: SettingsActivity) {
             add(Item.Header("Tasten"))
             for (k in RemapKeys.keys) {
                 val id = RemapKeys.id(k.code)
-                add(Item.Choice(k.label, { actionOptions() }, { p.keyBindings[id] ?: "" }, { v ->
-                    p.keyBindings = if (v.isEmpty()) p.keyBindings - id else p.keyBindings + (id to v)
-                }, k.note))
+                add(Item.Nav(k.label, { Actions.label(a, p.keyBindings[id]) }) { keyTarget(k) })
             }
             add(Item.Header("Home-Taste"))
             add(Item.Toggle("Home öffnet TV Home", "Nur mit aktivem Dienst. Für Boxen, auf denen sich der Original-Launcher nicht ersetzen lässt.",
@@ -300,9 +304,117 @@ class SettingsScreens(private val a: SettingsActivity) {
         }
     }
 
-    private fun actionOptions(): List<Pair<String, String>> =
-        listOf("" to "Standard (nicht umbelegt)") + Actions.launcherActions +
-            app.apps.all().map { "app:${it.pkg}" to "App: ${it.label}" }
+    private fun bind(k: RemapKeys.Key, action: String) {
+        val id = RemapKeys.id(k.code)
+        p.keyBindings = if (action.isEmpty()) p.keyBindings - id else p.keyBindings + (id to action)
+    }
+
+    /** What a key does: default, launcher function, Home Assistant device or app. */
+    private fun keyTarget(k: RemapKeys.Key): Screen {
+        lateinit var screen: Screen
+        screen = Screen(k.label, k.note) {
+            val cur = p.keyBindings[RemapKeys.id(k.code)] ?: ""
+            fun option(value: String, label: String) =
+                Item.Action(if (value == cur) "●  $label" else "○  $label") { bind(k, value); a.pop() }
+            buildList {
+                add(option("", "Standard (nicht umbelegt)"))
+                add(Item.Header("Home Assistant"))
+                if (cur.startsWith(HaAction.PREFIX)) {
+                    add(Item.Info("Aktuell", Actions.label(a, cur)))
+                    add(Item.Action("Jetzt testen", { "Führt die Aktion einmal aus, wie ein Tastendruck" }) { Actions.run(a, cur) })
+                }
+                if (ha.isConfigured()) add(Item.Nav("Gerät, Szene oder Skript wählen") { haDomains(k, screen) })
+                else add(Item.Nav("Home Assistant einrichten") { homeAssistant() })
+                add(Item.Header("TV Home"))
+                Actions.launcherActions.forEach { (v, l) -> add(option(v, l)) }
+                add(Item.Header("Apps"))
+                app.apps.all().forEach { add(option("app:${it.pkg}", it.label)) }
+            }
+        }
+        return screen
+    }
+
+    // ------------------------------------------------------------------ Home Assistant --------
+    private fun homeAssistant(): Screen {
+        var status = if (ha.isConfigured()) "Eingerichtet, noch nicht geprüft" else "Adresse und Zugangstoken eintragen"
+        lateinit var screen: Screen
+        fun test() {
+            status = "Wird geprüft …"; a.refreshIfShown(screen)
+            scope.launch {
+                status = try { "Verbunden mit ${ha.check()}" } catch (e: CancellationException) { throw e } catch (e: Exception) { "Fehler: ${ha.errorText(e)}" }
+                a.refreshIfShown(screen)
+            }
+        }
+        screen = Screen("Home Assistant", "Fernbedienungstasten steuern Geräte, Szenen und Skripte. Anfragen gehen nur beim Tastendruck und hier in den Einstellungen direkt an deinen Server.") {
+            buildList {
+                add(Item.Info("Status", status))
+                add(Item.TextInput("Server-Adresse", "http://192.168.178.20:8123", { ha.server }, { ha.server = it; if (ha.isConfigured()) test() },
+                    note = "http:// geht nur im Heimnetz. Eine neue Adresse löscht das gespeicherte Token."))
+                add(Item.TextInput("Zugangstoken", "Langlebiges Zugriffstoken", { if (ha.hasToken) "gesetzt" else "" }, { ha.setToken(it); if (ha.isConfigured()) test() },
+                    secret = true, note = "Home Assistant > Profil > Sicherheit > Langlebige Zugriffstokens. Am besten für einen eigenen Benutzer ohne Adminrechte."))
+                if (ha.isConfigured()) {
+                    add(Item.Action("Verbindung testen") { test() })
+                    add(Item.Toggle("Rückmeldung anzeigen", "Kurze Meldung nach dem Tastendruck, z. B. \"Wohnzimmer: an\". Fehler werden immer gemeldet.",
+                        { ha.showResult }, { ha.showResult = it }))
+                    add(Item.Nav("Tasten belegen", { "Taste auswählen, dann \"Home Assistant\"" }) { keys() })
+                    add(Item.Action("Verbindung löschen", { "Adresse und Token von diesem Gerät entfernen" }) {
+                        a.confirm("Verbindung löschen?", "Tastenbelegungen bleiben erhalten, wirken aber erst nach erneutem Einrichten. Das Token zusätzlich in Home Assistant widerrufen.") {
+                            ha.disconnect(); status = "Adresse und Zugangstoken eintragen"
+                        }
+                    })
+                }
+            }
+        }
+        return screen
+    }
+
+    private fun haDomains(k: RemapKeys.Key, target: Screen): Screen {
+        var entities: List<HaEntity>? = null
+        var error = ""
+        var query = ""
+        lateinit var screen: Screen
+        fun load() {
+            entities = null; error = ""
+            scope.launch {
+                try { entities = ha.entities() } catch (e: CancellationException) { throw e } catch (e: Exception) { error = ha.errorText(e) }
+                a.refreshIfShown(screen)
+            }
+        }
+        screen = Screen("Home Assistant", "Ziel für: ${k.label}") {
+            val all = entities
+            buildList {
+                when {
+                    error.isNotEmpty() -> {
+                        add(Item.Info("Fehler", error))
+                        add(Item.Action("Erneut versuchen") { load(); a.refreshIfShown(screen) })
+                    }
+                    all == null -> add(Item.Info("", "Geräte werden geladen …"))
+                    all.isEmpty() -> add(Item.Info("", "Keine steuerbaren Geräte gefunden. Darf der Benutzer des Tokens sie sehen?"))
+                    else -> {
+                        add(Item.TextInput("Suchen", "Name oder Entity-ID", { query }, { query = it.trim() }, empty = "Alle Geräte durchsuchen"))
+                        if (query.isNotEmpty()) {
+                            val hits = all.filter { it.name.contains(query, true) || it.id.contains(query, true) }.take(60)
+                            if (hits.isEmpty()) add(Item.Info("", "Nichts gefunden"))
+                            hits.forEach { add(haEntityItem(it, k, target)) }
+                        } else for ((d, label) in HaAction.domains) {
+                            val list = all.filter { it.domain == d }
+                            if (list.isNotEmpty()) add(Item.Nav(label, { "${list.size}" }) { Screen(label, "Ziel für: ${k.label}") { list.map { haEntityItem(it, k, target) } } })
+                        }
+                    }
+                }
+            }
+        }
+        load()
+        return screen
+    }
+
+    private fun haEntityItem(e: HaEntity, k: RemapKeys.Key, target: Screen) = Item.Nav(e.name, { e.id }) {
+        Screen(e.name, "Was soll die ${k.label} tun?") {
+            HaAction.commands(e.domain, e.deviceClass).map { c ->
+                Item.Action(c.label) { ha.rememberName(e); bind(k, HaAction(c.id, e.id).toString()); a.popTo(target) }
+            }
+        }
+    }
 
     private fun keyTest(): Screen {
         KeyLog.listener = { a.refresh() }

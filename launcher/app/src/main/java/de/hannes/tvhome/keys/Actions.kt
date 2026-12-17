@@ -11,12 +11,14 @@ import android.widget.Toast
 import de.hannes.tvhome.TvHomeApp
 import de.hannes.tvhome.apps.AppMenuActivity
 import de.hannes.tvhome.content.LaunchSpec
+import de.hannes.tvhome.ha.HaAction
 import de.hannes.tvhome.home.HomeActivity
 import de.hannes.tvhome.settings.SettingsActivity
 
 /**
  * Actions a remote key (or a UI element) can trigger. Stored as strings in the settings:
- *   "app:<package>", "appmenu", "home", "quick", "settings", "content", "screensaver", "voice", "android_settings", "recents"
+ *   "app:<package>", "appmenu", "home", "quick", "settings", "content", "screensaver", "voice", "android_settings", "recents",
+ *   "ha:<command>:<entity_id>" (Home Assistant, see HaAction)
  */
 object Actions {
     /** Set when the user deliberately opens the stock launcher, so the service does not replace it. */
@@ -47,6 +49,7 @@ object Actions {
     fun label(c: Context, action: String?): String = when {
         action.isNullOrEmpty() -> "Standard (nicht umbelegt)"
         action.startsWith("app:") -> TvHomeApp.of(c).apps.get(action.removePrefix("app:"))?.label ?: action.removePrefix("app:") + " (nicht installiert)"
+        action.startsWith(HaAction.PREFIX) -> HaAction.parse(action)?.let { TvHomeApp.of(c).homeAssistant.label(it) } ?: action
         else -> launcherActions.firstOrNull { it.first == action }?.second ?: action
     }
 
@@ -55,6 +58,7 @@ object Actions {
         val home = Intent(c, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         return when {
             action.startsWith("app:") -> openApp(c, action.removePrefix("app:"))
+            action.startsWith(HaAction.PREFIX) -> HaAction.parse(action)?.let { TvHomeApp.of(c).homeAssistant.run(it) } ?: false
             action == "appmenu" -> start(c, Intent(c, AppMenuActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             action == "voice" -> start(c, Intent(c, AppMenuActivity::class.java).putExtra(AppMenuActivity.EXTRA_VOICE, true)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

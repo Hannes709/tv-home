@@ -27,6 +27,8 @@ Apple-TV-artige Java-Launcher und die Bash-Skripte sind ersetzt (sie liegen in d
   oder im Schnellpanel „Launcher-Einstellungen“ wählen).
 - Optionale Tastenumbelegung (Netflix-, YouTube-, Prime-, Play-, TV-Taste u. a.) über einen
   Bedienungshilfen-Dienst, standardmäßig aus. Nicht belegte Tasten behalten ihre Funktion.
+- Tasten können auch Geräte, Szenen und Skripte in **Home Assistant** steuern (direkt über deinen
+  Server, Token verschlüsselt gespeichert).
 
 **Debloat-Werkzeug** (`tools/tvdebloat`, Python 3.11+, nur Standardbibliothek)
 

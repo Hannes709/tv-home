@@ -95,3 +95,23 @@ class DurationTest {
         assertNull(d("garbage"))
     }
 }
+
+class HaActionTest {
+    private val A = de.hannes.tvhome.ha.HaAction
+
+    @Test fun roundTripAndInvalid() {
+        val a = A.parse("ha:toggle:light.wohnzimmer_decke")!!
+        assertEquals("light", a.domain)
+        assertEquals("ha:toggle:light.wohnzimmer_decke", a.toString())
+        for (bad in listOf("app:x", "ha:toggle", "ha::light.x", "ha:toggle:light", "ha:toggle:light.x/../y")) assertNull(bad, A.parse(bad))
+    }
+
+    @Test fun everyDomainHasCommands() = A.domains.keys.forEach { assertTrue(it, A.commands(it).isNotEmpty()) }
+
+    @Test fun riskyCommandsAreNotOffered() {
+        assertEquals(listOf("lock"), A.commands("lock").map { it.id })
+        for (c in listOf("garage", "gate", "door")) assertEquals(listOf("close", "stop"), A.commands("cover", c).map { it.id })
+        assertTrue(A.commands("cover", "shutter").any { it.id == "open" })
+        assertTrue(A.commands("alarm_control_panel").isEmpty())
+    }
+}

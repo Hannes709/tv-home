@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import de.hannes.tvhome.apps.AppRepository
 import de.hannes.tvhome.content.ContentManager
+import de.hannes.tvhome.ha.HomeAssistant
 import de.hannes.tvhome.images.ImageLoader
 import de.hannes.tvhome.secure.TokenVault
 import de.hannes.tvhome.settings.Prefs
@@ -18,6 +19,7 @@ class TvHomeApp : Application() {
     val apps by lazy { AppRepository(this, prefs) }
     val images by lazy { ImageLoader(this) }
     val vault by lazy { TokenVault(this) }
+    val homeAssistant by lazy { HomeAssistant(this, prefs, vault, appScope) }
     val content by lazy { ContentManager(this, prefs, vault) }
 
     override fun onTrimMemory(level: Int) {
