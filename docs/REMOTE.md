@@ -131,6 +131,35 @@ adb -s <box-ip>:<port> shell input text "$(Get-Clipboard)"
 - „Verbindung löschen“ entfernt Adresse und Token von der Box. Das Token zusätzlich in Home
   Assistant widerrufen.
 
+### Home-Assistant-Tasten im Standby
+
+Im echten Standby schläft die Box, und Android gibt Tasten nicht an Apps weiter. Die Option
+„Home-Assistant-Tasten im Standby“ (Fernbedienungstasten → Standby, **standardmäßig aus**) ersetzt
+ihn durch einen Bereitschaftsmodus:
+
+- Power schaltet den Fernseher wie gewohnt über HDMI-CEC aus. TV Home weckt die Box danach sofort
+  wieder und zeigt ein schwarzes Bild.
+- Tasten mit Home-Assistant-Aktion wirken weiter, der Fernseher bleibt aus. Die Lautstärketasten
+  werden ignoriert. Power oder jede andere Taste schaltet Box und Fernseher wieder ein, etwa
+  1–2 Sekunden langsamer als sonst.
+- Die Box schläft in dieser Zeit nicht und verbraucht mehr Strom.
+
+Solange der Modus aktiv ist, stehen `hdmi_control_one_touch_play_enabled` und
+`hdmi_control_auto_device_off_enabled` auf 0. Die alten Werte werden vorher gespeichert und beim
+Einschalten zurückgestellt, nach einem Absturz oder Neustart beim nächsten Start des Dienstes.
+Dafür ist eine einmalige Freigabe per ADB nötig. Sie erlaubt technisch auch das Ändern anderer
+geschützter Einstellungen; TV Home ändert nur diese zwei. (Debug-Build: `de.hannes.tvhome.debug`)
+
+```powershell
+adb -s <box-ip>:<port> shell pm grant de.hannes.tvhome android.permission.WRITE_SECURE_SETTINGS
+```
+
+Zurücknehmen (vorher die Option ausschalten, während der Fernseher an ist):
+
+```powershell
+adb -s <box-ip>:<port> shell pm revoke de.hannes.tvhome android.permission.WRITE_SECURE_SETTINGS
+```
+
 ## Tastentest
 
 Hinweis: Per ADB simulierte Tasten (`adb shell input keyevent`) erreichen den Dienst nicht,

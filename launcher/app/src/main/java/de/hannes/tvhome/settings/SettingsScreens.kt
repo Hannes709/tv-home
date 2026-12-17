@@ -20,6 +20,7 @@ import de.hannes.tvhome.keys.Actions
 import de.hannes.tvhome.keys.KeyLog
 import de.hannes.tvhome.keys.KeyRemapService
 import de.hannes.tvhome.keys.RemapKeys
+import de.hannes.tvhome.keys.StandbyMode
 import de.hannes.tvhome.wallpaper.WallpaperSources
 import de.hannes.tvhome.weather.Weather
 import kotlinx.coroutines.CancellationException
@@ -300,6 +301,11 @@ class SettingsScreens(private val a: SettingsActivity) {
                 { p.homeDoubleRecents }, { p.homeDoubleRecents = it }))
             add(Item.Toggle("Home lang drücken öffnet das App-Menü", "Nur mit aktivem Dienst. Sonst öffnet langes Home den App-Bereich des Original-Launchers.",
                 { p.homeLongPressAppMenu }, { p.homeLongPressAppMenu = it }))
+            add(Item.Header("Standby"))
+            if (StandbyMode.canUse(a)) add(Item.Toggle("Home-Assistant-Tasten im Standby",
+                "Power schaltet nur den Fernseher aus, die Box bleibt mit schwarzem Bild wach (mehr Stromverbrauch). Power oder eine andere Taste schaltet wieder ein. Nur mit aktivem Dienst.",
+                { p.standbyKeys }, { p.standbyKeys = it }))
+            else add(Item.Info("Home-Assistant-Tasten im Standby", "Braucht eine einmalige Freigabe per ADB, siehe docs/REMOTE.md."))
             add(Item.Nav("Tastentest", { "Zeigt, welche Tasten beim Launcher bzw. Dienst ankommen" }) { keyTest() })
         }
     }

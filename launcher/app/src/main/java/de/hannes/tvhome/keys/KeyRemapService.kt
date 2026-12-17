@@ -37,6 +37,7 @@ object KeyLog {
  */
 class KeyRemapService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())
+    private var standby: StandbyMode? = null
     private var homeDownAt = 0L
     private var homeLongFired = false
     private var homeDoubleFired = false
@@ -52,15 +53,16 @@ class KeyRemapService : AccessibilityService() {
 
     override fun onServiceConnected() {
         running = true
+        standby = StandbyMode(this).also { it.start() }
         // Right after boot the stock launcher is already on screen before this service binds.
         val prefs = TvHomeApp.of(this).prefs
         if (prefs.replaceStockHome && SystemClock.elapsedRealtime() < BOOT_WINDOW_MS) Actions.run(this, "home")
     }
-    override fun onDestroy() { running = false; handler.removeCallbacksAndMessages(null); super.onDestroy() }
+    override fun onDestroy() { running = false; standby?.stop(); standby = null; handler.removeCallbacksAndMessages(null); super.onDestroy() }
 
     /** Only window-state changes are delivered (package and class name, never content). */
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        if (event?.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
+        if (event?.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED || StandbyMode.active) return
         val pkg = event.packageName?.toString() ?: return
         val cls = event.className?.toString() ?: ""
         if (pkg != STOCK_PKG) { if (pkg != "android" && pkg != "com.android.systemui") Actions.stockAllowed = false; return }
@@ -72,6 +74,7 @@ class KeyRemapService : AccessibilityService() {
     override fun onKeyEvent(e: KeyEvent): Boolean {
         val prefs = TvHomeApp.of(this).prefs
         if (prefs.keyDiagnostics || de.hannes.tvhome.BuildConfig.DEBUG) KeyLog.add("Dienst", e)
+        if (standby?.onKey(e) == true) return true
 
         if (e.keyCode == KeyEvent.KEYCODE_HOME && (prefs.homeLongPressAppMenu || prefs.homeOpensTvHome || prefs.homeDoubleRecents)) return handleHome(e)
 

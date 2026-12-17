@@ -38,6 +38,8 @@ Ehrlich aufgeschrieben, was nicht geht oder nur eingeschränkt geht – und waru
 - Home Assistant: Über `http://` wird das Token unverschlüsselt im Heimnetz übertragen; selbst
   signierte `https`-Zertifikate funktionieren nicht. Aufschließen, Tore öffnen und Alarmanlagen
   werden absichtlich nicht angeboten (siehe [REMOTE.md](REMOTE.md#home-assistant)).
+- Im echten Standby kommen keine Tasten bei Apps an. Der Bereitschaftsmodus umgeht das, kostet aber
+  mehr Strom und hängt davon ab, wie der Fernseher auf HDMI-CEC reagiert.
 
 ## Schnelleinstellungen
 
